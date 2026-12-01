@@ -154,8 +154,19 @@
     padding: 8px 11px; border: 1px solid #334155; color: #e2e8f0; vertical-align: top;
   }
 
-  .trap-box {
+  .easy-box {
+    margin-bottom: 14px; padding: 12px 15px; border-radius: 9px;
+    background: rgba(56,189,248,0.12); border-left: 4px solid #38bdf8;
+    font-size: 0.9rem; color: #e0f2fe; line-height: 1.75;
+  }
+  .easy-box strong { color: #7dd3fc; display: block; margin-bottom: 3px; font-size: 0.86rem; }
+  .mnemonic-box {
     margin-top: 12px; padding: 11px 14px; border-radius: 8px;
+    background: rgba(16,185,129,0.13); border-left: 4px solid #10b981;
+    font-size: 0.88rem; color: #d1fae5;
+  }
+  .trap-box {
+    margin-top: 10px; padding: 11px 14px; border-radius: 8px;
     background: rgba(244,63,94,0.12); border-left: 4px solid #f43f5e;
     font-size: 0.87rem; color: #fecdd3;
   }
@@ -239,8 +250,8 @@
   <!-- 최상위 모드 전환 -->
   <div class="main-switch">
     <button class="main-tab active-theory" id="tab-view-theory" onclick="switchView('theory')">
-      📘 5과목 상세 이론 교재
-      <small>핵심 요약 · 비교표 · 빈칸 암기 가리기 · 출제 함정</small>
+      📘 5과목 초상세 이론 교재 (40단원)
+      <small>쉬운 비유 · 상세 해설 · 40개 비교표 · 암기 공식 · 빈칸 가리기</small>
     </button>
     <button class="main-tab" id="tab-view-cbt" onclick="switchView('cbt')">
       🎯 500문항 CBT 기출 문제은행
@@ -269,7 +280,7 @@
     </div>
 
     <div class="status-bar">
-      <span id="theory-prog-text">이론 완독 진도: 0 / 21단원 (0%)</span>
+      <span id="theory-prog-text">이론 완독 진도: 0 / 40단원 (0%)</span>
       <span style="color:#94a3b8; font-size:0.8rem;">💡 암기 가리기 ON 후 노란 박스를 터치하면 정답이 열립니다</span>
       <div class="prog-track"><div class="prog-fill" id="theory-prog-fill"></div></div>
     </div>
@@ -327,13 +338,24 @@
   </div>
 </div>
 
-<script src="./job_counselor_theory.js"></script>
+<script src="./theory_s1.js"></script>
+<script src="./theory_s2.js"></script>
+<script src="./theory_s3.js"></script>
+<script src="./theory_s4.js"></script>
+<script src="./theory_s5.js"></script>
 <script src="./cbt_q1.js"></script>
 <script src="./cbt_q2.js"></script>
 <script src="./cbt_q3.js"></script>
 <script src="./cbt_q4.js"></script>
 <script src="./cbt_q5.js"></script>
 <script>
+const THEORY_DATA = {
+  1: window.THEORY_S1,
+  2: window.THEORY_S2,
+  3: window.THEORY_S3,
+  4: window.THEORY_S4,
+  5: window.THEORY_S5
+};
 const QUESTIONS = [
   ...(window.CBT_Q1 || []),
   ...(window.CBT_Q2 || []),
@@ -504,8 +526,10 @@ function renderTheory() {
             <span style="font-size:0.8rem; color:#94a3b8; flex-shrink:0;">접기/펼치기 ▾</span>
           </div>
           <div class="ch-body">
+            ${ch.easy ? `<div class="easy-box"><strong>💡 쉽게 이해하기 (초보자 눈높이 비유 & 핵심 원리)</strong>${formatKw(ch.easy)}</div>` : ''}
             ${secHtml}
             ${tblHtml}
+            ${ch.mnemonic ? `<div class="mnemonic-box">🧠 <strong>초고속 암기 공식:</strong> ${formatKw(ch.mnemonic)}</div>` : ''}
             <div class="trap-box">🔥 <strong>${formatKw(ch.trap)}</strong></div>
             <div class="ch-footer">
               <button class="btn ${isDone ? 'green' : ''}" onclick="toggleChapterDone('${ch.id}')">
@@ -718,8 +742,8 @@ function render() {
   }).join('');
 }
 
-// 초기 실행: 500문항 CBT 화면 바로 표시 (이론 교재 탭 원클릭 전환)
-switchView('cbt');
+// 초기 실행: 40단원 초상세 이론 교재 바로 표시 (500문항 CBT 탭 원클릭 전환)
+switchView('theory');
 </script>
 </body>
 </html>
