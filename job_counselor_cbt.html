@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2027 직업상담사 2급 올인원 (5과목 상세 이론 교재 + 500문항 CBT)</title>
+<title>2027 직업상담사 2급 필기+실기 완전 올인원 마스터</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -11,46 +11,54 @@
     font-family: 'Noto Sans KR', sans-serif;
     background: #0b1120;
     color: #f1f5f9;
-    padding: 14px 12px 80px;
-    line-height: 1.65;
+    padding: 8px 16px 60px;
+    line-height: 1.55;
+    font-size: 14px;
   }
-  .wrap { max-width: 960px; margin: 0 auto; }
+  .wrap { max-width: 1260px; margin: 0 auto; }
 
   .hero {
     background: linear-gradient(135deg, #1e293b, #0f172a);
-    border: 1.5px solid #38bdf8;
-    border-radius: 14px;
-    padding: 18px 20px;
-    margin-bottom: 14px;
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    padding: 9px 14px;
+    margin-bottom: 8px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
   }
-  .hero h1 { font-size: 1.25rem; font-weight: 900; color: #fbbf24; }
-  .hero p { font-size: 0.85rem; color: #94a3b8; margin-top: 3px; }
+  .hero h1 { font-size: 1.05rem; font-weight: 900; color: #fbbf24; line-height: 1.25; }
+  .hero p { font-size: 0.76rem; color: #94a3b8; margin-top: 2px; }
 
-  /* 최상위 메인 뷰 전환 (이론 교재 vs CBT 문제풀이) */
+  /* 최상위 4탭 네비게이션 (노트북 1줄 슬림 비율) */
   .main-switch {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px;
+  }
+  @media (max-width: 720px) {
+    .main-switch { grid-template-columns: repeat(2, 1fr); }
   }
   .main-tab {
-    padding: 14px 16px; border-radius: 12px; border: 2px solid #334155;
-    background: #111827; color: #cbd5e1; font-size: 1rem; font-weight: 900;
-    cursor: pointer; text-align: center; transition: all 0.18s; font-family: inherit;
+    padding: 8px 8px; border-radius: 9px; border: 1.5px solid #334155;
+    background: #111827; color: #cbd5e1; font-size: 0.88rem; font-weight: 900;
+    cursor: pointer; text-align: center; transition: all 0.15s; font-family: inherit;
   }
   .main-tab:hover { border-color: #38bdf8; }
   .main-tab.active-theory {
-    background: linear-gradient(135deg, #0284c7, #0369a1);
-    border-color: #38bdf8; color: #fff; box-shadow: 0 4px 18px rgba(56,189,248,0.28);
+    background: linear-gradient(135deg, #0284c7, #0369a1); border-color: #38bdf8; color: #fff;
   }
   .main-tab.active-cbt {
-    background: linear-gradient(135deg, #d97706, #b45309);
-    border-color: #fbbf24; color: #fff; box-shadow: 0 4px 18px rgba(251,191,36,0.28);
+    background: linear-gradient(135deg, #d97706, #b45309); border-color: #fbbf24; color: #fff;
   }
-  .main-tab small { display: block; font-size: 0.76rem; font-weight: 600; opacity: 0.9; margin-top: 2px; }
+  .main-tab.active-cheat {
+    background: linear-gradient(135deg, #e11d48, #be123c); border-color: #fb7185; color: #fff;
+  }
+  .main-tab.active-silgi {
+    background: linear-gradient(135deg, #059669, #047857); border-color: #34d399; color: #fff;
+  }
+  .main-tab small { display: block; font-size: 0.69rem; font-weight: 600; opacity: 0.88; margin-top: 1px; }
 
   .btn {
     border: 1px solid #334155; background: #1e293b; color: #e2e8f0;
-    padding: 7px 12px; border-radius: 8px; font-size: 0.83rem; font-weight: 700;
-    cursor: pointer; transition: all 0.15s; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 10px; border-radius: 7px; font-size: 0.79rem; font-weight: 700;
+    cursor: pointer; transition: all 0.15s; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
     font-family: inherit;
   }
   .btn:hover { border-color: #38bdf8; }
@@ -60,64 +68,72 @@
   .btn.rose { background: #e11d48; color: #fff; border-color: #f43f5e; }
   .btn.violet { background: #7c3aed; color: #fff; border-color: #a78bfa; }
 
+  .tts-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+    background: #0f172a; border: 1px solid #1e293b; border-radius: 8px;
+    padding: 5px 10px; margin-bottom: 8px; font-size: 0.76rem; color: #94a3b8;
+  }
+  .tts-bar select {
+    background: #1e293b; color: #f8fafc; border: 1px solid #475569; border-radius: 6px;
+    padding: 3px 6px; font-size: 0.76rem; font-weight: 700; font-family: inherit;
+  }
+
   .tabs {
-    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;
-    background: #111827; padding: 10px; border-radius: 10px; border: 1px solid #1f2937;
+    display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 7px;
+    background: #111827; padding: 7px 10px; border-radius: 9px; border: 1px solid #1f2937;
     align-items: center;
   }
-  .tabs-label { font-size: 0.78rem; font-weight: 800; color: #94a3b8; margin-right: 4px; }
+  .tabs-label { font-size: 0.75rem; font-weight: 800; color: #94a3b8; margin-right: 4px; }
   .toolbar {
-    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
-    background: #111827; padding: 10px 14px; border-radius: 10px; border: 1px solid #334155; margin-bottom: 12px;
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between;
+    background: #111827; padding: 7px 10px; border-radius: 9px; border: 1px solid #334155; margin-bottom: 8px;
   }
   .search-input {
-    flex: 1; min-width: 190px; padding: 8px 12px; border-radius: 8px;
-    border: 1.5px solid #334155; background: #0f172a; color: #f8fafc; font-size: 0.88rem; font-family: inherit;
+    flex: 1; min-width: 180px; padding: 6px 10px; border-radius: 7px;
+    border: 1px solid #334155; background: #0f172a; color: #f8fafc; font-size: 0.82rem; font-family: inherit;
   }
   .search-input:focus { outline: none; border-color: #38bdf8; }
 
   .status-bar {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
-    margin-bottom: 14px; padding: 10px 14px; border-radius: 10px;
-    background: #111827; border: 1px solid #334155; font-size: 0.85rem; font-weight: 700;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;
+    margin-bottom: 10px; padding: 7px 12px; border-radius: 9px;
+    background: #111827; border: 1px solid #334155; font-size: 0.8rem; font-weight: 700;
   }
-  .prog-track { width: 100%; height: 7px; background: #1e293b; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+  .prog-track { width: 100%; height: 5px; background: #1e293b; border-radius: 99px; overflow: hidden; margin-top: 4px; }
   .prog-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #fbbf24); width: 0%; transition: width 0.25s; }
 
   /* 이론 교재 스타일 */
   .subj-banner {
     background: linear-gradient(135deg, rgba(2,132,199,0.2), rgba(15,23,42,0.9));
-    border: 1.5px solid #0284c7; border-radius: 12px; padding: 14px 18px; margin-bottom: 14px;
+    border: 1.5px solid #0284c7; border-radius: 10px; padding: 10px 14px; margin-bottom: 10px;
   }
-  .subj-banner h2 { font-size: 1.08rem; color: #38bdf8; font-weight: 900; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .subj-banner h2 { font-size: 0.98rem; color: #38bdf8; font-weight: 900; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .badge-pill {
-    font-size: 0.74rem; background: rgba(251,191,36,0.18); color: #fbbf24;
-    border: 1px solid rgba(251,191,36,0.45); padding: 2px 9px; border-radius: 99px; font-weight: 800;
+    font-size: 0.72rem; background: rgba(251,191,36,0.18); color: #fbbf24;
+    border: 1px solid rgba(251,191,36,0.45); padding: 2px 8px; border-radius: 99px; font-weight: 800;
   }
-  .subj-banner p { font-size: 0.86rem; color: #cbd5e1; margin-top: 6px; }
+  .subj-banner p { font-size: 0.82rem; color: #cbd5e1; margin-top: 4px; }
 
   .ch-card {
-    background: #111827; border: 1.5px solid #334155; border-radius: 12px;
-    margin-bottom: 14px; overflow: hidden; transition: border-color 0.2s;
+    background: #111827; border: 1.5px solid #334155; border-radius: 10px;
+    margin-bottom: 12px; overflow: hidden; transition: border-color 0.2s;
   }
-  .ch-card.hot-card { border: 2px solid #f43f5e; box-shadow: 0 0 16px rgba(244,63,94,0.18); }
+  .ch-card.hot-card { border: 2px solid #f43f5e; box-shadow: 0 0 12px rgba(244,63,94,0.16); }
   .ch-card.done-card { border-color: #10b981; }
   .hot-badge {
     display: inline-flex; align-items: center; gap: 4px;
-    background: #e11d48; color: #fff; font-size: 0.72rem; font-weight: 900;
-    padding: 2px 8px; border-radius: 99px; margin-left: 6px; vertical-align: middle;
+    background: #e11d48; color: #fff; font-size: 0.7rem; font-weight: 900;
+    padding: 1px 7px; border-radius: 99px; margin-left: 6px; vertical-align: middle;
   }
-  .hot-reason {
-    margin-top: 5px; font-size: 0.8rem; font-weight: 700; color: #fda4af;
-  }
+  .hot-reason { margin-top: 3px; font-size: 0.78rem; font-weight: 700; color: #fda4af; }
   .ch-header {
-    padding: 14px 18px; background: #1e293b; cursor: pointer;
+    padding: 10px 14px; background: #1e293b; cursor: pointer;
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
   }
   .ch-header:hover { background: #26354d; }
-  .ch-title { font-size: 1.02rem; font-weight: 900; color: #f8fafc; }
-  .ch-summary { font-size: 0.83rem; color: #94a3b8; margin-top: 3px; }
-  .ch-body { padding: 16px 18px; display: block; }
+  .ch-title { font-size: 0.96rem; font-weight: 900; color: #f8fafc; }
+  .ch-summary { font-size: 0.8rem; color: #94a3b8; margin-top: 2px; }
+  .ch-body { padding: 13px 16px; display: block; }
   .ch-card.collapsed .ch-body { display: none; }
 
   .sec-block { margin-bottom: 15px; }
@@ -129,11 +145,9 @@
   .sec-list li {
     font-size: 0.91rem; color: #e2e8f0; padding-left: 14px; position: relative; line-height: 1.7;
   }
-  .sec-list li::before {
-    content: "•"; color: #fbbf24; font-weight: 900; position: absolute; left: 0;
-  }
+  .sec-list li::before { content: "•"; color: #fbbf24; font-weight: 900; position: absolute; left: 0; }
 
-  /* 암기 키워드 하이라이트 & 블라인드(가리기) 모드 */
+  /* 암기 키워드 하이라이트 & 블라인드 모드 */
   .kw {
     background: rgba(251,191,36,0.18); color: #fde68a; font-weight: 800;
     padding: 1px 5px; border-radius: 4px; border-bottom: 1.5px solid rgba(251,191,36,0.55);
@@ -147,12 +161,8 @@
     background: #334155; color: transparent; border-bottom: 1.5px dashed #fbbf24;
     cursor: pointer; user-select: none; padding: 1px 8px;
   }
-  body.blind-mode .kw.hot-kw {
-    background: #4c1d2e; border-bottom: 2px dashed #f43f5e;
-  }
-  body.blind-mode .kw::after {
-    content: "🙈"; font-size: 0.72rem; margin-left: -14px; color: #fbbf24;
-  }
+  body.blind-mode .kw.hot-kw { background: #4c1d2e; border-bottom: 2px dashed #f43f5e; }
+  body.blind-mode .kw::after { content: "🙈"; font-size: 0.72rem; margin-left: -14px; color: #fbbf24; }
   body.blind-mode .kw.revealed {
     background: rgba(16,185,129,0.25); color: #6ee7b7; border-bottom-color: #10b981;
   }
@@ -166,9 +176,8 @@
     background: #1e293b; color: #38bdf8; font-weight: 800; text-align: left;
     padding: 9px 11px; border: 1px solid #334155;
   }
-  .th-table td {
-    padding: 8px 11px; border: 1px solid #334155; color: #e2e8f0; vertical-align: top;
-  }
+  .th-table td { padding: 8px 11px; border: 1px solid #334155; color: #e2e8f0; vertical-align: top; }
+  .th-table tr.hot-row td { background: rgba(244,63,94,0.08); }
 
   .easy-box {
     margin-bottom: 14px; padding: 12px 15px; border-radius: 9px;
@@ -191,15 +200,35 @@
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
   }
 
+  /* 타이머 & OMR 패널 */
+  .timer-box {
+    display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    background: #0f172a; border: 1.5px solid #fbbf24; border-radius: 9px; padding: 5px 10px;
+  }
+  .timer-clock { font-size: 1.02rem; font-weight: 900; color: #fbbf24; font-variant-numeric: tabular-nums; min-width: 62px; text-align: center; }
+  .omr-panel {
+    background: #111827; border: 1.5px solid #38bdf8; border-radius: 12px;
+    padding: 14px; margin-bottom: 14px; display: none;
+  }
+  .omr-panel.show { display: block; }
+  .omr-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 5px; margin-top: 10px;
+  }
+  .omr-cell {
+    padding: 6px 2px; border-radius: 6px; border: 1px solid #334155; background: #1e293b;
+    color: #94a3b8; font-size: 0.76rem; font-weight: 800; cursor: pointer; text-align: center; font-family: inherit;
+  }
+  .omr-cell.answered { background: #0284c7; color: #fff; border-color: #38bdf8; }
+  .omr-cell.right { background: #10b981; color: #022c22; border-color: #34d399; }
+  .omr-cell.wrong { background: #e11d48; color: #fff; border-color: #f43f5e; }
+  .omr-cell.bm { box-shadow: 0 0 0 2px #fbbf24 inset; }
+
   /* CBT 문제풀이 스타일 */
   .q-card {
     background: #111827; border: 1.5px solid #334155; border-radius: 12px;
     padding: 18px 20px; margin-bottom: 14px;
   }
-  .q-card.hot-q-card {
-    border: 2px solid #f43f5e;
-    box-shadow: 0 0 14px rgba(244,63,94,0.18);
-  }
+  .q-card.hot-q-card { border: 2px solid #f43f5e; box-shadow: 0 0 14px rgba(244,63,94,0.18); }
   .q-card.hot-q-card .q-num { color: #ff6b81; }
   .q-card.hot-q-card .q-text { color: #ffe4e6; }
   .q-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
@@ -234,11 +263,22 @@
   }
   .exp-box.show { display: block; }
 
+  /* 2차 실기 입력칸 & 답안 박스 */
+  .silgi-input {
+    width: 100%; min-height: 74px; padding: 10px 12px; border-radius: 8px;
+    border: 1.5px solid #334155; background: #0f172a; color: #f8fafc;
+    font-size: 0.9rem; font-family: inherit; resize: vertical; margin-bottom: 10px;
+  }
+  .silgi-input:focus { outline: none; border-color: #34d399; }
+  .silgi-ans {
+    padding: 13px 15px; border-radius: 9px; background: rgba(16,185,129,0.11);
+    border-left: 4px solid #10b981; font-size: 0.91rem; color: #ecfdf5; line-height: 1.75;
+  }
+
   .pager {
     display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px;
     margin: 16px 0; padding: 12px; background: #111827; border-radius: 10px; border: 1px solid #334155;
   }
-
   .result-panel {
     background: #111827; border: 2px solid #fbbf24; border-radius: 12px;
     padding: 20px; margin-bottom: 16px; display: none;
@@ -252,7 +292,6 @@
   }
   .score-cell.fail { border-color: #f43f5e; background: rgba(244,63,94,0.12); }
   .score-cell.pass { border-color: #10b981; background: rgba(16,185,129,0.12); }
-
   .hidden { display: none !important; }
 </style>
 </head>
@@ -260,24 +299,46 @@
 <div class="wrap">
   <header class="hero">
     <div>
-      <h1>📘 2027 직업상담사 2급 올인원 (상세 이론 교재 + 500문항 CBT)</h1>
-      <p>교재·문제집 없이 웹에서 5과목 상세 이론 암기 → 실전 모의고사 5회분(500문항) 완전 정복</p>
+      <h1>🏆 2027 직업상담사 2급 필기+실기 완전 올인원 마스터</h1>
+      <p>40단원 초상세 이론 · 500문항 CBT(타이머·OMR) · 시험장 1장 치트시트 · 2차 실기 50선 · 음성 낭독</p>
     </div>
     <div style="display:flex; gap:6px; flex-wrap:wrap;">
-      <a class="btn" href="https://silgi.kr/written/career-counselor-2/2024/1" target="_blank" rel="noopener">🌐 실기닷컴 최신 기출</a>
-      <a class="btn" href="https://www.comcbt.com/" target="_blank" rel="noopener">📥 전자문제집 CBT(PDF)</a>
+      <a class="btn" href="https://silgi.kr/written/career-counselor-2/2024/1" target="_blank" rel="noopener">🌐 실기닷컴 기출</a>
+      <a class="btn" href="https://www.comcbt.com/" target="_blank" rel="noopener">📥 전자문제집 PDF</a>
     </div>
   </header>
 
-  <!-- 최상위 모드 전환 -->
+  <!-- 글로벌 음성 읽어주기(TTS) 컨트롤 바 -->
+  <div class="tts-bar">
+    <span id="tts-status">🔊 <strong>귀로 듣는 음성 학습(TTS)</strong> 대기 중 — 각 단원/문제의 [🔊 듣기] 버튼을 눌러보세요</span>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <label for="tts-rate">배속:</label>
+      <select id="tts-rate">
+        <option value="1.0">1.0x 보통</option>
+        <option value="1.2" selected>1.2x 빠름</option>
+        <option value="1.5">1.5x 초고속</option>
+      </select>
+      <button class="btn rose" onclick="stopTTS()">⏹️ 음성 정지</button>
+    </div>
+  </div>
+
+  <!-- 최상위 4탭 전환 -->
   <div class="main-switch">
     <button class="main-tab active-theory" id="tab-view-theory" onclick="switchView('theory')">
-      📘 5과목 초상세 이론 교재 (40단원)
-      <small>쉬운 비유 · 상세 해설 · 40개 비교표 · 암기 공식 · 빈칸 가리기</small>
+      📘 5과목 이론 (40단원)
+      <small>쉬운 비유 · 40비교표 · 빨간 필출</small>
     </button>
     <button class="main-tab" id="tab-view-cbt" onclick="switchView('cbt')">
-      🎯 500문항 CBT 기출 문제은행
-      <small>실전 5회분(회당 100문항) · 과목별 100문항 · 자동 채점</small>
+      🎯 500문항 CBT
+      <small>150분 타이머 · OMR · 5회 모의고사</small>
+    </button>
+    <button class="main-tab" id="tab-view-cheat" onclick="switchView('cheat')">
+      ⚡ 1장 치트시트
+      <small>시험장 10분컷 숫자·공식·두문자</small>
+    </button>
+    <button class="main-tab" id="tab-view-silgi" onclick="switchView('silgi')">
+      ✍️ 2차 실기 50선
+      <small>필답형 주관식 모범답안 & 연습</small>
     </button>
   </div>
 
@@ -304,50 +365,66 @@
 
     <div class="status-bar">
       <span id="theory-prog-text">이론 완독 진도: 0 / 40단원 (0%)</span>
-      <span style="color:#94a3b8; font-size:0.8rem;">💡 암기 가리기 ON 후 노란 박스를 터치하면 정답이 열립니다</span>
+      <span style="color:#94a3b8; font-size:0.8rem;">🔴 빨간색 = 2027 필출 예상 | 암기 가리기 ON 후 터치해 확인</span>
       <div class="prog-track"><div class="prog-fill" id="theory-prog-fill"></div></div>
     </div>
 
     <div id="theory-container"></div>
   </div>
 
-  <!-- ==================== 2. CBT 기출 뷰 (500문항) ==================== -->
+  <!-- ==================== 2. CBT 기출 뷰 (500문항 + 타이머 + OMR) ==================== -->
   <div id="view-cbt" class="hidden">
     <div class="toolbar">
-      <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button class="btn active" id="mode-study" onclick="setMode('study')">📖 학습 모드 (즉시 해설)</button>
-        <button class="btn" id="mode-exam" onclick="setMode('exam')">⏱️ 실전 CBT 모드</button>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+        <button class="btn active" id="mode-study" onclick="setMode('study')">📖 학습 모드</button>
+        <button class="btn" id="mode-exam" onclick="setMode('exam')">⏱️ 실전 CBT</button>
         <button class="btn rose" id="btn-cbt-hot" onclick="toggleCbtHotOnly()">🔥 2027 필출 문제만 OFF</button>
+        <button class="btn primary" id="btn-omr" onclick="toggleOMR()">📋 OMR 문항판</button>
       </div>
-      <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button class="btn green" onclick="gradeExam()">✅ 현재 범위 채점</button>
-        <button class="btn rose" onclick="resetAll()">🔄 전체 초기화</button>
+      <div class="timer-box">
+        <span>⏱️</span>
+        <span class="timer-clock" id="timer-display">150:00</span>
+        <button class="btn green" id="btn-timer-toggle" onclick="toggleTimer()">▶ 시작</button>
+        <button class="btn" onclick="resetTimer()">↺</button>
       </div>
+    </div>
+
+    <div class="toolbar" style="justify-content:flex-end; padding:8px 14px;">
+      <button class="btn green" onclick="gradeExam()">✅ 현재 회차 최종 채점</button>
+      <button class="btn rose" onclick="resetAll()">🔄 500문항 초기화</button>
     </div>
 
     <div class="result-panel" id="result-panel"></div>
 
-    <!-- 회차 선택 (실전 1~5회 모의고사 각 100문항 + 전체 500문항) -->
+    <!-- OMR 문항 이동 패널 -->
+    <div class="omr-panel" id="omr-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+        <strong style="color:#38bdf8; font-size:0.9rem;">📋 OMR 문항판 (번호 클릭 시 즉시 이동)</strong>
+        <span style="font-size:0.75rem; color:#94a3b8;">🟦풀이완료 · 🟩정답 · 🟥오답 · 🟨테두리=찜한문제</span>
+      </div>
+      <div class="omr-grid" id="omr-grid"></div>
+    </div>
+
     <nav class="tabs" id="set-tabs">
       <span class="tabs-label">📝 회차:</span>
       <button class="btn active" data-set="1" onclick="setRound(1, this)">1회 모의고사 (100)</button>
-      <button class="btn" data-set="2" onclick="setRound(2, this)">2회 모의고사 (100)</button>
-      <button class="btn" data-set="3" onclick="setRound(3, this)">3회 모의고사 (100)</button>
-      <button class="btn" data-set="4" onclick="setRound(4, this)">4회 모의고사 (100)</button>
-      <button class="btn" data-set="5" onclick="setRound(5, this)">5회 모의고사 (100)</button>
+      <button class="btn" data-set="2" onclick="setRound(2, this)">2회 (100)</button>
+      <button class="btn" data-set="3" onclick="setRound(3, this)">3회 (100)</button>
+      <button class="btn" data-set="4" onclick="setRound(4, this)">4회 (100)</button>
+      <button class="btn" data-set="5" onclick="setRound(5, this)">5회 (100)</button>
       <button class="btn primary" data-set="0" onclick="setRound(0, this)">📚 전체 500문항</button>
     </nav>
 
-    <!-- 과목 필터 -->
     <nav class="tabs" id="subj-tabs">
       <span class="tabs-label">📂 과목:</span>
       <button class="btn active" data-subj="0" onclick="setSubj(0, this)">전체 과목</button>
-      <button class="btn" data-subj="1" onclick="setSubj(1, this)">1. 직업상담학</button>
-      <button class="btn" data-subj="2" onclick="setSubj(2, this)">2. 직업심리학</button>
-      <button class="btn" data-subj="3" onclick="setSubj(3, this)">3. 직업정보론</button>
-      <button class="btn" data-subj="4" onclick="setSubj(4, this)">4. 노동시장론</button>
-      <button class="btn" data-subj="5" onclick="setSubj(5, this)">5. 노동관계법규</button>
-      <button class="btn rose" data-subj="-1" onclick="setSubj(-1, this)">❌ 오답만 보기</button>
+      <button class="btn" data-subj="1" onclick="setSubj(1, this)">1. 상담학</button>
+      <button class="btn" data-subj="2" onclick="setSubj(2, this)">2. 심리학</button>
+      <button class="btn" data-subj="3" onclick="setSubj(3, this)">3. 정보론</button>
+      <button class="btn" data-subj="4" onclick="setSubj(4, this)">4. 시장론</button>
+      <button class="btn" data-subj="5" onclick="setSubj(5, this)">5. 법규</button>
+      <button class="btn" style="border-color:#fbbf24; color:#fbbf24;" data-subj="-2" onclick="setSubj(-2, this)">⭐ 찜한 문제</button>
+      <button class="btn rose" data-subj="-1" onclick="setSubj(-1, this)">❌ 오답만</button>
     </nav>
 
     <div class="status-bar">
@@ -359,6 +436,37 @@
     <div class="pager" id="pager-top"></div>
     <main id="q-container"></main>
     <div class="pager" id="pager-bottom"></div>
+  </div>
+
+  <!-- ==================== 3. 1장 치트시트 뷰 ==================== -->
+  <div id="view-cheat" class="hidden">
+    <div class="toolbar">
+      <strong style="color:#fda4af; font-size:0.95rem;">⚡ 시험장 직전 10분컷「필수 숫자 · 계산 공식 · 최강 두문자」1장 요약</strong>
+      <button class="btn violet" id="btn-blind-cheat" onclick="toggleBlindMode()">🙈 암기 가리기 OFF</button>
+    </div>
+    <div id="cheat-container"></div>
+  </div>
+
+  <!-- ==================== 4. 2차 실기 50선 뷰 ==================== -->
+  <div id="view-silgi" class="hidden">
+    <nav class="tabs" id="silgi-tabs">
+      <button class="btn active" onclick="setSilgiCat('ALL', this)">📚 전체 50선</button>
+      <button class="btn rose" onclick="setSilgiCat('HOT', this)">🔥 2027 초빈출 25선</button>
+      <button class="btn" onclick="setSilgiCat('직업상담학', this)">1. 직업상담학 (15)</button>
+      <button class="btn" onclick="setSilgiCat('직업심리학', this)">2. 직업심리학 (15)</button>
+      <button class="btn" onclick="setSilgiCat('직업정보론', this)">3. 직업정보론 (10)</button>
+      <button class="btn" onclick="setSilgiCat('노동시장론', this)">4. 노동시장론 (10)</button>
+    </nav>
+
+    <div class="toolbar">
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn violet" id="btn-blind-silgi" onclick="toggleBlindMode()">🙈 핵심 키워드 가리기 OFF</button>
+        <button class="btn" id="btn-silgi-hideall" onclick="toggleSilgiHideAll()">👁️ 모범답안 모두 숨기기</button>
+      </div>
+      <span id="silgi-prog-text" style="font-size:0.84rem; font-weight:800; color:#34d399;">실기 암기 완료: 0 / 50문항</span>
+    </div>
+
+    <div id="silgi-container"></div>
   </div>
 </div>
 
@@ -372,33 +480,62 @@
 <script src="./cbt_q3.js"></script>
 <script src="./cbt_q4.js"></script>
 <script src="./cbt_q5.js"></script>
+<script src="./cheatsheet_data.js"></script>
+<script src="./silgi_50.js"></script>
 <script>
 const THEORY_DATA = {
-  1: window.THEORY_S1,
-  2: window.THEORY_S2,
-  3: window.THEORY_S3,
-  4: window.THEORY_S4,
-  5: window.THEORY_S5
+  1: window.THEORY_S1, 2: window.THEORY_S2, 3: window.THEORY_S3, 4: window.THEORY_S4, 5: window.THEORY_S5
 };
 const QUESTIONS = [
-  ...(window.CBT_Q1 || []),
-  ...(window.CBT_Q2 || []),
-  ...(window.CBT_Q3 || []),
-  ...(window.CBT_Q4 || []),
-  ...(window.CBT_Q5 || [])
+  ...(window.CBT_Q1 || []), ...(window.CBT_Q2 || []), ...(window.CBT_Q3 || []),
+  ...(window.CBT_Q4 || []), ...(window.CBT_Q5 || [])
 ];
+const SILGI_LIST = window.SILGI_50 || [];
 
 const STORE_KEY = 'job_counselor_cbt_500_v1';
+const BOOKMARK_KEY = 'job_counselor_cbt_bm_v1';
 const THEORY_DONE_KEY = 'job_counselor_theory_done_v1';
+const SILGI_DONE_KEY = 'job_counselor_silgi_done_v1';
+const SILGI_NOTE_KEY = 'job_counselor_silgi_note_v1';
 const PAGE_SIZE = 20;
 
-let activeView = 'cbt';    // 500문항 요청에 맞춰 CBT 또는 이론 자유 전환
-let theorySubj = 1;        // 1..5 or 0(all)
+let activeView = 'theory';
+let theorySubj = 1;
 let blindMode = false;
 let hotOnlyMode = false;
 let doneChapters = {};
 
-// 2027년 1회차 출제 확률 90%+ 초고빈출(필출) 단원 & 출제 패턴 분석
+let mode = 'study';
+let cbtHotOnly = false;
+let curSet = 1;
+let curSubj = 0; // 0=all, 1..5, -1=wrong, -2=bookmarked
+let curPage = 1;
+let graded = false;
+let answers = {};
+let bookmarks = {};
+
+let silgiCat = 'ALL';
+let silgiHideAll = false;
+let silgiDone = {};
+let silgiNotes = {};
+
+// 150분 실전 타이머 상태
+let timerSec = 150 * 60;
+let timerInterval = null;
+
+try { answers = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) {}
+try { bookmarks = JSON.parse(localStorage.getItem(BOOKMARK_KEY) || '{}'); } catch (e) {}
+try { doneChapters = JSON.parse(localStorage.getItem(THEORY_DONE_KEY) || '{}'); } catch (e) {}
+try { silgiDone = JSON.parse(localStorage.getItem(SILGI_DONE_KEY) || '{}'); } catch (e) {}
+try { silgiNotes = JSON.parse(localStorage.getItem(SILGI_NOTE_KEY) || '{}'); } catch (e) {}
+
+function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(answers)); } catch (e) {} }
+function saveBm() { try { localStorage.setItem(BOOKMARK_KEY, JSON.stringify(bookmarks)); } catch (e) {} }
+function saveTheoryDone() { try { localStorage.setItem(THEORY_DONE_KEY, JSON.stringify(doneChapters)); } catch (e) {} }
+function saveSilgiDone() { try { localStorage.setItem(SILGI_DONE_KEY, JSON.stringify(silgiDone)); } catch (e) {} }
+function saveSilgiNotes() { try { localStorage.setItem(SILGI_NOTE_KEY, JSON.stringify(silgiNotes)); } catch (e) {} }
+
+// 2027 필출 단원 & 키워드
 const HOT_CHAPTERS_2027 = {
   s1_c4: "최근 CBT 매회 2~3문항 출제: 체계적 둔감법·REBT 논박·인지적 오류",
   s1_c6: "1과목 부동의 출제 1순위: 윌리엄슨 6단계(분-종-진-예-상-추)·보딘 5대원인",
@@ -430,37 +567,45 @@ const HOT_CHAPTERS_2027 = {
   s5_c8: "최근 빈출 상승: 채용절차법 금지 개인정보(30인 이상)·최저임금 8월 5일"
 };
 
-// 본문 내 2027 초고빈출 키워드 → 빨간색 강조 패턴
-const HOT_KW_REGEX = /(분석|종합|진단|예후|추수지도|분-종-진-예-상-추|의존성|정보의 부족|내적 갈등|확신의 결여|일치성|일관성|변별성|정체성|계측성|공감적 이해|무조건적 긍정적 존중|체계적 둔감법|논박|탈숙고|진로사정|전형적인 하루|강점과 장애|비밀보장|자살·타해|확립기|안정화|공고화|진전|흥미|성역할|호기심|인내심|융통성|낙관성|위험감수|만족\(Satisfaction\)|만족성|50 \+ 10Z|T점수|검사-재검사|예언 타당도|공인|필요조건|PAQ|FJA|CIT|직무기술서|직무명세서|고긴장|정서적 고갈|신속성|탄력성|계속성|경제성|윤리성|사회성|취업시간|수입 우선|최근의 직업|부가가치|산출액|4kg|8kg|20kg|40kg|기술사|기능장|고용24|구인배수|마셜|파생수요|클수록|대체하기 쉬울수록|경제활동인구|15세 이상|실업률|고용률|후방굴절|소득효과|대체효과|실망근로자|수요독점|보상적|효율성 임금|마찰적|구조적|직업훈련|단기 필립스|역\(-\)|수직선|내부노동시장|40시간|8시간|12시간|30분 이상|1시간 이상|50%|100%|80%|15일|30일 전|통상임금|평균임금|3개월 이내|18개월|180일|7일간|고용정책심의회|5년마다|신고|등록|허가|매년 1회|1년 이상|15시간 이상|14일 이내|30명 이상|용모·키·체중|8월 5일|단결권|단체교섭권|단체행동권)/;
+const HOT_KW_REGEX = /(분석|종합|진단|예후|추수지도|분-종-진-예-상-추|의존성|정보의 부족|내적 갈등|확신의 결여|일치성|일관성|변별성|정체성|계측성|공감적 이해|무조건적 긍정적 존중|체계적 둔감법|논박|탈숙고|진로사정|전형적인 하루|강점과 장애|비밀보장|자살·타해|확립기|안정화|공고화|진전|흥미|성역할|호기심|인내심|융통성|낙관성|위험감수|만족\(Satisfaction\)|만족성|50 \+ 10Z|T점수|검사-재검사|예언 타당도|공인|필요조건|PAQ|FJA|CIT|직무기술서|직무명세서|고긴장|정서적 고갈|신속성|탄력성|계속성|경제성|윤리성|사회성|취업시간|수입 우선|최근의 직업|부가가치|산출액|4kg|8kg|20kg|40kg|기술사|기능장|고용24|구인배수|마셜|파생수요|클수록|대체하기 쉬울수록|경제활동인구|15세 이상|실업률|고용률|후방굴절|소득효과|대체효과|실망근로자|수요독점|보상적|효율성 임금|마찰적|구조적|직업훈련|단기 필립스|역\(-\)|수직선|내부노동시장|40시간|8시간|12시간|30분|1시간|50%|100%|80%|15일|30일|통상임금|평균임금|3개월|18개월|180일|7일|고용정책심의회|5년마다|신고|등록|허가|매년 1회|1년 이상|15시간 이상|14일|30명 이상|용모·키·체중|8월 5일|단결권|단체교섭권|단체행동권)/;
 
-let mode = 'study'; // 'study' or 'exam'
-let cbtHotOnly = false;
-let curSet = 1;     // 1..5 (회당 100문항) or 0 (전체 500문항)
-let curSubj = 0;    // 0=all, 1..5=subj, -1=wrong only
-let curPage = 1;
-let graded = false;
-let answers = {};
-
-try { answers = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) { answers = {}; }
-try { doneChapters = JSON.parse(localStorage.getItem(THEORY_DONE_KEY) || '{}'); } catch (e) { doneChapters = {}; }
-
-function save() {
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(answers)); } catch (e) {}
+/* ================= TTS 음성 읽어주기 ================= */
+function speakText(text, label) {
+  if (!('speechSynthesis' in window)) {
+    alert('이 브라우저는 음성 읽어주기(TTS)를 지원하지 않습니다.');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const clean = text.replace(/\{\{|\}\}/g, '').replace(/[•🔥💡🧠📌✅⬜🎯📘]/g, ' ');
+  const utter = new SpeechSynthesisUtterance(clean);
+  utter.lang = 'ko-KR';
+  utter.rate = parseFloat(document.getElementById('tts-rate').value || '1.2');
+  utter.onstart = () => {
+    document.getElementById('tts-status').innerHTML = `🔊 <strong>낭독 중:</strong> ${label}`;
+  };
+  utter.onend = () => {
+    document.getElementById('tts-status').innerHTML = `🔊 <strong>음성 낭독 완료</strong> — 다른 단원이나 문제를 눌러 계속 들으세요`;
+  };
+  window.speechSynthesis.speak(utter);
 }
-function saveTheoryDone() {
-  try { localStorage.setItem(THEORY_DONE_KEY, JSON.stringify(doneChapters)); } catch (e) {}
+
+function stopTTS() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  document.getElementById('tts-status').innerHTML = `⏹️ <strong>음성 정지됨</strong>`;
 }
 
+/* ================= 최상위 4탭 전환 ================= */
 function switchView(v) {
   activeView = v;
-  document.getElementById('view-theory').classList.toggle('hidden', v !== 'theory');
-  document.getElementById('view-cbt').classList.toggle('hidden', v !== 'cbt');
-  const tBtn = document.getElementById('tab-view-theory');
-  const cBtn = document.getElementById('tab-view-cbt');
-  tBtn.className = 'main-tab' + (v === 'theory' ? ' active-theory' : '');
-  cBtn.className = 'main-tab' + (v === 'cbt' ? ' active-cbt' : '');
+  ['theory', 'cbt', 'cheat', 'silgi'].forEach(k => {
+    document.getElementById('view-' + k).classList.toggle('hidden', k !== v);
+    const btn = document.getElementById('tab-view-' + k);
+    btn.className = 'main-tab' + (k === v ? ' active-' + k : '');
+  });
   if (v === 'theory') renderTheory();
-  else render();
+  else if (v === 'cbt') render();
+  else if (v === 'cheat') renderCheatsheet();
+  else if (v === 'silgi') renderSilgi();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -474,20 +619,12 @@ function goCbtBySubj(s) {
   setSubj(s, btn);
 }
 
-/* ================= 이론 교재 렌더러 ================= */
+/* ================= 암기 가리기 공통 ================= */
 function formatKw(text) {
-  return text.replace(/\{\{([^}]+)\}\}/g, (_, inner) => {
+  return String(text || '').replace(/\{\{([^}]+)\}\}/g, (_, inner) => {
     const isHot = HOT_KW_REGEX.test(inner);
     return `<span class="kw${isHot ? ' hot-kw' : ''}" onclick="revealKw(event, this)">${inner}</span>`;
   });
-}
-
-function toggleHotOnly() {
-  hotOnlyMode = !hotOnlyMode;
-  const btn = document.getElementById('btn-hot-only');
-  btn.textContent = hotOnlyMode ? '🔥 2027 필출만 보기 ON' : '🔥 2027 필출만 보기 OFF';
-  btn.classList.toggle('active', hotOnlyMode);
-  renderTheory();
 }
 
 function revealKw(ev, el) {
@@ -499,12 +636,26 @@ function revealKw(ev, el) {
 function toggleBlindMode() {
   blindMode = !blindMode;
   document.body.classList.toggle('blind-mode', blindMode);
-  const btn = document.getElementById('btn-blind');
-  btn.textContent = blindMode ? '👁️ 암기 가리기 ON (터치해 확인)' : '🙈 암기 가리기 OFF';
-  btn.classList.toggle('active', blindMode);
+  const label = blindMode ? '👁️ 암기 가리기 ON (터치해 확인)' : '🙈 암기 가리기 OFF';
+  ['btn-blind', 'btn-blind-cheat', 'btn-blind-silgi'].forEach(id => {
+    const b = document.getElementById(id);
+    if (b) {
+      b.textContent = label;
+      b.classList.toggle('active', blindMode);
+    }
+  });
   if (!blindMode) {
     document.querySelectorAll('.kw.revealed').forEach(k => k.classList.remove('revealed'));
   }
+}
+
+/* ================= 1. 이론 교재 렌더러 ================= */
+function toggleHotOnly() {
+  hotOnlyMode = !hotOnlyMode;
+  const btn = document.getElementById('btn-hot-only');
+  btn.textContent = hotOnlyMode ? '🔥 2027 필출만 보기 ON' : '🔥 2027 필출만 보기 OFF';
+  btn.classList.toggle('active', hotOnlyMode);
+  renderTheory();
 }
 
 function setTheorySubj(s, btn) {
@@ -514,32 +665,32 @@ function setTheorySubj(s, btn) {
   renderTheory();
 }
 
-function toggleChapter(el) {
-  el.closest('.ch-card').classList.toggle('collapsed');
-}
-
+function toggleChapter(el) { el.closest('.ch-card').classList.toggle('collapsed'); }
 function toggleAllChapters(collapse) {
-  document.querySelectorAll('#theory-container .ch-card').forEach(c => {
-    c.classList.toggle('collapsed', collapse);
-  });
+  document.querySelectorAll('#theory-container .ch-card').forEach(c => c.classList.toggle('collapsed', collapse));
 }
-
 function toggleChapterDone(cid) {
   doneChapters[cid] = !doneChapters[cid];
   saveTheoryDone();
   renderTheory();
 }
 
-function renderTheory() {
-  if (typeof THEORY_DATA === 'undefined') return;
-  const query = (document.getElementById('theory-search').value || '').trim().toLowerCase();
+function speakChapter(sKey, chId) {
+  const ch = THEORY_DATA[sKey].chapters.find(c => c.id === chId);
+  if (!ch) return;
+  const parts = [ch.title, ch.summary, ch.easy || ''];
+  ch.sections.forEach(s => { parts.push(s.heading); parts.push(...s.bullets); });
+  if (ch.mnemonic) parts.push('암기 공식: ' + ch.mnemonic);
+  parts.push(ch.trap);
+  speakText(parts.join('. '), ch.title);
+}
 
+function renderTheory() {
+  const query = (document.getElementById('theory-search').value || '').trim().toLowerCase();
   let totalCh = 0, doneCnt = 0;
   Object.values(THEORY_DATA).forEach(subj => {
-    subj.chapters.forEach(ch => {
-      totalCh++;
-      if (doneChapters[ch.id]) doneCnt++;
-    });
+    if (!subj) return;
+    subj.chapters.forEach(ch => { totalCh++; if (doneChapters[ch.id]) doneCnt++; });
   });
   const pct = totalCh ? Math.round((doneCnt / totalCh) * 100) : 0;
   document.getElementById('theory-prog-text').textContent = `이론 완독 진도: ${doneCnt} / ${totalCh}단원 (${pct}%)`;
@@ -550,6 +701,7 @@ function renderTheory() {
 
   subjKeys.forEach(sKey => {
     const subj = THEORY_DATA[sKey];
+    if (!subj) return;
     const matchedChapters = subj.chapters.filter(ch => {
       if (hotOnlyMode && !HOT_CHAPTERS_2027[ch.id]) return false;
       if (!query) return true;
@@ -566,12 +718,11 @@ function renderTheory() {
 
     matchedChapters.forEach(ch => {
       const isDone = !!doneChapters[ch.id];
+      const hotReason = HOT_CHAPTERS_2027[ch.id];
       const secHtml = ch.sections.map(sec => `
         <div class="sec-block">
           <div class="sec-heading">${sec.heading}</div>
-          <ul class="sec-list">
-            ${sec.bullets.map(b => `<li>${formatKw(b)}</li>`).join('')}
-          </ul>
+          <ul class="sec-list">${sec.bullets.map(b => `<li>${formatKw(b)}</li>`).join('')}</ul>
         </div>
       `).join('');
 
@@ -581,15 +732,12 @@ function renderTheory() {
           <div class="th-table-wrap">
             <table class="th-table">
               <thead><tr>${ch.table.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
-              <tbody>
-                ${ch.table.rows.map(r => `<tr>${r.map(cell => `<td>${formatKw(cell)}</td>`).join('')}</tr>`).join('')}
-              </tbody>
+              <tbody>${ch.table.rows.map(r => `<tr>${r.map(cell => `<td>${formatKw(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
             </table>
           </div>
         `;
       }
 
-      const hotReason = HOT_CHAPTERS_2027[ch.id];
       html += `
         <article class="ch-card ${hotReason ? 'hot-card' : ''} ${isDone ? 'done-card' : ''}">
           <div class="ch-header" onclick="toggleChapter(this)">
@@ -607,11 +755,14 @@ function renderTheory() {
             ${ch.mnemonic ? `<div class="mnemonic-box">🧠 <strong>초고속 암기 공식:</strong> ${formatKw(ch.mnemonic)}</div>` : ''}
             <div class="trap-box">🔥 <strong>${formatKw(ch.trap)}</strong></div>
             <div class="ch-footer">
-              <button class="btn ${isDone ? 'green' : ''}" onclick="toggleChapterDone('${ch.id}')">
-                ${isDone ? '✅ 학습 완료됨' : '⬜ 학습 완료 체크'}
-              </button>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn ${isDone ? 'green' : ''}" onclick="toggleChapterDone('${ch.id}')">
+                  ${isDone ? '✅ 학습 완료됨' : '⬜ 학습 완료 체크'}
+                </button>
+                <button class="btn violet" onclick="speakChapter(${sKey}, '${ch.id}')">🔊 이 단원 듣기</button>
+              </div>
               <button class="btn primary" onclick="goCbtBySubj(${sKey})">
-                🎯 ${sKey}과목 100문항 CBT 풀러가기 →
+                🎯 ${sKey}과목 100문항 CBT →
               </button>
             </div>
           </div>
@@ -620,16 +771,92 @@ function renderTheory() {
     });
   });
 
-  if (!html) {
-    html = `<div class="q-card" style="text-align:center; color:#94a3b8; padding:36px;">검색어 "${query}"에 해당하는 이론 내용이 없습니다.</div>`;
-  }
-  document.getElementById('theory-container').innerHTML = html;
+  document.getElementById('theory-container').innerHTML = html || `<div class="q-card" style="text-align:center; color:#94a3b8; padding:36px;">해당 조건에 맞는 이론 단원이 없습니다.</div>`;
 }
 
-/* ================= CBT 500문항 렌더러 ================= */
-function isHotQuestion(q) {
-  return HOT_KW_REGEX.test(q.q + ' ' + q.exp);
+/* ================= 2. 150분 타이머 & OMR & CBT 500문항 ================= */
+function updateTimerDisplay() {
+  const m = Math.floor(timerSec / 60);
+  const s = timerSec % 60;
+  document.getElementById('timer-display').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
+
+function toggleTimer() {
+  const btn = document.getElementById('btn-timer-toggle');
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    btn.textContent = '▶ 계속';
+  } else {
+    btn.textContent = '⏸ 일시정지';
+    timerInterval = setInterval(() => {
+      if (timerSec > 0) {
+        timerSec--;
+        updateTimerDisplay();
+      } else {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        alert('⏱️ 150분 시험 시간이 종료되었습니다! 최종 채점을 진행해 보세요.');
+      }
+    }, 1000);
+  }
+}
+
+function resetTimer() {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  timerSec = 150 * 60;
+  document.getElementById('btn-timer-toggle').textContent = '▶ 시작';
+  updateTimerDisplay();
+}
+
+function toggleOMR() {
+  const p = document.getElementById('omr-panel');
+  p.classList.toggle('show');
+  document.getElementById('btn-omr').classList.toggle('active', p.classList.contains('show'));
+  if (p.classList.contains('show')) renderOMR(getScopedQuestions());
+}
+
+function jumpToQuestion(idxInList) {
+  curPage = Math.floor(idxInList / PAGE_SIZE) + 1;
+  render();
+  setTimeout(() => {
+    const cards = document.querySelectorAll('#q-container .q-card');
+    const localIdx = idxInList % PAGE_SIZE;
+    if (cards[localIdx]) cards[localIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 60);
+}
+
+function renderOMR(list) {
+  const grid = document.getElementById('omr-grid');
+  if (!grid) return;
+  const showResult = (mode === 'study' || graded);
+  grid.innerHTML = list.map((q, i) => {
+    const pick = answers[q.id];
+    let cls = 'omr-cell';
+    if (bookmarks[q.id]) cls += ' bm';
+    if (pick !== undefined) {
+      if (showResult) cls += (pick === q.ans ? ' right' : ' wrong');
+      else cls += ' answered';
+    }
+    return `<button class="${cls}" onclick="jumpToQuestion(${i})">${i + 1}</button>`;
+  }).join('');
+}
+
+function toggleBookmark(qid) {
+  bookmarks[qid] = !bookmarks[qid];
+  saveBm();
+  render();
+}
+
+function speakQuestion(qid) {
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  const nums = ['1번', '2번', '3번', '4번'];
+  const text = `${q.subj_name} 문제. ${q.q}. 정답은 ${nums[q.ans]} ${q.opts[q.ans]}. 해설: ${q.exp}`;
+  speakText(text, `문항 #${q.id} 해설`);
+}
+
+function isHotQuestion(q) { return HOT_KW_REGEX.test(q.q + ' ' + q.exp); }
 
 function toggleCbtHotOnly() {
   cbtHotOnly = !cbtHotOnly;
@@ -645,6 +872,7 @@ function getScopedQuestions() {
     if (curSet !== 0 && q.set !== curSet) return false;
     if (cbtHotOnly && !isHotQuestion(q)) return false;
     if (curSubj === -1) return answers[q.id] !== undefined && answers[q.id] !== q.ans;
+    if (curSubj === -2) return !!bookmarks[q.id];
     if (curSubj !== 0 && q.subj !== curSubj) return false;
     return true;
   });
@@ -660,9 +888,7 @@ function setMode(m) {
 }
 
 function setRound(r, btn) {
-  curSet = r;
-  curPage = 1;
-  graded = false;
+  curSet = r; curPage = 1; graded = false;
   document.getElementById('result-panel').classList.remove('show');
   document.querySelectorAll('#set-tabs .btn').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
@@ -670,23 +896,19 @@ function setRound(r, btn) {
 }
 
 function setSubj(s, btn) {
-  curSubj = s;
-  curPage = 1;
+  curSubj = s; curPage = 1;
   document.querySelectorAll('#subj-tabs .btn').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
   render();
 }
 
 function goPage(p) {
-  curPage = p;
-  render();
+  curPage = p; render();
   window.scrollTo({ top: 180, behavior: 'smooth' });
 }
 
 function selectOpt(qid, optIdx) {
-  answers[qid] = optIdx;
-  save();
-  render();
+  answers[qid] = optIdx; save(); render();
 }
 
 function gradeExam() {
@@ -699,15 +921,11 @@ function gradeExam() {
 
   targetPool.forEach(q => {
     subjTotal[q.subj]++;
-    if (answers[q.id] === q.ans) {
-      subjRight[q.subj]++;
-      totalRight++;
-    }
+    if (answers[q.id] === q.ans) { subjRight[q.subj]++; totalRight++; }
   });
 
   const avg = targetPool.length ? Math.round((totalRight / targetPool.length) * 100) : 0;
-  let hasFail = false;
-  let cells = '';
+  let hasFail = false, cells = '';
   for (let s = 1; s <= 5; s++) {
     const sc = subjTotal[s] ? Math.round((subjRight[s] / subjTotal[s]) * 100) : 0;
     const isFail = sc < 40;
@@ -738,9 +956,7 @@ function gradeExam() {
 
 function resetAll() {
   if (!confirm('500문항 전체 풀이 기록을 초기화할까요?')) return;
-  answers = {};
-  graded = false;
-  save();
+  answers = {}; graded = false; save();
   document.getElementById('result-panel').classList.remove('show');
   render();
 }
@@ -759,10 +975,11 @@ function renderPager(totalItems, totalPages) {
     out += `<span style="font-size:0.78rem; color:#94a3b8; margin-left:6px;">(${curPage}/${totalPages} 페이지 · 총 ${totalItems}문항)</span>`;
     return out;
   })();
-  document.getElementById('pager-top').innerHTML = html;
-  document.getElementById('pager-top').classList.toggle('hidden', !html);
-  document.getElementById('pager-bottom').innerHTML = html;
-  document.getElementById('pager-bottom').classList.toggle('hidden', !html);
+  ['pager-top', 'pager-bottom'].forEach(id => {
+    const el = document.getElementById(id);
+    el.innerHTML = html;
+    el.classList.toggle('hidden', !html);
+  });
 }
 
 function render() {
@@ -782,13 +999,15 @@ function render() {
     : `실전 CBT 진행 중 (채점 전)`;
   document.getElementById('prog-fill').style.width = `${(answeredCnt / totalScope) * 100}%`;
 
+  if (document.getElementById('omr-panel').classList.contains('show')) renderOMR(list);
+
   const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
   if (curPage > totalPages) curPage = totalPages;
   renderPager(list.length, totalPages);
 
   const box = document.getElementById('q-container');
   if (list.length === 0) {
-    box.innerHTML = `<div class="q-card" style="text-align:center; color:#94a3b8; padding:36px;">표시할 문항이 없습니다. (오답이 없거나 아직 풀지 않으셨습니다!)</div>`;
+    box.innerHTML = `<div class="q-card" style="text-align:center; color:#94a3b8; padding:36px;">표시할 문항이 없습니다.</div>`;
     return;
   }
 
@@ -799,6 +1018,8 @@ function render() {
   box.innerHTML = pageItems.map((q, idxInPage) => {
     const pick = answers[q.id];
     const reveal = (mode === 'study' && pick !== undefined) || graded;
+    const hotQ = isHotQuestion(q);
+    const isBm = !!bookmarks[q.id];
     const optsHtml = q.opts.map((o, idx) => {
       let cls = 'opt-btn';
       if (pick === idx) cls += ' selected';
@@ -807,32 +1028,161 @@ function render() {
         else if (pick === idx && idx !== q.ans) cls += ' wrong';
       }
       return `<button class="${cls}" onclick="selectOpt(${q.id}, ${idx})">
-        <span class="opt-num">${nums[idx]}</span>
-        <span>${o}</span>
+        <span class="opt-num">${nums[idx]}</span><span>${o}</span>
       </button>`;
     }).join('');
 
-    const hotQ = isHotQuestion(q);
     return `
       <section class="q-card ${hotQ ? 'hot-q-card' : ''}">
         <div class="q-meta">
           <span class="q-num">${hotQ ? '🔥 ' : ''}문항 ${startIdx + idxInPage + 1} <span style="font-size:0.76rem; color:#64748b;">(#${q.id})</span>${hotQ ? '<span class="hot-badge">2027 필출 예상</span>' : ''}</span>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
             <span class="set-tag">${q.set}회차</span>
             <span class="subj-tag">${q.subj}과목 · ${q.subj_name}</span>
+            <button class="btn ${isBm ? 'active' : ''}" style="padding:3px 8px; font-size:0.75rem;" onclick="toggleBookmark(${q.id})">${isBm ? '⭐ 찜됨' : '☆ 찜'}</button>
           </div>
         </div>
         <div class="q-text">${q.q}</div>
         <div class="opts">${optsHtml}</div>
         <div class="exp-box ${reveal ? 'show' : ''}">
-          <strong>💡 정답: ${nums[q.ans]}</strong> — ${q.exp}
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+            <div><strong>💡 정답: ${nums[q.ans]}</strong> — ${q.exp}</div>
+            <button class="btn violet" style="padding:3px 8px; font-size:0.74rem; flex-shrink:0;" onclick="speakQuestion(${q.id})">🔊 듣기</button>
+          </div>
         </div>
       </section>
     `;
   }).join('');
 }
 
-// 초기 실행: 40단원 초상세 이론 교재 바로 표시 (500문항 CBT 탭 원클릭 전환)
+/* ================= 3. 1장 치트시트 렌더러 ================= */
+function renderCheatsheet() {
+  const cs = window.CHEATSHEET_DATA;
+  if (!cs) return;
+  const numRows = cs.numbers.map(n => `
+    <tr class="${n.hot ? 'hot-row' : ''}">
+      <td style="white-space:nowrap; color:#94a3b8; font-size:0.8rem;">${n.cat}</td>
+      <td>${n.hot ? '🔥 ' : ''}${n.item}</td>
+      <td><strong>${formatKw(n.val)}</strong></td>
+    </tr>
+  `).join('');
+
+  const formRows = cs.formulas.map(f => `
+    <tr class="${f.hot ? 'hot-row' : ''}">
+      <td>${f.hot ? '🔥 ' : ''}<strong>${f.name}</strong></td>
+      <td>${formatKw(f.formula)}</td>
+      <td style="color:#94a3b8; font-size:0.82rem;">${f.note}</td>
+    </tr>
+  `).join('');
+
+  const mnemCards = cs.mnemonics.map(m => `
+    <div class="q-card ${m.hot ? 'hot-q-card' : ''}" style="padding:13px 16px; margin-bottom:10px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:5px;">
+        <strong style="color:#f8fafc; font-size:0.95rem;">🔥 ${m.title}</strong>
+        <span style="font-size:0.96rem;">${formatKw(m.code)}</span>
+      </div>
+      <div style="font-size:0.84rem; color:#cbd5e1;">${m.detail}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('cheat-container').innerHTML = `
+    <section class="ch-card hot-card" style="padding:16px 18px;">
+      <h2 style="color:#fda4af; font-size:1.05rem; margin-bottom:10px;">🔢 1. 시험장 필수 암기 숫자 총정리 (19선)</h2>
+      <div class="th-table-wrap"><table class="th-table">
+        <thead><tr><th>과목</th><th>항목</th><th>암기 숫자</th></tr></thead>
+        <tbody>${numRows}</tbody>
+      </table></div>
+    </section>
+    <section class="ch-card" style="padding:16px 18px; border-color:#38bdf8;">
+      <h2 style="color:#38bdf8; font-size:1.05rem; margin-bottom:10px;">📐 2. 10초 컷 계산 공식 총정리 (8선)</h2>
+      <div class="th-table-wrap"><table class="th-table">
+        <thead><tr><th>지표/공식</th><th>계산식</th><th>함정 주의</th></tr></thead>
+        <tbody>${formRows}</tbody>
+      </table></div>
+    </section>
+    <section class="ch-card" style="padding:16px 18px; border-color:#10b981;">
+      <h2 style="color:#34d399; font-size:1.05rem; margin-bottom:10px;">🧠 3. 최강 두문자 암기 사전 (12선)</h2>
+      ${mnemCards}
+    </section>
+  `;
+}
+
+/* ================= 4. 2차 실기 50선 렌더러 ================= */
+function setSilgiCat(cat, btn) {
+  silgiCat = cat;
+  document.querySelectorAll('#silgi-tabs .btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderSilgi();
+}
+
+function toggleSilgiHideAll() {
+  silgiHideAll = !silgiHideAll;
+  const btn = document.getElementById('btn-silgi-hideall');
+  btn.textContent = silgiHideAll ? '👁️ 모범답안 모두 펼치기' : '👁️ 모범답안 모두 숨기기';
+  btn.classList.toggle('active', silgiHideAll);
+  renderSilgi();
+}
+
+function toggleSilgiAns(id) {
+  const el = document.getElementById('silgi-ans-' + id);
+  if (el) el.classList.toggle('hidden');
+}
+
+function toggleSilgiDone(id) {
+  silgiDone[id] = !silgiDone[id];
+  saveSilgiDone();
+  renderSilgi();
+}
+
+function updateSilgiNote(id, val) {
+  silgiNotes[id] = val;
+  saveSilgiNotes();
+}
+
+function speakSilgi(id) {
+  const item = SILGI_LIST.find(x => x.id === id);
+  if (!item) return;
+  speakText(`실기 ${item.id}번. ${item.q}. 모범답안. ${item.answer}`, `실기 ${item.id}번 모범답안`);
+}
+
+function renderSilgi() {
+  const doneCnt = Object.values(silgiDone).filter(Boolean).length;
+  document.getElementById('silgi-prog-text').textContent = `실기 암기 완료: ${doneCnt} / ${SILGI_LIST.length}문항`;
+
+  const list = SILGI_LIST.filter(item => {
+    if (silgiCat === 'ALL') return true;
+    if (silgiCat === 'HOT') return item.hot;
+    return item.cat === silgiCat;
+  });
+
+  document.getElementById('silgi-container').innerHTML = list.map(item => {
+    const isDone = !!silgiDone[item.id];
+    const note = (silgiNotes[item.id] || '').replace(/"/g, '&quot;');
+    return `
+      <section class="q-card ${item.hot ? 'hot-q-card' : ''}" style="${isDone ? 'border-color:#10b981;' : ''}">
+        <div class="q-meta">
+          <span class="q-num">${isDone ? '✅ ' : (item.hot ? '🔥 ' : '')}실기 ${item.id}번${item.hot ? '<span class="hot-badge">초빈출</span>' : ''}</span>
+          <span class="subj-tag">${item.cat}</span>
+        </div>
+        <div class="q-text">${item.q}</div>
+        <textarea class="silgi-input" placeholder="✍️ 여기에 직접 답안을 써보며 인출 연습을 해보세요 (자동 저장)..." oninput="updateSilgiNote(${item.id}, this.value)">${silgiNotes[item.id] || ''}</textarea>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+          <button class="btn primary" onclick="toggleSilgiAns(${item.id})">📖 모범답안 보기/숨기기</button>
+          <button class="btn violet" onclick="speakSilgi(${item.id})">🔊 답안 듣기</button>
+          <button class="btn ${isDone ? 'green' : ''}" onclick="toggleSilgiDone(${item.id})">${isDone ? '✅ 암기 완료' : '⬜ 암기 체크'}</button>
+        </div>
+        <div id="silgi-ans-${item.id}" class="silgi-ans ${silgiHideAll ? 'hidden' : ''}">
+          <div><strong>📌 만점 모범답안</strong></div>
+          <div style="margin-top:5px;">${formatKw(item.answer)}</div>
+          <div style="margin-top:8px; font-size:0.83rem; color:#fde68a;">💡 <strong>채점·암기 팁:</strong> ${item.tip}</div>
+        </div>
+      </section>
+    `;
+  }).join('');
+}
+
+// 초기 실행
+updateTimerDisplay();
 switchView('theory');
 </script>
 </body>
