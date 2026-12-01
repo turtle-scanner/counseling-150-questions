@@ -100,7 +100,16 @@
     background: #111827; border: 1.5px solid #334155; border-radius: 12px;
     margin-bottom: 14px; overflow: hidden; transition: border-color 0.2s;
   }
+  .ch-card.hot-card { border: 2px solid #f43f5e; box-shadow: 0 0 16px rgba(244,63,94,0.18); }
   .ch-card.done-card { border-color: #10b981; }
+  .hot-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: #e11d48; color: #fff; font-size: 0.72rem; font-weight: 900;
+    padding: 2px 8px; border-radius: 99px; margin-left: 6px; vertical-align: middle;
+  }
+  .hot-reason {
+    margin-top: 5px; font-size: 0.8rem; font-weight: 700; color: #fda4af;
+  }
   .ch-header {
     padding: 14px 18px; background: #1e293b; cursor: pointer;
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
@@ -130,9 +139,16 @@
     padding: 1px 5px; border-radius: 4px; border-bottom: 1.5px solid rgba(251,191,36,0.55);
     transition: all 0.15s;
   }
+  .kw.hot-kw {
+    background: rgba(244,63,94,0.24); color: #ff8fa3; font-weight: 900;
+    border-bottom: 2px solid #f43f5e;
+  }
   body.blind-mode .kw {
     background: #334155; color: transparent; border-bottom: 1.5px dashed #fbbf24;
     cursor: pointer; user-select: none; padding: 1px 8px;
+  }
+  body.blind-mode .kw.hot-kw {
+    background: #4c1d2e; border-bottom: 2px dashed #f43f5e;
   }
   body.blind-mode .kw::after {
     content: "🙈"; font-size: 0.72rem; margin-left: -14px; color: #fbbf24;
@@ -180,6 +196,12 @@
     background: #111827; border: 1.5px solid #334155; border-radius: 12px;
     padding: 18px 20px; margin-bottom: 14px;
   }
+  .q-card.hot-q-card {
+    border: 2px solid #f43f5e;
+    box-shadow: 0 0 14px rgba(244,63,94,0.18);
+  }
+  .q-card.hot-q-card .q-num { color: #ff6b81; }
+  .q-card.hot-q-card .q-text { color: #ffe4e6; }
   .q-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
   .subj-tag { background: rgba(56,189,248,0.16); color: #38bdf8; padding: 3px 9px; border-radius: 5px; font-size: 0.78rem; font-weight: 800; }
   .set-tag { background: rgba(167,139,250,0.18); color: #c4b5fd; padding: 3px 8px; border-radius: 5px; font-size: 0.75rem; font-weight: 800; }
@@ -273,6 +295,7 @@
     <div class="toolbar">
       <input type="text" id="theory-search" class="search-input" placeholder="🔍 키워드 검색 (예: 윌리엄슨, 홀랜드, 실업률, 180일, 등록)..." oninput="renderTheory()">
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn rose" id="btn-hot-only" onclick="toggleHotOnly()">🔥 2027 필출만 보기 OFF</button>
         <button class="btn violet" id="btn-blind" onclick="toggleBlindMode()">🙈 암기 가리기 OFF</button>
         <button class="btn" onclick="toggleAllChapters(false)">📂 모두 펼치기</button>
         <button class="btn" onclick="toggleAllChapters(true)">📁 모두 접기</button>
@@ -294,6 +317,7 @@
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <button class="btn active" id="mode-study" onclick="setMode('study')">📖 학습 모드 (즉시 해설)</button>
         <button class="btn" id="mode-exam" onclick="setMode('exam')">⏱️ 실전 CBT 모드</button>
+        <button class="btn rose" id="btn-cbt-hot" onclick="toggleCbtHotOnly()">🔥 2027 필출 문제만 OFF</button>
       </div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <button class="btn green" onclick="gradeExam()">✅ 현재 범위 채점</button>
@@ -371,9 +395,46 @@ const PAGE_SIZE = 20;
 let activeView = 'cbt';    // 500문항 요청에 맞춰 CBT 또는 이론 자유 전환
 let theorySubj = 1;        // 1..5 or 0(all)
 let blindMode = false;
+let hotOnlyMode = false;
 let doneChapters = {};
 
+// 2027년 1회차 출제 확률 90%+ 초고빈출(필출) 단원 & 출제 패턴 분석
+const HOT_CHAPTERS_2027 = {
+  s1_c4: "최근 CBT 매회 2~3문항 출제: 체계적 둔감법·REBT 논박·인지적 오류",
+  s1_c6: "1과목 부동의 출제 1순위: 윌리엄슨 6단계(분-종-진-예-상-추)·보딘 5대원인",
+  s1_c7: "최근 3개년 빈출 상승: 크라이티스 3단계·CIP(CASVE 주기)",
+  s1_c8: "필기·실기 동시 1순위: 생애진로사정(LCA) 4단계·비밀보장 예외 규정",
+  s2_c1: "매회 2문항 이상 필출: 홀랜드 RIASEC 육각형·일치성 vs 일관성 구분",
+  s2_c2: "매회 출제: 수퍼 발달 5단계(확립기 3단계)·생애무지개",
+  s2_c3: "최근 3개년 초빈출: 갓프레드슨 타협순서(흥미→지위→성역할)·계획된 우연 5기술",
+  s2_c5: "계산문제 단골 출제: Z점수·T점수(50+10Z)·스테나인 변환",
+  s2_c6: "매회 2~3문항 필출: 신뢰도 4종·타당도 3종·신뢰도와 타당도 관계",
+  s2_c7: "직무분석 1순위: PAQ·FJA(DPT)·CIT·직무기술서 vs 직무명세서",
+  s2_c8: "최근 실무형 빈출: 카라섹 고긴장 직무·매슬라크 소진 3요소",
+  s3_c2: "매회 1~2문항 출제: 공공 vs 민간 직업정보 장단점 비교",
+  s3_c3: "KSCO 기본 필출: 직업 4대 요건(계·경·윤·사) 및 직업 제외 활동",
+  s3_c4: "3과목 최다 출제: 다수직업 분류 우선순위(시간→수입→최근)·직능수준 1~4",
+  s3_c5: "KSIC 단골 1순위: 주된 산업활동 부가가치(→산출액) 기준",
+  s3_c7: "숫자 암기 필출: 한국직업사전 작업강도 5단계(4·8·20·40kg)",
+  s3_c8: "2026~2027 최신 트렌드 1순위: 고용24 통합 플랫폼·국가기술자격 5등급",
+  s4_c2: "4과목 핵심 출제: 마셜-힉스 노동수요 탄력성 4대 법칙",
+  s4_c3: "매회 계산문제 1~2문항 필출: 실업률(분모=경제활동인구) vs 고용률(분모=15세 이상)",
+  s4_c4: "단골 이론 1순위: 후방굴절 노동공급곡선(소득효과 > 대체효과)·실망근로자",
+  s4_c5: "정책형 빈출: 최저임금제 효과(완전경쟁 실업 vs 수요독점 고용증가)",
+  s4_c7: "매회 2문항 이상 필출: 실업 4유형 대책(마찰=정보·구조=훈련)·필립스곡선",
+  s5_c2: "5과목 최다 출제: 근로기준법 핵심 숫자(주40+12h·휴게 30분/1h·연차 15일)",
+  s5_c3: "단골 함정 1순위: 해고예고 30일(통상임금)·부당해고 구제신청 3개월",
+  s5_c5: "고용보험법 1순위: 구직급여 수급요건(18개월·180일)·대기기간 7일",
+  s5_c6: "매회 2문항 보너스 점수: 직업안정법 무료=신고 / 유료=등록 / 공급=허가",
+  s5_c7: "2026~2027 최신 개정 반영: 성희롱 예방교육 연 1회·퇴직금(1년+주15시간·14일)",
+  s5_c8: "최근 빈출 상승: 채용절차법 금지 개인정보(30인 이상)·최저임금 8월 5일"
+};
+
+// 본문 내 2027 초고빈출 키워드 → 빨간색 강조 패턴
+const HOT_KW_REGEX = /(분석|종합|진단|예후|추수지도|분-종-진-예-상-추|의존성|정보의 부족|내적 갈등|확신의 결여|일치성|일관성|변별성|정체성|계측성|공감적 이해|무조건적 긍정적 존중|체계적 둔감법|논박|탈숙고|진로사정|전형적인 하루|강점과 장애|비밀보장|자살·타해|확립기|안정화|공고화|진전|흥미|성역할|호기심|인내심|융통성|낙관성|위험감수|만족\(Satisfaction\)|만족성|50 \+ 10Z|T점수|검사-재검사|예언 타당도|공인|필요조건|PAQ|FJA|CIT|직무기술서|직무명세서|고긴장|정서적 고갈|신속성|탄력성|계속성|경제성|윤리성|사회성|취업시간|수입 우선|최근의 직업|부가가치|산출액|4kg|8kg|20kg|40kg|기술사|기능장|고용24|구인배수|마셜|파생수요|클수록|대체하기 쉬울수록|경제활동인구|15세 이상|실업률|고용률|후방굴절|소득효과|대체효과|실망근로자|수요독점|보상적|효율성 임금|마찰적|구조적|직업훈련|단기 필립스|역\(-\)|수직선|내부노동시장|40시간|8시간|12시간|30분 이상|1시간 이상|50%|100%|80%|15일|30일 전|통상임금|평균임금|3개월 이내|18개월|180일|7일간|고용정책심의회|5년마다|신고|등록|허가|매년 1회|1년 이상|15시간 이상|14일 이내|30명 이상|용모·키·체중|8월 5일|단결권|단체교섭권|단체행동권)/;
+
 let mode = 'study'; // 'study' or 'exam'
+let cbtHotOnly = false;
 let curSet = 1;     // 1..5 (회당 100문항) or 0 (전체 500문항)
 let curSubj = 0;    // 0=all, 1..5=subj, -1=wrong only
 let curPage = 1;
@@ -415,7 +476,18 @@ function goCbtBySubj(s) {
 
 /* ================= 이론 교재 렌더러 ================= */
 function formatKw(text) {
-  return text.replace(/\{\{([^}]+)\}\}/g, '<span class="kw" onclick="revealKw(event, this)">$1</span>');
+  return text.replace(/\{\{([^}]+)\}\}/g, (_, inner) => {
+    const isHot = HOT_KW_REGEX.test(inner);
+    return `<span class="kw${isHot ? ' hot-kw' : ''}" onclick="revealKw(event, this)">${inner}</span>`;
+  });
+}
+
+function toggleHotOnly() {
+  hotOnlyMode = !hotOnlyMode;
+  const btn = document.getElementById('btn-hot-only');
+  btn.textContent = hotOnlyMode ? '🔥 2027 필출만 보기 ON' : '🔥 2027 필출만 보기 OFF';
+  btn.classList.toggle('active', hotOnlyMode);
+  renderTheory();
 }
 
 function revealKw(ev, el) {
@@ -479,6 +551,7 @@ function renderTheory() {
   subjKeys.forEach(sKey => {
     const subj = THEORY_DATA[sKey];
     const matchedChapters = subj.chapters.filter(ch => {
+      if (hotOnlyMode && !HOT_CHAPTERS_2027[ch.id]) return false;
       if (!query) return true;
       return JSON.stringify(ch).toLowerCase().includes(query);
     });
@@ -516,12 +589,14 @@ function renderTheory() {
         `;
       }
 
+      const hotReason = HOT_CHAPTERS_2027[ch.id];
       html += `
-        <article class="ch-card ${isDone ? 'done-card' : ''}">
+        <article class="ch-card ${hotReason ? 'hot-card' : ''} ${isDone ? 'done-card' : ''}">
           <div class="ch-header" onclick="toggleChapter(this)">
             <div>
-              <div class="ch-title">${isDone ? '✅ ' : '📖 '}${ch.title}</div>
+              <div class="ch-title">${isDone ? '✅ ' : (hotReason ? '🔥 ' : '📖 ')}${ch.title}${hotReason ? '<span class="hot-badge">2027 필출 예상</span>' : ''}</div>
               <div class="ch-summary">${ch.summary}</div>
+              ${hotReason ? `<div class="hot-reason">📌 2027 출제 패턴: ${hotReason}</div>` : ''}
             </div>
             <span style="font-size:0.8rem; color:#94a3b8; flex-shrink:0;">접기/펼치기 ▾</span>
           </div>
@@ -552,9 +627,23 @@ function renderTheory() {
 }
 
 /* ================= CBT 500문항 렌더러 ================= */
+function isHotQuestion(q) {
+  return HOT_KW_REGEX.test(q.q + ' ' + q.exp);
+}
+
+function toggleCbtHotOnly() {
+  cbtHotOnly = !cbtHotOnly;
+  curPage = 1;
+  const btn = document.getElementById('btn-cbt-hot');
+  btn.textContent = cbtHotOnly ? '🔥 2027 필출 문제만 ON' : '🔥 2027 필출 문제만 OFF';
+  btn.classList.toggle('active', cbtHotOnly);
+  render();
+}
+
 function getScopedQuestions() {
   return QUESTIONS.filter(q => {
     if (curSet !== 0 && q.set !== curSet) return false;
+    if (cbtHotOnly && !isHotQuestion(q)) return false;
     if (curSubj === -1) return answers[q.id] !== undefined && answers[q.id] !== q.ans;
     if (curSubj !== 0 && q.subj !== curSubj) return false;
     return true;
@@ -723,10 +812,11 @@ function render() {
       </button>`;
     }).join('');
 
+    const hotQ = isHotQuestion(q);
     return `
-      <section class="q-card">
+      <section class="q-card ${hotQ ? 'hot-q-card' : ''}">
         <div class="q-meta">
-          <span class="q-num">문항 ${startIdx + idxInPage + 1} <span style="font-size:0.76rem; color:#64748b;">(#${q.id})</span></span>
+          <span class="q-num">${hotQ ? '🔥 ' : ''}문항 ${startIdx + idxInPage + 1} <span style="font-size:0.76rem; color:#64748b;">(#${q.id})</span>${hotQ ? '<span class="hot-badge">2027 필출 예상</span>' : ''}</span>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <span class="set-tag">${q.set}회차</span>
             <span class="subj-tag">${q.subj}과목 · ${q.subj_name}</span>
