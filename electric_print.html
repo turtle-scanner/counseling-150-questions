@@ -3,61 +3,81 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>전기기사 필기 5과목 필수이론 단권화 프린트북 (A4 출력용)</title>
+<title>전기기사 필기 5과목 전 범위 필수이론 마스터 단권화 프린트북 (완전판)</title>
 <style>
   @page {
     size: A4 portrait;
-    margin: 11mm 12mm 12mm 12mm;
+    margin: 10mm 11mm 11mm 11mm;
   }
+  :root {
+    --font-base: 9.4pt;
+    --hl-bg: #fef08a;
+  }
+  body.size-lg { --font-base: 10.6pt; }
+  body.size-xl { --font-base: 11.8pt; }
+  body.ink-save { --hl-bg: transparent; }
+  body.ink-save .hl { border-bottom: 1.5px solid #111827; padding: 0 1px; }
+  body.ink-save .subj-banner { background: #ffffff !important; color: #111827 !important; border: 2.5px solid #111827; }
+  body.ink-save .subj-banner span { border: 1px solid #111827; }
+
+  /* Blank worksheet mode */
+  body.blank-mode .hl {
+    background: #ffffff !important;
+    color: transparent !important;
+    border-bottom: 1.5px solid #0f172a;
+    display: inline-block;
+    min-width: 55px;
+    user-select: none;
+  }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
     color: #111827;
-    background: #f3f4f6;
-    line-height: 1.48;
-    font-size: 10pt;
+    background: #e2e8f0;
+    line-height: 1.44;
+    font-size: var(--font-base);
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
-  /* Screen-only floating toolbar */
   .no-print {
     position: sticky;
     top: 0;
     z-index: 100;
     background: #0f172a;
     color: #fff;
-    padding: 12px 20px;
+    padding: 10px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  }
+  .tb-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
-  }
-  .toolbar-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
+    gap: 8px;
   }
   .toolbar-title {
-    font-size: 15px;
-    font-weight: 800;
+    font-size: 14.5px;
+    font-weight: 900;
     color: #38bdf8;
   }
-  .filter-group {
+  .filter-group, .opt-group {
     display: flex;
     gap: 5px;
     flex-wrap: wrap;
+    align-items: center;
   }
-  .f-btn {
+  .f-btn, .o-btn {
     border: 1px solid #334155;
     background: #1e293b;
     color: #e2e8f0;
-    padding: 6px 11px;
+    padding: 5px 10px;
     border-radius: 6px;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
     cursor: pointer;
   }
@@ -66,18 +86,19 @@
     border-color: #3b82f6;
     color: #fff;
   }
-  .toolbar-actions {
-    display: flex;
-    gap: 8px;
+  .o-btn.on {
+    background: #f59e0b;
+    border-color: #fbbf24;
+    color: #0f172a;
   }
   .print-btn {
     background: #10b981;
     color: #fff;
     border: none;
-    padding: 8px 16px;
-    border-radius: 8px;
-    font-size: 13.5px;
-    font-weight: 800;
+    padding: 7px 15px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 900;
     cursor: pointer;
   }
   .print-btn:hover { background: #059669; }
@@ -85,99 +106,100 @@
     background: #334155;
     color: #fff;
     text-decoration: none;
-    padding: 8px 13px;
-    border-radius: 8px;
-    font-size: 13px;
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-size: 12.5px;
     font-weight: 700;
   }
 
-  /* Page container on screen */
   .doc-wrap {
     max-width: 210mm;
-    margin: 18px auto 40px;
+    margin: 16px auto 40px;
     background: #ffffff;
-    padding: 14mm 14mm;
-    box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+    padding: 12mm 13mm;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.15);
   }
 
-  /* Cover / Top Summary Header */
   .doc-header {
-    border: 2.5px solid #111827;
-    padding: 12px 16px;
-    margin-bottom: 14px;
+    border: 2.5px solid #0f172a;
+    padding: 11px 14px;
+    margin-bottom: 12px;
     background: #f8fafc;
   }
   .doc-header h1 {
-    font-size: 17pt;
+    font-size: 15.5pt;
     font-weight: 900;
     letter-spacing: -0.4px;
     color: #0f172a;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
   .doc-sub {
-    font-size: 9.5pt;
+    font-size: 8.8pt;
     color: #334155;
-    font-weight: 600;
+    font-weight: 700;
   }
   .strategy-bar {
-    margin-top: 8px;
-    padding-top: 8px;
+    margin-top: 7px;
+    padding-top: 7px;
     border-top: 1px dashed #94a3b8;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 6px;
-    font-size: 8.5pt;
+    gap: 5px;
+    font-size: 8.2pt;
   }
   .st-box {
     border: 1px solid #cbd5e1;
     background: #fff;
-    padding: 5px 7px;
+    padding: 4px 6px;
     border-radius: 4px;
     text-align: center;
   }
-  .st-box strong { display: block; color: #1d4ed8; font-size: 9pt; }
+  .st-box strong { display: block; color: #1d4ed8; font-size: 8.6pt; }
 
-  /* Subject Section */
-  .subject-sec {
-    margin-bottom: 18px;
-  }
+  .subject-sec { margin-bottom: 16px; }
   .subject-sec.page-break {
     page-break-before: always;
     break-before: page;
   }
   .subj-banner {
-    background: #111827;
+    background: #0f172a;
     color: #ffffff;
-    padding: 8px 12px;
-    margin-bottom: 10px;
+    padding: 7px 11px;
+    margin-bottom: 8px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     border-radius: 4px;
   }
-  .subj-banner h2 {
-    font-size: 13pt;
-    font-weight: 900;
-  }
+  .subj-banner h2 { font-size: 12pt; font-weight: 900; }
   .subj-banner span {
-    font-size: 9pt;
+    font-size: 8.3pt;
     background: #ffffff;
-    color: #111827;
-    padding: 2px 8px;
+    color: #0f172a;
+    padding: 2px 7px;
     border-radius: 3px;
     font-weight: 800;
   }
 
-  /* Concept Table */
+  .part-title {
+    font-size: 9.8pt;
+    font-weight: 900;
+    color: #1e3a8a;
+    border-left: 4px solid #1e3a8a;
+    padding-left: 7px;
+    margin: 9px 0 5px 0;
+    break-after: avoid;
+  }
+
   table.theory-tbl {
     width: 100%;
     border-collapse: collapse;
-    margin-bottom: 10px;
-    font-size: 9.2pt;
+    margin-bottom: 8px;
+    font-size: calc(var(--font-base) * 0.96);
   }
   table.theory-tbl th, table.theory-tbl td {
     border: 1px solid #475569;
-    padding: 5.5px 8px;
+    padding: 4.8px 7px;
     vertical-align: middle;
   }
   table.theory-tbl th {
@@ -185,53 +207,36 @@
     color: #0f172a;
     font-weight: 800;
     text-align: center;
-    font-size: 9pt;
+    font-size: calc(var(--font-base) * 0.92);
   }
   table.theory-tbl tr {
     break-inside: avoid;
     page-break-inside: avoid;
   }
-  .col-chk { width: 26px; text-align: center; font-size: 11pt; }
-  .col-topic { width: 22%; font-weight: 800; background: #f8fafc; color: #0f172a; }
-  .col-form { width: 41%; font-family: 'Cambria Math', 'Times New Roman', 'Malgun Gothic', serif; font-size: 9.8pt; font-weight: 700; color: #0f172a; }
-  .col-tip { width: 34%; font-size: 8.8pt; color: #1e293b; }
+  .col-chk { width: 24px; text-align: center; font-size: 10.5pt; }
+  .col-topic { width: 20%; font-weight: 800; background: #f8fafc; color: #0f172a; line-height: 1.35; }
+  .col-form { width: 44%; font-family: 'Cambria Math', 'Malgun Gothic', serif; font-weight: 700; color: #0f172a; }
+  .col-tip { width: 33%; font-size: calc(var(--font-base) * 0.91); color: #1e293b; }
 
-  /* Sub-heading inside subject */
-  .part-title {
-    font-size: 10.2pt;
-    font-weight: 900;
-    color: #1e3a8a;
-    border-left: 4px solid #1e3a8a;
-    padding-left: 7px;
-    margin: 10px 0 6px 0;
-    break-after: avoid;
-  }
-
-  /* Fraction Math Helper */
   .frac {
     display: inline-flex;
     flex-direction: column;
     vertical-align: middle;
     text-align: center;
-    font-size: 0.9em;
-    line-height: 1.08;
+    font-size: 0.88em;
+    line-height: 1.06;
     margin: 0 2px;
   }
-  .frac .num {
-    border-bottom: 1px solid #111827;
-    padding: 0 3px 1px;
-  }
-  .frac .den {
-    padding: 1px 3px 0;
-  }
+  .frac .num { border-bottom: 1px solid #111827; padding: 0 3px 1px; }
+  .frac .den { padding: 1px 3px 0; }
   .hl {
-    background: #fef08a;
+    background: var(--hl-bg);
     padding: 0 3px;
-    font-weight: 800;
+    font-weight: 900;
   }
   .badge {
     display: inline-block;
-    font-size: 7.8pt;
+    font-size: 7.4pt;
     font-weight: 800;
     border: 1px solid #1d4ed8;
     color: #1d4ed8;
@@ -244,34 +249,6 @@
     color: #b91c1c;
     background: #fef2f2;
   }
-
-  /* Mini comparison box */
-  .comp-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 10px;
-    break-inside: avoid;
-  }
-  .comp-card {
-    border: 1.5px solid #334155;
-    padding: 7px 9px;
-    border-radius: 4px;
-    background: #fff;
-    font-size: 8.9pt;
-  }
-  .comp-card h4 {
-    font-size: 9.5pt;
-    font-weight: 900;
-    margin-bottom: 4px;
-    color: #0f172a;
-    border-bottom: 1px solid #cbd5e1;
-    padding-bottom: 2px;
-  }
-  .comp-card ul {
-    padding-left: 15px;
-  }
-  .comp-card li { margin-bottom: 2px; }
 
   @media print {
     body { background: #ffffff; }
@@ -288,587 +265,201 @@
 <body>
 
 <div class="no-print">
-  <div class="toolbar-left">
-    <span class="toolbar-title">🖨️ 전기기사 필기 5과목 필수이론 A4 단권화 프린트북</span>
-    <div class="filter-group">
-      <button class="f-btn active" onclick="filterSubj(0, this)">전체 5과목 인쇄</button>
-      <button class="f-btn" onclick="filterSubj(1, this)">1과목 자기학</button>
-      <button class="f-btn" onclick="filterSubj(2, this)">2과목 전력공학</button>
-      <button class="f-btn" onclick="filterSubj(3, this)">3과목 전기기기</button>
-      <button class="f-btn" onclick="filterSubj(4, this)">4과목 회로·제어</button>
-      <button class="f-btn" onclick="filterSubj(5, this)">5과목 KEC규정</button>
+  <div class="tb-row">
+    <span class="toolbar-title">🖨️ 전기기사 필기 5과목+부록 필수이론 마스터 단권화북 (완전판 · 60개 핵심테마 160+ 공식 총망라)</span>
+    <div style="display:flex;gap:7px;">
+      <a class="back-btn" href="electric.html">⬅️ 75선 퀴즈 웹앱</a>
+      <button class="print-btn" onclick="window.print()">🖨️ 지금 A4 인쇄 / PDF 저장 (Ctrl+P)</button>
     </div>
   </div>
-  <div class="toolbar-actions">
-    <a class="back-btn" href="electric.html">⬅️ 75선 퀴즈 웹앱</a>
-    <button class="print-btn" onclick="window.print()">🖨️ 지금 A4 인쇄 / PDF 저장 (Ctrl+P)</button>
+  <div class="tb-row">
+    <div class="filter-group">
+      <button class="f-btn active" onclick="filterSubj(0, this)">전체(1~5과목+부록)</button>
+      <button class="f-btn" onclick="filterSubj(1, this)">1과목 자기학(16)</button>
+      <button class="f-btn" onclick="filterSubj(2, this)">2과목 전력공학(12)</button>
+      <button class="f-btn" onclick="filterSubj(3, this)">3과목 전기기기(8)</button>
+      <button class="f-btn" onclick="filterSubj(4, this)">4과목 회로·제어(11)</button>
+      <button class="f-btn" onclick="filterSubj(5, this)">5과목 KEC규정(7)</button>
+      <button class="f-btn" onclick="filterSubj(6, this)">부록 비교·계산기</button>
+    </div>
+    <div class="opt-group">
+      <button class="o-btn" id="btnBlank" onclick="toggleOpt('blank-mode','btnBlank')">📝 빈칸 암기학습지 모드</button>
+      <button class="o-btn" id="btnInk" onclick="toggleOpt('ink-save','btnInk')">🖤 흑백 토너절약 모드</button>
+      <button class="o-btn" onclick="setSize('')">글자 기본</button>
+      <button class="o-btn" onclick="setSize('size-lg')">글자 크게</button>
+      <button class="o-btn" onclick="setSize('size-xl')">아주 크게</button>
+    </div>
   </div>
 </div>
 
 <div class="doc-wrap">
 
-  <!-- HEADER -->
   <div class="doc-header">
-    <h1>⚡ 전기기사 필기 5과목 필수이론 &amp; 핵심공식 단권화 요약집</h1>
-    <div class="doc-sub">2,200문항 전수 패턴 분석 기반 (출현율 80~100% 핵심 이론 총정리 · 2021~최신 개정 KEC 완벽 반영 · 암기 체크박스 수록)</div>
+    <h1>⚡ 전기기사 필기 5과목 전 범위 필수이론 &amp; 핵심공식 마스터 단권화북 (완전판)</h1>
+    <div class="doc-sub">2,200문항 기출 패턴 전수 반영 · 빠진 공식 ZERO(160+ 핵심 공식·법규 수치 + 부록 쌍둥이 비교표 &amp; 공학계산기 치트시트 수록)</div>
     <div class="strategy-bar">
-      <div class="st-box"><strong>1과목 전기자기학</strong>목표 70점 (14개)<br>공식 계수(2π/4π) 복원</div>
-      <div class="st-box"><strong>2과목 전력공학</strong>목표 70점 (14개)<br>송배전 용어+단락용량</div>
-      <div class="st-box"><strong>3과목 전기기기</strong>목표 65점 (13개)<br>4대 기기 등가회로화</div>
-      <div class="st-box"><strong>4과목 회로·제어</strong>목표 80점 (16개)<br>전자과 최강 전략과목</div>
-      <div class="st-box"><strong>5과목 KEC 규정</strong>목표 60점 (12개)<br>개정 수치·표 단순암기</div>
+      <div class="st-box"><strong>1과목 전기자기학</strong>목표 70~75점<br>정전계·정자계·평면파</div>
+      <div class="st-box"><strong>2과목 전력공학</strong>목표 70~75점<br>송배전·고장·보호·발전</div>
+      <div class="st-box"><strong>3과목 전기기기</strong>목표 60~65점<br>직류·동기·변압·유도·전력전자</div>
+      <div class="st-box"><strong>4과목 회로·제어</strong>목표 80~85점<br>3상·과도·라우스·상태·디지털</div>
+      <div class="st-box"><strong>5과목 KEC 규정</strong>목표 55~60점<br>2021~최신 KEC 핵심수치</div>
     </div>
   </div>
 
-  <!-- ==================== 1과목 전기자기학 ==================== -->
+  <!-- 1과목 -->
   <section class="subject-sec" data-subj="1">
     <div class="subj-banner">
-      <h2>제1과목. 전기자기학 (Electromagnetics)</h2>
-      <span>22회분 최빈출: 콘덴서(91%) · 인덕턴스(95%) · 암페어(86%) · 가우스(82%)</span>
+      <h2>제1과목. 전기자기학 (전 범위 16대 핵심 테마 완전체)</h2>
+      <span>22회분 출현율: 인덕턴스 95% · 콘덴서 91% · 암페어 86% · 가우스/자성체 82%</span>
     </div>
-
-    <div class="part-title">1. 정전계 (쿨롱 법칙 · 가우스 법칙 · 전위 · 콘덴서 · 경계조건)</div>
+    <div class="part-title">PART 1. 벡터 · 정전계 · 가우스 · 콘덴서 · 경계조건 · 영상법 · 정상전류</div>
     <table class="theory-tbl">
-      <thead>
-        <tr><th class="col-chk">✔</th><th class="col-topic">필수 테마</th><th class="col-form">핵심 공식 (시험장 직결)</th><th class="col-tip">출제 포인트 &amp; 암기 급소</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic"><span class="badge badge-hot">출현 81%</span><br>쿨롱의 법칙 &amp;<br>점전하 전계·전위</td>
-          <td class="col-form">
-            • 힘 F = <span class="frac"><span class="num">Q₁Q₂</span><span class="den">4πε₀εᵣ r²</span></span> [N]<br>
-            • 전계 E = <span class="frac"><span class="num">Q</span><span class="den">4πε₀ r²</span></span> [V/m], 전위 V = <span class="frac"><span class="num">Q</span><span class="den">4πε₀ r</span></span> [V]
-          </td>
-          <td class="col-tip">• 진공 중 <span class="frac"><span class="num">1</span><span class="den">4πε₀</span></span> = <span class="hl">9×10⁹</span>, ε₀ = 8.855×10⁻¹² [F/m]<br>• E = −∇V (전계는 전위의 음(-)의 기울기)</td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic"><span class="badge badge-hot">출현 82%</span><br>가우스 법칙 &amp;<br>도체별 전계 E</td>
-          <td class="col-form">
-            • ∮ D·dS = Q<sub>내부</sub> (전속수 Ψ = Q [C])<br>
-            • <b>구도체 외부</b>: <span class="frac"><span class="num">Q</span><span class="den">4πε r²</span></span> / <b>도체 내부</b>: <span class="hl">E = 0</span>, V = 일정<br>
-            • <b>무한 직선(선전하 λ)</b>: E = <span class="frac"><span class="num">λ</span><span class="den">2πε r</span></span><br>
-            • <b>무한 평면(면전하 σ)</b>: 양면 <span class="frac"><span class="num">σ</span><span class="den">2ε</span></span> / 도체표면 <span class="frac"><span class="num">σ</span><span class="den">ε</span></span>
-          </td>
-          <td class="col-tip">• 3차원 구 = <b>4πr²</b>, 2차원 원통(선) = <b>2πr</b><br>• 얇은 고립 무한 도체판에 총 면전하 σ가 양면에 절반씩 분포 시 판 외부 E = <span class="frac"><span class="num">σ</span><span class="den">2ε₀</span></span><br>• 포아송 방정식: ∇²V = −<span class="frac"><span class="num">ρ</span><span class="den">ε</span></span> (전하 없으면 ∇²V = 0)</td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic">전기쌍극자 (±Q, 거리 δ)</td>
-          <td class="col-form">
-            • 전위 V = <span class="frac"><span class="num">m cosθ</span><span class="den">4πε r²</span></span>, 전계 E = <span class="frac"><span class="num">m</span><span class="den">4πε r³</span></span>√(1 + 3cos²θ)
-          </td>
-          <td class="col-tip">• 쌍극자 모멘트 m = Qδ<br>• 거리 주의: V ∝ <b>1/r²</b>, E ∝ <b>1/r³</b> (θ=0°일 때 E 최대)</td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic"><span class="badge badge-hot">출현 91%</span><br>평행판 콘덴서 &amp;<br>정전에너지·흡인력</td>
-          <td class="col-form">
-            • 정전용량 C = <span class="frac"><span class="num">ε S</span><span class="den">d</span></span> [F]<br>
-            • 에너지 W = <span class="frac"><span class="num">1</span><span class="den">2</span></span>CV² = <span class="frac"><span class="num">1</span><span class="den">2</span></span>QV = <span class="frac"><span class="num">Q²</span><span class="den">2C</span></span> [J]<br>
-            • 체적 에너지 밀도 w = <span class="frac"><span class="num">1</span><span class="den">2</span></span>εE² = <span class="frac"><span class="num">1</span><span class="den">2</span></span>ED = <span class="frac"><span class="num">D²</span><span class="den">2ε</span></span> [J/m³]<br>
-            • 단위면적당 흡인력 f = <span class="hl"><span class="frac"><span class="num">1</span><span class="den">2</span></span>εE² = <span class="frac"><span class="num">D²</span><span class="den">2ε</span></span></span> [N/m²]
-          </td>
-          <td class="col-tip">• 전체 흡인력 F = f × 면적(S) = <span class="frac"><span class="num">ε S V²</span><span class="den">2 d²</span></span> [N]<br>• 유전체 직렬 삽입(간격 분할): 콘덴서 <b>직렬</b> 연결<br>• 유전체 병렬 삽입(면적 분할): 콘덴서 <b>병렬</b> 연결<br>• 내전압 분담: 직렬 시 V₁/V₂ = C₂/C₁ (용량 반비례)</td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic"><span class="badge badge-hot">출현 73%</span><br>유전체 경계조건 &amp;<br>전기력선 굴절</td>
-          <td class="col-form">
-            • 법선(수직) 성분 연속: <span class="hl">D<sub>n1</sub> = D<sub>n2</sub></span> (ε₁E<sub>n1</sub> = ε₂E<sub>n2</sub>)<br>
-            • 접선(수평) 성분 연속: <span class="hl">E<sub>t1</sub> = E<sub>t2</sub></span> (<span class="frac"><span class="num">D<sub>t1</sub></span><span class="den">ε₁</span></span> = <span class="frac"><span class="num">D<sub>t2</sub></span><span class="den">ε₂</span></span>)<br>
-            • 굴절 법칙: <span class="frac"><span class="num">tan θ₁</span><span class="den">tan θ₂</span></span> = <span class="frac"><span class="num">ε₁</span><span class="den">ε₂</span></span>
-          </td>
-          <td class="col-tip">• 자유 표면전하가 없을 때 수직은 <b>D</b>가 같고, 수평은 <b>E</b>가 같다! (자성체 경계도 동일: B<sub>n1</sub>=B<sub>n2</sub>, H<sub>t1</sub>=H<sub>t2</sub>)<br>• 정상전류 도체 경계: 수직 전류밀도 J<sub>n1</sub> = J<sub>n2</sub></td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic">전기영상법 &amp;<br>정상전류-정전계 상사</td>
-          <td class="col-form">
-            • 무한 평면 도체 앞 h에 +Q ➔ 뒤쪽 h에 <b>−Q</b> (거리 2h)<br>
-            • 흡인력 F = −<span class="frac"><span class="num">Q²</span><span class="den">4πε₀(2h)²</span></span> = −<span class="frac"><span class="num">Q²</span><span class="den">16πε₀ h²</span></span> [N]<br>
-            • 도체 저항 R과 정전용량 C 관계: <span class="hl">R · C = ρ · ε = <span class="frac"><span class="num">ε</span><span class="den">σ</span></span></span>
-          </td>
-          <td class="col-tip">• 영상전하 사이의 거리는 h가 아니라 <b>2h</b>이므로 분모가 <b>16π</b>가 됨!<br>• 접지 구도체(반지름 a, 중심거리 d): 영상전하 Q' = −<span class="frac"><span class="num">a</span><span class="den">d</span></span>Q</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="part-title">2. 정자계 · 전자유도 · 인덕턴스 · 자성체 · 맥스웰 &amp; 평면전자파</div>
+<thead><tr><th class="col-chk">✔</th><th class="col-topic">필수 테마</th><th class="col-form">핵심 공식 · 법규 수치 (빈칸모드 대상)</th><th class="col-tip">출제 급소 &amp; 함정 방어</th></tr></thead>
+<tbody>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge">기초필수</span><br>벡터 연산 &amp;<br>발산·회전 정리</td><td class="col-form"><div class="ans-mask">• 내적 A·B = AB cosθ (스칼라) / 외적 |A×B| = AB sinθ<br>• 경도(기울기): E = <span class="hl">−∇V = −grad V</span><br>• 발산 정리(가우스): ∫<sub>V</sub>(∇·D)dV = ∮<sub>S</sub> D·dS<br>• 스토크스 정리(회전): ∫<sub>S</sub>(∇×H)·dS = ∮<sub>C</sub> H·dl</div></td><td class="col-tip">• <b>보존장(비회전장)</b>: 정전계 ∇×E = 0<br>• <b>무발산장(솔레노이드장)</b>: 자속밀도 ∇·B = 0 (단독 자극 N/S 분리 불가!)</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge">단골말문제</span><br>전기력선의 성질 &amp;<br>방정식</td><td class="col-form"><div class="ans-mask">• 방정식: <span class="frac"><span class="num">dx</span><span class="den">E<sub>x</sub></span></span> = <span class="frac"><span class="num">dy</span><span class="den">E<sub>y</sub></span></span> = <span class="frac"><span class="num">dz</span><span class="den">E<sub>z</sub></span></span><br>• 유전체 내 전기력선 총수 N = <span class="hl"><span class="frac"><span class="num">Q</span><span class="den">ε₀εᵣ</span></span></span> [개]<br>• 전속 총수 Ψ = <span class="hl">Q</span> [C] (유전율과 무관!)</div></td><td class="col-tip">• 양(+)전하 출발 ➔ 음(−)전하 종료, 교차 불가<br>• 등전위면 및 도체 표면과 항상 <b>수직(직교)</b><br>• 도체 내부에는 전기력선이 존재할 수 없음(E=0)</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 81%</span><br>쿨롱의 법칙 &amp;<br>점전하 전계·전위</td><td class="col-form"><div class="ans-mask">• 힘 F = <span class="frac"><span class="num">Q₁Q₂</span><span class="den">4πε₀εᵣ r²</span></span> = 9×10⁹ <span class="frac"><span class="num">Q₁Q₂</span><span class="den">εᵣ r²</span></span> [N]<br>• 전계 E = <span class="frac"><span class="num">Q</span><span class="den">4πε r²</span></span> [V/m], 전위 V = <span class="frac"><span class="num">Q</span><span class="den">4πε r</span></span> [V]</div></td><td class="col-tip">• 진공 유전율 ε₀ = 8.855×10⁻¹² [F/m]<br>• 정삼각형(한 변 a) 두 꼭짓점에 +Q일 때 나머지 꼭짓점 합성전계: E<sub>합</sub> = <b>√3 E₁</b> (반대 부호면 E₁)</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 82%</span><br>가우스 법칙 (구·원통·평면) &amp; 포아송 방정식</td><td class="col-form"><div class="ans-mask">• <b>구도체(반지름 a)</b>: 외부 E=<span class="frac"><span class="num">Q</span><span class="den">4πεr²</span></span>, 내부 <span class="hl">E=0, V=Q/(4πεa)</span><br>• <b>균일 체적전하 구(ρ)</b>: 내부(r&lt;a) E = <span class="hl"><span class="frac"><span class="num">ρ r</span><span class="den">3ε</span></span></span> (r에 비례!)<br>• <b>무한 직선(λ)</b>: E = <span class="frac"><span class="num">λ</span><span class="den">2πε r</span></span> / <b>무한 평면(σ)</b>: 양면 <span class="frac"><span class="num">σ</span><span class="den">2ε</span></span>, 도체표면 <span class="frac"><span class="num">σ</span><span class="den">ε</span></span><br>• 포아송 방정식: <span class="hl">∇²V = −ρ / ε</span> (ρ=0이면 라플라스 ∇²V = 0)</div></td><td class="col-tip">• 체적전하 밀도 구하기: V식이 주어지면 2번 편미분해서 더한 뒤 <b>ρ = −ε(∂²V/∂x² + ∂²V/∂y² + ∂²V/∂z²)</b> 대입!<br>• 동축원통 전위차 V = {F('λ','2πε')} ln(b/a)</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic">전기쌍극자 (±Q, 거리 δ)</td><td class="col-form"><div class="ans-mask">• 모멘트 m = Qδ [C·m]<br>• 전위 V = <span class="frac"><span class="num">m cosθ</span><span class="den">4πε r²</span></span>, 전계 E = <span class="frac"><span class="num">m</span><span class="den">4πε r³</span></span>√(1 + 3cos²θ)</div></td><td class="col-tip">• 거리 반비례 차수 주의: V ∝ <b>1/r²</b>, E ∝ <b>1/r³</b><br>• θ = 0°(축 연장선)에서 최대, θ = 90°에서 절반</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic">전위계수 · 용량계수 ·<br>유도계수 성질</td><td class="col-form"><div class="ans-mask">• 전위계수: p₁₁ ≥ p₁₂ &gt; 0 (모두 양수, 대칭 p₁₂=p₂₁)<br>• 용량계수: <span class="hl">q₁₁ > 0</span> / 유도계수: <span class="hl">q₁₂ = q₂₁ ≤ 0 (음수!)</span></div></td><td class="col-tip">• 도체 A가 B를 완전히 감싸면(정전차폐): p₁₂ = p₂₂<br>• 단위: 전위계수 [1/F], 용량·유도계수 [F]</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 91%</span><br>기본 도체계 정전용량 C<br>(평행판·구·원통·평행선)</td><td class="col-form"><div class="ans-mask">• 평행판: C = <span class="frac"><span class="num">ε S</span><span class="den">d</span></span> [F] / 고립 구도체: C = <span class="hl">4πε a</span> [F]<br>• 동심 구(a&lt;b): C = <span class="frac"><span class="num">4πε ab</span><span class="den">b − a</span></span> [F]<br>• 동축 원통(단위길이): C = <span class="frac"><span class="num">2πε</span><span class="den">ln(b/a)</span></span> [F/m]<br>• 평행 2선(반지름 a, 간격 d): C = <span class="hl"><span class="frac"><span class="num">πε</span><span class="den">ln(d/a)</span></span></span> [F/m]</div></td><td class="col-tip">• 지구(a=6,370km) 정전용량 ≈ 약 708 μF<br>• 평행 2선은 동축원통의 절반(분자가 2πε 대신 <b>πε</b>)!<br>• 복합 유전체 직렬(간격 d₁,d₂): C = {F('S', 'd₁/ε₁ + d₂/ε₂')}</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 91%</span><br>정전에너지 · 흡인력 ·<br>직병렬 내전압 · 분극</td><td class="col-form"><div class="ans-mask">• 에너지 W = <span class="frac"><span class="num">1</span><span class="den">2</span></span>CV² = <span class="frac"><span class="num">1</span><span class="den">2</span></span>QV = <span class="frac"><span class="num">Q²</span><span class="den">2C</span></span> [J]<br>• 단위체적 에너지 w = 단위면적 흡인력 f = <span class="hl"><span class="frac"><span class="num">1</span><span class="den">2</span></span>εE² = <span class="frac"><span class="num">D²</span><span class="den">2ε</span></span></span><br>• 분극의 세기 P = D − ε₀E = <span class="hl">ε₀(εᵣ − 1)E</span> [C/m²]</div></td><td class="col-tip">• <b>콘덴서 직렬 최대 인가전압</b>: 각 콘덴서 허용전하량 Q<sub>max</sub> = C₁V₁, C₂V₂ 중 <b>작은 값(최솟값)</b> 기준으로 전체 전압 V = Q<sub>min</sub>(1/C₁ + 1/C₂) 계산!</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 73%</span><br>유전체 경계조건 &amp;<br>전기력선 굴절 법칙</td><td class="col-form"><div class="ans-mask">• 법선(수직) 연속: <span class="hl">D<sub>n1</sub> = D<sub>n2</sub></span> (ε₁E₁cosθ₁ = ε₂E₂cosθ₂)<br>• 접선(수평) 연속: <span class="hl">E<sub>t1</sub> = E<sub>t2</sub></span> (E₁sinθ₁ = E₂sinθ₂)<br>• 굴절각: <span class="frac"><span class="num">tan θ₁</span><span class="den">tan θ₂</span></span> = <span class="frac"><span class="num">ε₁</span><span class="den">ε₂</span></span></div></td><td class="col-tip">• 경계면에 면전하가 없을 때 전속선은 굴절하되 <b>ε이 큰 매질 쪽에서 법선 각도 θ가 더 커짐</b>(수평 쪽으로 꺾임)<br>• 경계면 작용 힘은 항상 ε이 큰 곳 ➔ 작은 곳 방향!</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic">전기영상법 3대 공식</td><td class="col-form"><div class="ans-mask">• 무한 평면 앞 h에 +Q ➔ 영상 −Q (거리 2h), F = <span class="hl">−Q² / (16πε₀h²)</span><br>• 직각(90°) 교차 도체판: 영상전하 <b>3개</b> (−Q, −Q, +Q)<br>• 각도 θ 교차 도체판 영상전하 수: n = <span class="frac"><span class="num">360°</span><span class="den">θ</span></span> − 1 [개]<br>• 접지 구도체(반지름 a, 거리 d): Q' = <span class="hl">−(a/d)Q</span>, 위치 x = a²/d</div></td><td class="col-tip">• 무한 평면에서 점전하를 무한원까지 옮기는 일 W = ∫F dh = {F('Q²', '16πε₀ h')} [J] (분모 그대로 16π!)</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic">정상전류 · 접지저항 ·<br>열전현상 3대 효과</td><td class="col-form"><div class="ans-mask">• 옴의 법칙 미분형: J = σE = <span class="frac"><span class="num">1</span><span class="den">ρ</span></span>E, 정전계 상사: <span class="hl">R · C = ρ · ε</span><br>• 반구형 접지극(반지름 a) 접지저항: R = <span class="frac"><span class="num">ρ</span><span class="den">2π a</span></span> [Ω]</div></td><td class="col-tip">• <b>제벡 효과</b>: 온도차 ➔ 열기전력 발생(열전대 온도계)<br>• <b>펠티에 효과</b>: 이종 금속 전류 ➔ 흡열·발열(전자냉각)<br>• <b>톰슨 효과</b>: 동일 금속 온도구배 + 전류 ➔ 열 발생/흡수</td></tr>
+</tbody></table>
+    <div class="part-title">PART 2. 정자계 · 자성체 · 자기회로 · 인덕턴스 · 전자유도 · 맥스웰 &amp; 평면전자파</div>
     <table class="theory-tbl">
-      <thead>
-        <tr><th class="col-chk">✔</th><th class="col-topic">필수 테마</th><th class="col-form">핵심 공식 (시험장 직결)</th><th class="col-tip">출제 포인트 &amp; 암기 급소</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic"><span class="badge badge-hot">출현 86%</span><br>비오-사바르 &amp;<br>암페어 주회법칙</td>
-          <td class="col-form">
-            • <b>무한 직선 전류</b>: H = <span class="frac"><span class="num">I</span><span class="den">2π r</span></span> [A/m]<br>
-            • <b>원형 코일(N회, 반지름 a) 중심</b>: H = <span class="frac"><span class="num">N I</span><span class="den">2 a</span></span> [A/m]<br>
-            • <b>한 변 a 정사각형 1회 코일 중심</b>: H = <span class="frac"><span class="num">2√2 I</span><span class="den">π a</span></span> [A/m]<br>
-            • <b>무한 솔레노이드</b>: H = nI = <span class="frac"><span class="num">N I</span><span class="den">l</span></span> (외부 H = 0)
-          </td>
-          <td class="col-tip">• 직선은 분모에 <b>π 있음</b>(2πr), 원형 중심은 분모에 <b>π 없음</b>(2a)!<br>• 환상 솔레노이드(평균 반지름 r): H = <span class="frac"><span class="num">N I</span><span class="den">2π r</span></span></td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic"><span class="badge badge-hot">출현 95%</span><br>자기회로 &amp;<br>인덕턴스 (L, M)</td>
-          <td class="col-form">
-            • 자기저항 R<sub>m</sub> = <span class="frac"><span class="num">l</span><span class="den">μ S</span></span> [AT/Wb], 자속 Φ = <span class="frac"><span class="num">N I</span><span class="den">R<sub>m</sub></span></span><br>
-            • 자기인덕턴스 L = <span class="frac"><span class="num">N Φ</span><span class="den">I</span></span> = <span class="hl"><span class="frac"><span class="num">μ S N²</span><span class="den">l</span></span> = <span class="frac"><span class="num">N²</span><span class="den">R<sub>m</sub></span></span></span> [H]<br>
-            • 동축케이블 외부 L = <span class="frac"><span class="num">μ</span><span class="den">2π</span></span> ln<span class="frac"><span class="num">b</span><span class="den">a</span></span> [H/m] (내부 L = <span class="frac"><span class="num">μ</span><span class="den">8π</span></span>)<br>
-            • 결합계수 k = <span class="frac"><span class="num">M</span><span class="den">√(L₁L₂)</span></span>, 합성 L = L₁ + L₂ ± 2M
-          </td>
-          <td class="col-tip">• <b>권수 N의 제곱(N²)에 비례!</b> 권수 N을 1/2로 줄일 때 L 유지하려면 길이 l을 <b>1/4</b>로 하거나 단면적 S를 <b>4배</b>로!<br>• 코일 자기에너지 W = <span class="frac"><span class="num">1</span><span class="den">2</span></span>LI² [J]</td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic"><span class="badge badge-hot">출현 82%</span><br>자성체 · 감자율 ·<br>히스테리시스</td>
-          <td class="col-form">
-            • B = μH = μ₀H + J (자화의 세기 J = μ₀(μᵣ − 1)H)<br>
-            • <b>구(Sphere) 자성체 감자율</b>: <span class="hl">N = <span class="frac"><span class="num">1</span><span class="den">3</span></span></span><br>
-            • B-H 루프 면적 ∮H dB = <b>1주기당 단위체적 히스테리시스 손실</b>
-          </td>
-          <td class="col-tip">• 강자성체(μᵣ≫1: 철·니켈·코발트), 상자성체(μᵣ&gt;1: 알루미늄·백금), 반자성체(μᵣ&lt;1: 구리·비스무트·금·은·물)<br>• 영구자석 조건: 잔류자속밀도 크고 + <b>보자력 클 것</b></td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic">로렌츠 힘 · 평행도선 힘 ·<br>패러데이 전자유도</td>
-          <td class="col-form">
-            • 로렌츠 힘 F = Q(E + v × B), 도선 전자력 F = B I l sinθ<br>
-            • 평행 도선 힘 f = <span class="frac"><span class="num">μ₀ I₁I₂</span><span class="den">2π r</span></span> = <span class="frac"><span class="num">2×10⁻⁷ I₁I₂</span><span class="den">r</span></span> [N/m]<br>
-            • 유기기전력 e = −N<span class="frac"><span class="num">dΦ</span><span class="den">dt</span></span>, 운동기전력 e = v B l sinθ [V]
-          </td>
-          <td class="col-tip">• 평행도선: <b>같은 방향 전류는 흡인력</b>, 반대 방향은 반발력!<br>• 전하가 정자계만 수직 진입 시 등속 원운동 (반지름 r = <span class="frac"><span class="num">mv</span><span class="den">QB</span></span>, 자계는 에너지를 변화시키지 못함)</td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic"><span class="badge badge-hot">출현 77%</span><br>맥스웰 4대 방정식 &amp;<br>평면전자파 · 표피효과</td>
-          <td class="col-form">
-            • ∇×H = J + <span class="frac"><span class="num">∂D</span><span class="den">∂t</span></span> (변위전류 J<sub>d</sub> = <span class="frac"><span class="num">∂D</span><span class="den">∂t</span></span>), ∇×E = −<span class="frac"><span class="num">∂B</span><span class="den">∂t</span></span><br>
-            • 진공 파동속도 c = <span class="frac"><span class="num">1</span><span class="den">√(ε₀μ₀)</span></span> = 3×10⁸ m/s (매질 내 v = <span class="frac"><span class="num">c</span><span class="den">√(εᵣμᵣ)</span></span>)<br>
-            • 특성임피던스 η = √<span class="frac"><span class="num">μ</span><span class="den">ε</span></span> (진공 <span class="hl">η₀ = 120π ≈ 377 Ω</span>)<br>
-            • 표피깊이 δ = <span class="frac"><span class="num">1</span><span class="den">√(π f μ σ)</span></span> [m] (δ ∝ <span class="frac"><span class="num">1</span><span class="den">√f</span></span>)
-          </td>
-          <td class="col-tip">• 포인팅 벡터 P = E × H [W/m²] (단위면적당 전송 전력)<br>• 수직 입사 반사계수 Γ = <span class="frac"><span class="num">η₂ − η₁</span><span class="den">η₂ + η₁</span></span>, 투과계수 τ = 1 + Γ = <span class="frac"><span class="num">2η₂</span><span class="den">η₂ + η₁</span></span><br>• 주파수 4배 ➔ 표피깊이 <b>1/2배</b>, 표피저항 <b>2배</b></td>
-        </tr>
-      </tbody>
-    </table>
+<thead><tr><th class="col-chk">✔</th><th class="col-topic">필수 테마</th><th class="col-form">핵심 공식 · 법규 수치 (빈칸모드 대상)</th><th class="col-tip">출제 급소 &amp; 함정 방어</th></tr></thead>
+<tbody>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 86%</span><br>비오-사바르 &amp; 암페어<br>도선별 자계 H 총정리</td><td class="col-form"><div class="ans-mask">• 무한 직선: H = <span class="frac"><span class="num">I</span><span class="den">2π r</span></span> / 유한 직선: <span class="frac"><span class="num">I</span><span class="den">4π r</span></span>(sinθ₁ + sinθ₂)<br>• 원형 코일(반지름 a) 중심: H = <span class="hl"><span class="frac"><span class="num">N I</span><span class="den">2 a</span></span></span>, 축상(거리 x): <span class="frac"><span class="num">NI a²</span><span class="den">2(a²+x²)<sup>3/2</sup></span></span><br>• 한 변 a 정사각형 중심: <span class="hl"><span class="frac"><span class="num">2√2 I</span><span class="den">π a</span></span></span> / 정삼각형 중심: <span class="frac"><span class="num">9 I</span><span class="den">2π a</span></span><br>• 무한 솔레노이드 내부: H = <span class="frac"><span class="num">N I</span><span class="den">l</span></span> / 무한 평면전류(K): H = <span class="frac"><span class="num">K</span><span class="den">2</span></span></div></td><td class="col-tip">• 직선 원통 도체(반지름 a) <b>내부(r&lt;a)</b> 자계: H = {F('I · r', '2π a²')} (중심에서 0, 표면에서 최대!)<br>• 자침 방향: 오른나사 법칙(점 ⊙ 지면 밖 전류 ➔ 반시계 자계)</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 82%</span><br>자성체 분류 · 감자율 ·<br>히스테리시스 &amp; 와전류</td><td class="col-form"><div class="ans-mask">• B = μH = μ₀(1 + χ)H = μ₀H + J ➔ 자화세기 J = <span class="hl">μ₀(μᵣ − 1)H</span><br>• 내부 유효자계 H = H₀ − <span class="frac"><span class="num">N · J</span><span class="den">μ₀</span></span> (<b>구(Sphere) 감자율 N = <span class="hl">1/3</span></b>)<br>• 히스테리시스 루프 면적 ∮HdB = 1주기당 단위체적 손실 [J/m³]</div></td><td class="col-tip">• <b>강자성</b>(철·니켈·코발트, 퀴리온도 이상 시 상자성화), <b>상자성</b>(알루미늄·백금·공기·산소), <b>반자성</b>(구리·금·은·비스무트·물·수소, χ&lt;0)<br>• 철심 규소강판 성층(얇은 판 적층) 목적: <b>와전류손 감소</b> (규소 첨가 목적: <b>히스테리시스손 감소</b>)</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 95%</span><br>자기회로 · 공극 철심 ·<br>인덕턴스 (L, M) 완전판</td><td class="col-form"><div class="ans-mask">• 자기저항 R<sub>m</sub> = <span class="frac"><span class="num">l</span><span class="den">μ S</span></span> [AT/Wb], 공극 l<sub>g</sub> 포함 시 R<sub>m</sub> = <span class="frac"><span class="num">l<sub>i</sub></span><span class="den">μS</span></span> + <span class="frac"><span class="num">l<sub>g</sub></span><span class="den">μ₀S</span></span><br>• 자기인덕턴스 L = <span class="frac"><span class="num">N Φ</span><span class="den">I</span></span> = <span class="hl"><span class="frac"><span class="num">μ S N²</span><span class="den">l</span></span></span> [H], 에너지 W = <span class="frac"><span class="num">1</span><span class="den">2</span></span>LI²<br>• 동축선로(단위길이): 내부 <span class="frac"><span class="num">μ</span><span class="den">8π</span></span> + 외부 <span class="frac"><span class="num">μ</span><span class="den">2π</span></span>ln<span class="frac"><span class="num">b</span><span class="den">a</span></span> [H/m]<br>• 평행 왕복 2선(단위길이): L = <span class="frac"><span class="num">μ₀</span><span class="den">π</span></span>(<span class="frac"><span class="num">1</span><span class="den">4</span></span> + ln<span class="frac"><span class="num">d</span><span class="den">a</span></span>) [H/m]<br>• 결합 인덕턴스: 직렬 L₁+L₂±2M / 병렬 <span class="frac"><span class="num">L₁L₂ − M²</span><span class="den">L₁ + L₂ ∓ 2M</span></span></div></td><td class="col-tip">• 공극 철심은 μ ≫ μ₀ 이므로 대부분의 자기저항과 자기에너지가 <b>공극(공기 틈)에 집중</b>됨!<br>• 전자석 흡인력 F = {F('B² S', '2 μ₀')} [N]<br>• 결합계수 k = {F('M', '√(L₁L₂)')} (항상 0 ≤ k ≤ 1)</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic">로렌츠 힘 · 사이클로트론 ·<br>홀 효과 · 패러데이 유도</td><td class="col-form"><div class="ans-mask">• 로렌츠 힘 F = Q(E + v × B), 원운동 반지름 r = <span class="frac"><span class="num">m v</span><span class="den">Q B</span></span><br>• 회전 주기 T = <span class="frac"><span class="num">2π m</span><span class="den">Q B</span></span> (속도 v와 무관! 일정)<br>• 평행 도선 힘 f = <span class="frac"><span class="num">2×10⁻⁷ I₁I₂</span><span class="den">r</span></span> [N/m] (동방향 흡인, 역방향 반발)<br>• 유기기전력 e = −N<span class="frac"><span class="num">dΦ</span><span class="den">dt</span></span>, 운동기전력 e = v B l sinθ [V]</div></td><td class="col-tip">• 정자계 속에서 운동하는 전하는 방향만 휘어질 뿐 <b>운동에너지는 절대 변하지 않음</b>(자계는 일을 하지 않음)!<br>• 홀 효과(Hall effect): 반도체 다수 캐리어 종류(P/N형) 및 자속밀도 측정</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 77%</span><br>맥스웰 4대 방정식 ·<br>평면전자파 · 표피깊이</td><td class="col-form"><div class="ans-mask">• ① ∇×H = J + <span class="frac"><span class="num">∂D</span><span class="den">∂t</span></span> (암페어 확장: 변위전류 J<sub>d</sub> = ∂D/∂t)<br>• ② ∇×E = −<span class="frac"><span class="num">∂B</span><span class="den">∂t</span></span> (패러데이) / ③ ∇·D = ρ / ④ ∇·B = 0<br>• 전파속도 v = <span class="frac"><span class="num">1</span><span class="den">√(εμ)</span></span> = <span class="frac"><span class="num">3×10⁸</span><span class="den">√(εᵣμᵣ)</span></span> [m/s]<br>• 특성임피던스 η = √<span class="frac"><span class="num">μ</span><span class="den">ε</span></span> = <span class="frac"><span class="num">E</span><span class="den">H</span></span> (진공 <span class="hl">η₀ = 120π ≈ 377 Ω</span>)<br>• 표피깊이 δ = <span class="hl"><span class="frac"><span class="num">1</span><span class="den">√(π f μ σ)</span></span></span> [m], 포인팅 벡터 P = E × H</div></td><td class="col-tip">• 연속방정식(전하보존): ∇·J + ∂ρ/∂t = 0<br>• 수직 입사 반사계수 Γ = {F('η₂ − η₁', 'η₂ + η₁')}, 투과계수 τ = {F('2η₂', 'η₂ + η₁')} (자계 반사계수는 전계와 부호 반대: H<sub>r</sub>/H<sub>i</sub> = −Γ!)<br>• 편파: 두 직교 성분 위상차 0°/180°=<b>선형</b>, 위상차 90°+진폭 동일=<b>원형</b>, 위상차 90°+진폭 다름=<b>타원 편파</b></td></tr>
+</tbody></table>
   </section>
 
-  <!-- ==================== 2과목 전력공학 ==================== -->
+  <!-- 2과목 -->
   <section class="subject-sec page-break" data-subj="2">
     <div class="subj-banner">
-      <h2>제2과목. 전력공학 (Electric Power Engineering)</h2>
-      <span>22회분 최빈출: 보호계전·차단기(100%) · 송전특성(95%) · 배전·발전(86%) · 단락용량(82%)</span>
+      <h2>제2과목. 전력공학 (전 범위 12대 핵심 테마 완전체)</h2>
+      <span>22회분 출현율: 보호계전·차단기 100% · 송전특성 95% · 배전·발전 86% · 고장계산 82%</span>
     </div>
-
-    <div class="part-title">1. 송전선로 특성 · 조상설비 · 코로나 · 이도 · 고장계산(%Z)</div>
+    <div class="part-title">PART 1. 송전방식 · 이도 · 지중선로 · 선로정수 · 코로나 · 4단자 정수 · 조상설비</div>
     <table class="theory-tbl">
-      <thead>
-        <tr><th class="col-chk">✔</th><th class="col-topic">필수 테마</th><th class="col-form">핵심 공식 &amp; 기준</th><th class="col-tip">출제 포인트 &amp; 암기 급소</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic">복도체 · 연가 · 코로나</td>
-          <td class="col-form">
-            • 작용 인덕턴스 L = 0.05 + 0.4605 log₁₀<span class="frac"><span class="num">D</span><span class="den">r<sub>e</sub></span></span> [mH/km]<br>
-            • 등가반지름 r<sub>e</sub> ↑ ➔ <b>L 감소, C 증가, 코로나 억제, 송전용량 증가</b>
-          </td>
-          <td class="col-tip">• <b>연가(자리바꿈)</b> 목적: 선로정수 평형 ➔ 통신선 유도장해 감소<br>• <b>코로나</b> 피해: 코로나 손실, 전선 부식(O₃), 잡음(제3고조파) / 방지: <b>복도체·중공도체</b> 사용(굵은 전선)</td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic"><span class="badge badge-hot">출현 95%</span><br>전압강하 · 4단자 정수 ·<br>송전용량</td>
-          <td class="col-form">
-            • 단거리 전압강하 e = √3 I (R cosθ + X sinθ) [V]<br>
-            • 4단자 정수: <span class="hl">A D − B C = 1</span> (대칭 선로: A = D)<br>
-            • 송전전력 P = <span class="frac"><span class="num">V<sub>s</sub> V<sub>r</sub></span><span class="den">X</span></span> sin δ [W] (전압 제곱 V² 비례!)
-          </td>
-          <td class="col-tip">• 무손실 선로 특성임피던스 Z₀ = √(L/C), 전파속도 v = 1/√(LC)<br>• <b>안정도 향상책</b>: 직렬콘덴서(X 감소), 복도체(L 감소), 고속도 차단·재폐로, 속응여자방식</td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic">페란티 현상 &amp;<br>조상설비 · 역률개선</td>
-          <td class="col-form">
-            • 페란티: 무부하·경부하 장거리 선로에서 <b>수전단 전압 &gt; 송전단 전압</b><br>
-            • 역률개선 콘덴서 용량: <span class="hl">Q<sub>c</sub> = P (tan θ₁ − tan θ₂)</span>
-          </td>
-          <td class="col-tip">• 페란티 원인: 선로 충전전류(진상 전류) 때문 ➔ 대책: <b>분로리액터</b> 병렬 설치!<br>• <b>동기조상기</b>: 과여자(진상=콘덴서 역할), 부족여자(지상=리액터 역할) 둘 다 가능!</td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic">가공전선 이도(Sag) &amp;<br>애자련 효율</td>
-          <td class="col-form">
-            • 이도 D = <span class="frac"><span class="num">W S²</span><span class="den">8 T</span></span> [m], 실제 전선 길이 L = S + <span class="frac"><span class="num">8 D²</span><span class="den">3 S</span></span> [m]<br>
-            • 애자련 효율 η = <span class="frac"><span class="num">애자련 전체 섬락전압 V</span><span class="den">애자 개수 n × 1개 전압 V₁</span></span> × 100 [%]
-          </td>
-          <td class="col-tip">• 경간(S)의 제곱에 비례, 수평장력(T)에 반비례<br>• 전압 분담 최대 애자: <b>전선(도체)에 가장 가까운 애자</b> (초호환/초호각으로 보호)</td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic"><span class="badge badge-hot">출현 82%</span><br>%임피던스(%Z) &amp;<br>단락전류 · 단락용량</td>
-          <td class="col-form">
-            • %Z = <span class="frac"><span class="num">I<sub>n</sub> Z</span><span class="den">E</span></span>×100 = <span class="hl"><span class="frac"><span class="num">P<sub>n</sub>[kVA] · Z[Ω]</span><span class="den">10 · V²[kV]</span></span></span><br>
-            • 3상 단락전류 I<sub>s</sub> = <span class="frac"><span class="num">100</span><span class="den">%Z</span></span> I<sub>n</sub>, 단락용량 P<sub>s</sub> = <span class="hl"><span class="frac"><span class="num">100</span><span class="den">%Z</span></span> P<sub>n</sub></span>
-          </td>
-          <td class="col-tip">• 용량 환산: %Z<sub>기준</sub> = %Z<sub>기존</sub> × <span class="frac"><span class="num">기준용량</span><span class="den">자기용량</span></span><br>• 차단기 정격차단용량은 반드시 계통 <b>단락용량(P<sub>s</sub>) 이상</b>으로 선정!</td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic">중성점 접지방식 비교</td>
-          <td class="col-form">
-            • <b>직접접지</b>(154/345kV): 건전상 전위상승 최소(절연비↓), 지락전류 최대(유도장해↑, 과도안정도↓)<br>
-            • <b>비접지(Δ)</b>: 지락전류 최소(통신유도↓), 건전상 전위 √3배 상승
-          </td>
-          <td class="col-tip">• <b>소호리액터 접지</b>: 1선 지락 시 지락 아크를 <b>병렬공진(ωL = 1/3ωC)</b>으로 자연 소멸!</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="part-title">2. 보호계전 · 피뢰기 · 배전계통 · 발전공학 (수력/화력/원자력/신재생)</div>
+<thead><tr><th class="col-chk">✔</th><th class="col-topic">필수 테마</th><th class="col-form">핵심 공식 · 법규 수치 (빈칸모드 대상)</th><th class="col-tip">출제 급소 &amp; 함정 방어</th></tr></thead>
+<tbody>
+<tr><td class="col-chk">☐</td><td class="col-topic">송전방식 비교 &amp;<br>초고압 직류송전(HVDC)</td><td class="col-form"><div class="ans-mask">• 송전전력 P ∝ V², 송전손실 P<sub>L</sub> = <span class="frac"><span class="num">P² R</span><span class="den">V² cos²θ</span></span> (전압²·역률² 반비례!)<br>• 전선 중량비(동량): 단상2선(1) : 단상3선(0.375) : 3상3선(0.75)<br>• <b>HVDC 장점</b>: 유도장해 무, 안정도 제한 무, 충전전류(유전체손) 무, 비동기 계통 연계 가능</div></td><td class="col-tip">• HVDC 단점: 교·직 변환장치(컨버터/인버터) 고가, 고조파 발생(필터 필수), 직류 차단기 제작 곤란</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic">가공전선(ACSR) · 진동방지 ·<br>이도(Sag) · 애자련</td><td class="col-form"><div class="ans-mask">• 이도 D = <span class="hl"><span class="frac"><span class="num">W S²</span><span class="den">8 T</span></span></span> [m], 실제 전선길이 L = S + <span class="frac"><span class="num">8 D²</span><span class="den">3 S</span></span> [m]<br>• 전선 평균높이 h' = H − <span class="frac"><span class="num">2</span><span class="den">3</span></span>D (H: 지지점 높이)<br>• 애자련 효율 η = <span class="frac"><span class="num">연 전체 섬락전압 V</span><span class="den">개수 n × 1개 전압 V₁</span></span> × 100 [%]</div></td><td class="col-tip">• 미풍 공진 진동 방지: <b>스톡브리지 댐퍼</b> / 지지점 보강: <b>아머로드</b> / 복도체 충돌 방지: <b>스페이서</b> / 도약: 슬리트 점프(오프셋 배치)<br>• 애자 전압분담 최대: <b>전선 측 첫 번째 애자</b> (소형 선로는 철탑 측 최소가 아니라 중간 최소, 전선 측 항상 최대!)</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic">지중전선로 · 케이블 손실 ·<br>고장점 탐지법</td><td class="col-form"><div class="ans-mask">• 유전체손 W<sub>d</sub> = ω C V² tanδ (주파수·정전용량·전압² 비례)<br>• 시스 유기전압 저감: <span class="hl">크로스본딩(Cross-bonding) 접지</span><br>• <b>머레이 루프법</b>(1선 지락·단락): 고장점 거리 x = <span class="frac"><span class="num">R₂</span><span class="den">R₁ + R₂</span></span> · 2L</div></td><td class="col-tip">• 단선 고장 탐지: <b>정전용량 브리지법</b> / 충격파 반사 시간 측정: <b>펄스 레이더법</b><br>• 관로식(인입 교체 용이) vs 직접매설식(공사비 저렴, 방열 양호) vs 암거식(초고압 다회선, 건설비 최고)</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge">출현 60%</span><br>선로정수(L, C) · 복도체 ·<br>연가 · 코로나 현상</td><td class="col-form"><div class="ans-mask">• L = 0.05 + 0.4605 log₁₀<span class="frac"><span class="num">D<sub>m</sub></span><span class="den">r<sub>e</sub></span></span> [mH/km], C = <span class="frac"><span class="num">0.02413</span><span class="den">log₁₀(D<sub>m</sub>/r<sub>e</sub>)</span></span> [μF/km]<br>• 등가선간거리 D<sub>m</sub> = ³√(D₁₂D₂₃D₃₁), 복도체 등가반지름 r<sub>e</sub> = √(r · s)<br>• 코로나 임계전압 E₀ = 24.3 m₀ m₁ δ d log₁₀(D/r) [kV]</div></td><td class="col-tip">• <b>복도체 효과</b>: 등가반지름 r<sub>e</sub> 증가 ➔ <b>L 감소, C 증가, 특성임피던스 감소, 코로나 억제, 송전용량·안정도 증가</b> (단점: 단락 시 소도체 흡인 충돌, 건설비↑)<br>• <b>코로나</b>는 맑은 날보다 비·안개·기압 낮고 온도 높을 때(상대공기밀도 δ 작을 때) 잘 발생!</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 95%</span><br>단·중·장거리 송전특성 &amp;<br>4단자 정수 (ABCD)</td><td class="col-form"><div class="ans-mask">• 전압강하 e = √3 I (R cosθ + X sinθ), 강하율 δ = <span class="frac"><span class="num">V<sub>s</sub> − V<sub>r</sub></span><span class="den">V<sub>r</sub></span></span>×100<br>• 전압변동률 ε = <span class="frac"><span class="num">V<sub>r0</sub> − V<sub>r</sub></span><span class="den">V<sub>r</sub></span></span>×100 (무부하 수전전압 V<sub>r0</sub> = V<sub>s</sub> / A)<br>• 4단자 관계: <span class="hl">A D − B C = 1</span> (대칭 선로: A = D)<br>• T형: A = 1 + ZY/2, C = Y / π형: A = 1 + ZY/2, B = Z</div></td><td class="col-tip">• 단위 주의! <b>A, D는 무차원(단위 없음)</b>, <b>B는 임피던스 [Ω]</b>, <b>C는 어드미턴스 [℧, S]</b><br>• 장거리 무손실 선로: 특성임피던스 Z₀ = √(L/C), 전파속도 v = 1/√(LC)<br>• 선로 전압강하를 좌우하는 주원인은 유효전력 P가 아니라 <b>무효전력 Q</b>! (V<sub>s</sub> − V<sub>r</sub> ≈ {F('PR + QX', 'V<sub>r</sub>')})</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic">페란티 현상 · 조상설비 ·<br>송전용량 &amp; 안정도</td><td class="col-form"><div class="ans-mask">• 페란티 전압상승: V<sub>r0</sub> = <span class="frac"><span class="num">V<sub>s</sub></span><span class="den">1 − ω²LC/2</span></span> &gt; V<sub>s</sub> (진상 충전전류 때문)<br>• 역률개선 콘덴서 용량: <span class="hl">Q<sub>c</sub> = P (tan θ₁ − tan θ₂)</span><br>• 콘덴서용 직렬리액터(SR): <b>제5고조파 제거</b> 위해 L = <span class="hl">C 용량의 약 6%</span> (이론상 4% 이상)<br>• 정태 안정 극한전력: P<sub>max</sub> = <span class="frac"><span class="num">V<sub>s</sub> V<sub>r</sub></span><span class="den">X</span></span> (δ = 90°일 때)</div></td><td class="col-tip">• 경부하 시 페란티 억제: <b>분로리액터</b>(지상 무효전력 흡수)<br>• 중부하 시 전압강하 보상: <b>전력용 콘덴서</b>(진상 공급)<br>• 진상·지상 연속 조정 가능: <b>동기조상기</b><br>• <b>안정도 향상책</b>: 전압 승압, 직렬콘덴서·복도체(X 감소), 고속도 차단·재폐로, 중간 조상설비</td></tr>
+</tbody></table>
+    <div class="part-title">PART 2. %임피던스 고장계산 · 중성점 접지 · 피뢰기 · 차단기/계전기 · 배전 · 발전공학</div>
     <table class="theory-tbl">
-      <thead>
-        <tr><th class="col-chk">✔</th><th class="col-topic">필수 테마</th><th class="col-form">핵심 공식 &amp; 기기 매칭</th><th class="col-tip">출제 포인트 &amp; 암기 급소</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic"><span class="badge badge-hot">출현 100%</span><br>보호계전기 &amp; 차단기(CB)</td>
-          <td class="col-form">
-            • <b>발전기·변압기 내부고장</b>: <span class="hl">비율차동계전기(87)</span><br>
-            • <b>변압기 유중 가스 검출(기계식)</b>: 부흐홀츠 계전기<br>
-            • <b>송전선로 단락·지락</b>: 거리계전기(21), 방향지락계전기(67)
-          </td>
-          <td class="col-tip">• 변압기 Δ-Y 결선 시 비율차동 CT 결선은 반대로 <b>Y-Δ 결선</b> (30° 위상차 보정)<br>• 개폐 순서: 투입 <b>DS(단로기) ➔ CB(차단기)</b> / 차단 <b>CB ➔ DS</b> (단로기는 무부하 개폐만!)</td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic">피뢰기(LA) &amp; 절연협조</td>
-          <td class="col-form">
-            • 절연협조 크기: <b>피뢰기 제한전압 &lt; 변압기 기준충격절연강도(BIL)</b><br>
-            • 진행파 전압 투과계수 = <span class="frac"><span class="num">2 Z₂</span><span class="den">Z₁ + Z₂</span></span> (개방단 Z₂=∞일 때 전압 <b>2배</b>!)
-          </td>
-          <td class="col-tip">• 피뢰기 4대 조건: 충격방전개시전압 <b>낮고</b>, 제한전압 <b>낮고</b>, 상용주파 방전개시전압 <b>높고</b>, <b>속류 차단 능력</b> 클 것! (정격전압 = 속류가 차단되는 최고 교류전압)</td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic"><span class="badge badge-hot">출현 86%</span><br>배전 3대 계수 &amp;<br>변압기 용량</td>
-          <td class="col-form">
-            • <b>수용률</b> = <span class="frac"><span class="num">최대수용전력</span><span class="den">설비용량</span></span> (≤1) / <b>부하율</b> = <span class="frac"><span class="num">평균전력</span><span class="den">최대전력</span></span> (≤1)<br>
-            • <b>부등률</b> = <span class="frac"><span class="num">개별 최대전력의 합</span><span class="den">합성 최대전력</span></span> (<span class="hl">항상 ≥ 1</span>)<br>
-            • 합성 최대전력(변압기 용량) = <span class="frac"><span class="num">∑(설비용량 × 수용률)</span><span class="den">부등률 × 역률</span></span>
-          </td>
-          <td class="col-tip">• 부하율이 높다 = 설비 이용률이 높고 전력 공급이 평탄하다.<br>• 저압 뱅킹 방식 단점: 퓨즈 오동작 시 건전 변압기 연쇄 소손(<b>캐스케이딩 현상</b>)</td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic"><span class="badge badge-hot">출현 86%</span><br>수력 · 화력 · 원자력 ·<br>신재생 / HVDC</td>
-          <td class="col-form">
-            • 수력 출력 P = <span class="hl">9.8 · Q · H · η</span> [kW], 특유속도 N<sub>s</sub> = N<span class="frac"><span class="num">√P</span><span class="den">H<sup>5/4</sup></span></span><br>
-            • 화력 발전소 열효율 η = <span class="frac"><span class="num">860 × 발전전력량[kWh]</span><span class="den">연료소비량[kg] × 발열량[kcal/kg]</span></span> × 100%
-          </td>
-          <td class="col-tip">• 수격작용(압력철관) 완화: <b>조압수조(서지탱크)</b> / 흡출관 공동현상: 캐비테이션<br>• 화력 열효율 향상: <b>재생사이클</b>(급수가열)·<b>재열사이클</b>·절탄기·공기예열기 (열 회수 최대 손실처 = <b>복수기</b>)<br>• HVDC(초고압 직류송전): 유도장해·무효전력·안정도 문제 없음, 고조파 필터 필요</td>
-        </tr>
-      </tbody>
-    </table>
+<thead><tr><th class="col-chk">✔</th><th class="col-topic">필수 테마</th><th class="col-form">핵심 공식 · 법규 수치 (빈칸모드 대상)</th><th class="col-tip">출제 급소 &amp; 함정 방어</th></tr></thead>
+<tbody>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 82%</span><br>%임피던스(%Z) · 단락용량 ·<br>대칭분 고장계산</td><td class="col-form"><div class="ans-mask">• %Z = <span class="frac"><span class="num">I<sub>n</sub> Z</span><span class="den">E</span></span>×100 = <span class="hl"><span class="frac"><span class="num">P<sub>n</sub>[kVA] · Z[Ω]</span><span class="den">10 · V²[kV]</span></span></span><br>• 기준용량 환산: %Z<sub>new</sub> = %Z<sub>old</sub> × <span class="frac"><span class="num">기준용량 P<sub>base</sub></span><span class="den">자기용량 P<sub>old</sub></span></span><br>• 3상 단락전류 I<sub>s</sub> = <span class="frac"><span class="num">100</span><span class="den">%Z</span></span> I<sub>n</sub>, 단락용량 P<sub>s</sub> = <span class="hl"><span class="frac"><span class="num">100</span><span class="den">%Z</span></span> P<sub>n</sub></span><br>• 1선 지락전류 I<sub>g</sub> = 3I₀ = <span class="frac"><span class="num">3 E<sub>a</sub></span><span class="den">Z₀ + Z₁ + Z₂ + 3R<sub>n</sub></span></span></div></td><td class="col-tip">• 차단기 용량 선정 기준 리액턴스: 초기 최대 전류인 <b>차과도 리액턴스(X<sub>d</sub>'')</b> 적용!<br>• 발전기 기본 임피던스 크기: <b>정상(Z₁) &gt; 역상(Z₂) &gt; 영상(Z₀)</b><br>• 송전선로 임피던스 크기: <b>영상(Z₀) &gt; 정상(Z₁) = 역상(Z₂)</b></td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic">중성점 접지방식 4종 &amp;<br>통신선 유도장해</td><td class="col-form"><div class="ans-mask">• <b>직접접지</b>(154/345kV): 건전상 전위 1.3배 이하(절연비↓), 지락전류 최대(통신유도장해 최대, 과도안정도 나쁨)<br>• <b>비접지(Δ)</b>: 지락전류 최소, 건전상 전위 <b>√3배</b> 상승, 간헐아크 이상전압<br>• <b>소호리액터 접지</b>: 병렬공진(ωL = 1/3ωC)으로 아크 자연 소호<br>• 전자유도전압 E<sub>m</sub> = ω M (I<sub>a</sub>+I<sub>b</sub>+I<sub>c</sub>) l = <b>3 ω M I₀ l</b></div></td><td class="col-tip">• 통신선 유도장해 대책: 전력선 연가, 중성점 고저항/소호리액터 접지, 고속도 지락차단, 차폐선(가공지선 도전율 좋은 도체), 전력선-통신선 이격 및 직교 교차, 통신선 연피케이블/배류코일</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic">진행파 · 피뢰기(LA) ·<br>가공지선 · 절연협조</td><td class="col-form"><div class="ans-mask">• 반사계수 ρ = <span class="frac"><span class="num">Z₂ − Z₁</span><span class="den">Z₂ + Z₁</span></span>, 투과계수 τ = 1 + ρ = <span class="frac"><span class="num">2 Z₂</span><span class="den">Z₂ + Z₁</span></span><br>  (개방단 Z₂=∞: 전압 <b>2배</b>, 전류 0 / 단락단 Z₂=0: 전압 0, 전류 2배)<br>• 절연협조: <b>피뢰기 제한전압 &lt; 기기 충격절연강도(BIL)</b> (변압기 BIL 최저!)</div></td><td class="col-tip">• 가공지선 목적: <b>직격뢰 차폐</b> (차폐각 작을수록 효과 우수, 탑각접지저항 낮출 것 — 매설지선)<br>• 피뢰기 설치 4대 장소: 발·변전소 인입/인출구, 특고압 수용가 인입구, 가공-지중 접속점, 배전용 변압기 고압측<br>• 갭리스(ZnO 산화아연) 피뢰기: 비직선 저항특성 우수해 직렬갭 불필요, 속류 없음!</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 100%</span><br>차단기(CB) · 개폐기 ·<br>보호계전기 완전 정리</td><td class="col-form"><div class="ans-mask">• <b>CB(차단기)</b>: 고장전류 차단 (GCB=SF₆가스, VCB=진공 고전압 소전류 개폐서지 주의, ABB=압축공기)<br>• <b>DS(단로기)</b>: 무부하 회로 개폐·점검 분리 (부하전류 차단 절대 금지!)<br>• <b>비율차동(87)</b>: 발·변압기 내부고장 / <b>부흐홀츠</b>: 변압기 유중가스 기계식<br>• <b>거리계전기(21)</b>: 송전선 단락 (임피던스형=중거리, 모오형=장거리, 리액턴스형=단거리)</div></td><td class="col-tip">• 차단기 정격차단시간 = <b>계전기 동작시간 제외!</b> (트립코일 여자 순간 ~ 아크 완전 소멸 시간 = 개극시간 + 아크시간)<br>• 재폐로 효과: 일시 고장 제거 및 과도안정도 향상</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 86%</span><br>배전방식 · 4대 부하계수 ·<br>단상3선 중성선 단선</td><td class="col-form"><div class="ans-mask">• 수용률 = <span class="frac"><span class="num">최대수용</span><span class="den">설비용량</span></span>, 부하율(F) = <span class="frac"><span class="num">평균전력</span><span class="den">최대전력</span></span>, 부등률 = <span class="frac"><span class="num">개별최대 합</span><span class="den">합성최대</span></span> (≥1)<br>• 손실계수 H = αF + (1−α)F² (항상 <span class="hl">1 ≥ F ≥ H ≥ F² ≥ 0</span>)<br>• 승압기 자기용량 = 부하용량 × <span class="frac"><span class="num">승압전압 ΔV</span><span class="den">2차전압 V₂</span></span></div></td><td class="col-tip">• <b>저압 네트워크 방식</b>: 무정전 최고 신뢰도(빌딩 밀집지), 인입선에 <b>네트워크 프로텍터</b>(역전력 차단기+퓨즈) 설치!<br>• 단상3선식 중성선 단선 시: 두 부하 저항 R₁, R₂에 전체 전압(220V 등)이 <b>저항 비례 분배</b>되어 경부하(큰 저항) 측 과전압 소손!</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 86%</span><br>발전공학 완전판<br>(수력·화력·원자력·신재생)</td><td class="col-form"><div class="ans-mask">• 수력 출력 P = <span class="hl">9.8 Q H η</span> [kW], 연간유량 ➔ Q = <span class="frac"><span class="num">1000 · C · A · h</span><span class="den">365 × 86400</span></span> [m³/s]<br>• 수차 특유속도 N<sub>s</sub> = N<span class="frac"><span class="num">√P[kW]</span><span class="den">H<sup>5/4</sup></span></span> (고낙차➔저낙차 순: <span class="hl">펠턴-프란시스-프로펠러-카플란</span>)<br>• 화력 열효율 η = <span class="frac"><span class="num">860 × 발전량[kWh]</span><span class="den">연료량[kg] × 발열량[kcal/kg]</span></span> × 100 [%]</div></td><td class="col-tip">• 수격작용 완화: <b>조압수조(서지탱크)</b> / 캐비테이션 방지: 흡출고 낮추고 과부하 운전 지양<br>• 화력 보일러 연도가스 흐름순: 과열기 ➔ 재열기 ➔ <b>절탄기</b>(급수 예열) ➔ <b>공기예열기</b> (가장 큰 열손실 = <b>복수기 냉각수 손실</b>)<br>• 원자력: 감속재(중성자 감속: 경수·중수·흑연), 제어봉(중성자 흡수: 카드뮴·붕소)<br>• 풍력 발전 출력 P ∝ <b>풍속 v³</b> 및 날개 지름 D²에 비례 (이론 최대 효율 베츠 한계 59.3%)</td></tr>
+</tbody></table>
   </section>
 
-  <!-- ==================== 3과목 전기기기 ==================== -->
+  <!-- 3과목 -->
   <section class="subject-sec page-break" data-subj="3">
     <div class="subj-banner">
-      <h2>제3과목. 전기기기 (Electric Machinery)</h2>
-      <span>4대 기기 100% 출현: 유도기(5.1문제) · 변압기(4.6문제) · 직류기(4.0문제) · 동기기(3.4문제)</span>
+      <h2>제3과목. 전기기기 (전 범위 4대 기기 + 전력전자 완전체)</h2>
+      <span>22회분 출현율: 유도기 100%(5.1문항) · 변압기 100%(4.6문항) · 직류기 100%(4.0문항) · 동기기 100%(3.4문항)</span>
     </div>
-
-    <div class="part-title">1. 직류기 (DC) &amp; 동기기 (Synchronous Machine)</div>
+    <div class="part-title">PART 1. 직류기 (발전기/전동기) &amp; 동기기 (발전기/전동기/병렬운전)</div>
     <table class="theory-tbl">
-      <thead>
-        <tr><th class="col-chk">✔</th><th class="col-topic">필수 테마</th><th class="col-form">핵심 공식 (등가회로 관점)</th><th class="col-tip">출제 포인트 &amp; 암기 급소</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic"><span class="badge badge-hot">출현 100%</span><br>직류기 유기기전력 ·<br>반작용 · 속도제어</td>
-          <td class="col-form">
-            • 기전력 E = <span class="frac"><span class="num">p</span><span class="den">a</span></span> · <span class="frac"><span class="num">Z N</span><span class="den">60</span></span> · Φ [V] ➔ 회전수 N ∝ <span class="frac"><span class="num">V − I<sub>a</sub>R<sub>a</sub></span><span class="den">Φ</span></span><br>
-            • 토크 T = <span class="frac"><span class="num">P</span><span class="den">ω</span></span> = <span class="frac"><span class="num">E I<sub>a</sub></span><span class="den">2π(N/60)</span></span> ∝ Φ · I<sub>a</sub> [N·m]
-          </td>
-          <td class="col-tip">• 병렬회로수 a: <b>중권(병렬권) a = p</b>(극수, 저전압 대전류) / <b>파권(직렬권) a = 2</b>(고전압 소전류)<br>• <b>전기자 반작용</b>(중성축 이동·편자작용) 방지 ➔ <span class="hl">보상권선</span> / <b>정류 불량</b>(불꽃) 방지 ➔ <span class="hl">보극</span><br>• 직권전동기: T ∝ I² (무부하 시 과속 위험 ➔ 벨트 운전 금지, 기중기·전철용)</td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic"><span class="badge badge-hot">출현 100%</span><br>동기기 속도 · 기전력 ·<br>단락비 · 병렬운전</td>
-          <td class="col-form">
-            • 동기속도 N<sub>s</sub> = <span class="hl"><span class="frac"><span class="num">120 f</span><span class="den">P</span></span></span> [rpm]<br>
-            • 기전력 E = 4.44 · k<sub>w</sub> · f · N · Φ [V] (k<sub>w</sub> = k<sub>d</sub> · k<sub>p</sub>)<br>
-            • 단락비 K<sub>s</sub> = <span class="frac"><span class="num">정격전압 여자전류 I<sub>fn</sub></span><span class="den">정격전류 단락여자 I<sub>fs</sub></span></span> = <span class="hl"><span class="frac"><span class="num">100</span><span class="den">%Z<sub>s</sub></span></span></span>
-          </td>
-          <td class="col-tip">• <b>단락비가 큰 기계(철기계)</b>: 안정도↑, 과부하내량↑, 전압변동률↓, 덩치·가격↑<br>• 동기발전기 병렬운전: <b>기전력 크기차</b> ➔ 무효 순환전류(역률 변화) / <b>위상차</b> ➔ 유효 동기화전류(유효전력 분담은 조속기 조작!)<br>• 동기전동기 <b>V곡선</b>: 여자전류 증가(과여자) 시 <b>진상 전류</b>(역률 개선용)</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="part-title">2. 변압기 (Transformer) &amp; 3상 유도전동기 (Induction Motor) &amp; 전력전자</div>
+<thead><tr><th class="col-chk">✔</th><th class="col-topic">필수 테마</th><th class="col-form">핵심 공식 · 법규 수치 (빈칸모드 대상)</th><th class="col-tip">출제 급소 &amp; 함정 방어</th></tr></thead>
+<tbody>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 100%</span><br>직류기 권선법 · 유기기전력 ·<br>전기자 반작용 · 정류</td><td class="col-form"><div class="ans-mask">• 기전력 E = <span class="frac"><span class="num">p</span><span class="den">a</span></span> · <span class="frac"><span class="num">Z N</span><span class="den">60</span></span> · Φ [V], 토크 T = <span class="frac"><span class="num">p</span><span class="den">2πa</span></span> Z Φ I<sub>a</sub> = 0.159 <span class="frac"><span class="num">p</span><span class="den">a</span></span>ZΦI<sub>a</sub> [N·m]<br>• <b>중권(병렬권)</b>: a = p (저전압 대전류, 균압환 필요)<br>• <b>파권(직렬권)</b>: a = 2 (고전압 소전류, 브러시 2개 가능)<br>• 리액턴스 전압 e<sub>L</sub> = L <span class="frac"><span class="num">2 I<sub>c</sub></span><span class="den">T<sub>c</sub></span></span> (정류 불량 불꽃의 주원인!)</div></td><td class="col-tip">• <b>전기자 반작용</b>(중성축 이동: 발전기는 회전방향, 전동기는 반대방향 + 감자작용) 방지 ➔ <b>보상권선</b>(전기자 직렬, 자극편에 설치)<br>• <b>양호한 정류</b> 대책 ➔ <b>보극</b>(전기자 직렬) 설치 + 접촉저항 큰 <b>탄소질 브러시</b>(전압 정류)</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 100%</span><br>직류 발전기/전동기 특성 &amp;<br>속도제어 · 전압변동률</td><td class="col-form"><div class="ans-mask">• 발전기: V = E − I<sub>a</sub>R<sub>a</sub> / 전동기: V = E + I<sub>a</sub>R<sub>a</sub> ➔ N ∝ <span class="hl"><span class="frac"><span class="num">V − I<sub>a</sub>R<sub>a</sub></span><span class="den">Φ</span></span></span><br>• 속도변동률 = <span class="frac"><span class="num">무부하속도 N₀ − 정격속도 N<sub>n</sub></span><span class="den">정격속도 N<sub>n</sub></span></span> × 100 [%]</div></td><td class="col-tip">• 자여자 발전기 전압확립 조건: 잔류자기 존재 + 계자회로 저항 &lt; 임계저항 + 회전방향 일치<br>• <b>차동복권 발전기</b>: 전류 증가 시 전압 급감(수하특성) ➔ <b>전기 아크용접기용</b>!<br>• <b>직권 전동기</b>: T ∝ I² (기동토크 최대: 전철·크레인, 무부하 운전 절대 금지)<br>• 속도제어: <b>워드-레오나드 방식</b>(전압제어=정토크 광범위 정밀제어), 계자제어(정출력, 약계자 시 고속)</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 100%</span><br>동기기 속도 · 권선계수 ·<br>전기자 반작용 3종</td><td class="col-form"><div class="ans-mask">• 동기속도 N<sub>s</sub> = <span class="hl"><span class="frac"><span class="num">120 f</span><span class="den">P</span></span></span> [rpm], 기전력 E = 4.44 k<sub>w</sub> f N Φ [V]<br>• 분포계수 k<sub>d</sub> = <span class="frac"><span class="num">sin(qβ/2)</span><span class="den">q sin(β/2)</span></span>, 단절계수 k<sub>p</sub> = sin(<span class="frac"><span class="num">βπ</span><span class="den">2</span></span>)<br>• 제n고조파 제거용 단절권 코일 간격 β = <span class="hl"><span class="frac"><span class="num">n − 1</span><span class="den">n</span></span></span> (제5고조파 제거: β=4/5)</div></td><td class="col-tip">• 회전계자형 채택 이유: 고전압 전기자를 고정자에 두어 절연 용이, 슬립링 2개로 저압 직류만 공급, 기계적 튼튼<br>• <b>동기발전기 전기자 반작용</b> (전동기는 정반대!):<br>  - 부하 역률 1(동상): <b>횡축(교차자화)</b> 작용<br>  - 뒤진 전류(유도성 L): <b>직축 감자작용</b> (단자전압 하강)<br>  - 앞선 전류(용량성 C): <b>직축 증자작용</b> (단자전압 상승)</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 100%</span><br>동기기 단락비(K<sub>s</sub>) · 출력 ·<br>병렬운전 · 동기전동기</td><td class="col-form"><div class="ans-mask">• 단락비 K<sub>s</sub> = <span class="frac"><span class="num">무부하 정격전압 여자 I<sub>fn</sub></span><span class="den">단락 정격전류 여자 I<sub>fs</sub></span></span> = <span class="hl"><span class="frac"><span class="num">100</span><span class="den">%Z<sub>s</sub></span></span></span><br>• 1상 출력 P = <span class="frac"><span class="num">E V</span><span class="den">X<sub>s</sub></span></span> sin δ [W], 동기화력 P<sub>s</sub> = <span class="frac"><span class="num">dP</span><span class="den">dδ</span></span> = <span class="frac"><span class="num">E V</span><span class="den">X<sub>s</sub></span></span> cos δ</div></td><td class="col-tip">• <b>단락비 큰 기계(철기계)</b>: %Z<sub>s</sub> 작음, 전기자반작용 작음, 전압변동률 작음, <b>안정도·과부하내량 높음</b>, 자기여자 방지, 기계 크고 고가<br>• 병렬운전: 기전력 크기차 ➔ <b>무효 순환전류</b>(역률만 변화) / 위상차 ➔ <b>유효 동기화전류</b>(유효전력 분담은 원동기 조속기 조정!)<br>• 동기전동기 V곡선: 과여자=진상(콘덴서 역할), 난조 방지=<b>제동권선</b></td></tr>
+</tbody></table>
+    <div class="part-title">PART 2. 변압기 · 3상/단상 유도전동기 · 정류기 &amp; 전력전자 · 특수전동기</div>
     <table class="theory-tbl">
-      <thead>
-        <tr><th class="col-chk">✔</th><th class="col-topic">필수 테마</th><th class="col-form">핵심 공식 (시험장 직결)</th><th class="col-tip">출제 포인트 &amp; 암기 급소</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic"><span class="badge badge-hot">출현 100%</span><br>변압기 권수비 · 손실 ·<br>최대효율 · 전압변동률</td>
-          <td class="col-form">
-            • 권수비 a = <span class="frac"><span class="num">N₁</span><span class="den">N₂</span></span> = <span class="frac"><span class="num">V₁</span><span class="den">V₂</span></span> = <span class="frac"><span class="num">I₂</span><span class="den">I₁</span></span> = √<span class="frac"><span class="num">Z₁</span><span class="den">Z₂</span></span><br>
-            • m부하(0~1) 효율 η = <span class="frac"><span class="num">m P<sub>n</sub> cosθ</span><span class="den">m P<sub>n</sub> cosθ + P<sub>i</sub> + m² P<sub>c</sub></span></span><br>
-            • <b>최대효율 조건</b>: <span class="hl">철손 P<sub>i</sub> = m² P<sub>c</sub> (무부하손 = 부하손)</span><br>
-            • 전압변동률 ε = p cosθ + q sinθ (%저항강하 p, %리액턴스 q)
-          </td>
-          <td class="col-tip">• 최대효율 부하율 m = √(P<sub>i</sub> / P<sub>c</sub>)<br>• 진상역률(콘덴서 부하)일 때 ε = p cosθ − q sinθ = 0 가능 (cosθ = q / %Z)<br>• <b>전일효율</b>: 24시간 중 무부하 시간이 길면 철손(P<sub>i</sub>)을 작게 설계!</td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic"><span class="badge badge-hot">출현 100%</span><br>변압기 V결선 ·<br>병렬운전 · 단권변압기</td>
-          <td class="col-form">
-            • <b>V결선 출력</b>: P<sub>V</sub> = <span class="hl">√3 P₁</span> [kVA]<br>
-            • V결선 출력비 = <span class="frac"><span class="num">√3</span><span class="den">3</span></span> = 57.7%, 이용률 = <span class="frac"><span class="num">√3</span><span class="den">2</span></span> = <span class="hl">86.6%</span><br>
-            • 병렬운전 부하분담: P<sub>A</sub> : P<sub>B</sub> = <span class="frac"><span class="num">P<sub>nA</sub></span><span class="den">%Z<sub>A</sub></span></span> : <span class="frac"><span class="num">P<sub>nB</sub></span><span class="den">%Z<sub>B</sub></span></span>
-          </td>
-          <td class="col-tip">• 변압기 3상 결선 중 <b>Δ결선이 최소 1개 포함</b>되어야 제3고조파가 순환 소멸되어 정현파 기전력 유지! (Y-Y 결선은 제3고조파 왜곡 발생)<br>• 병렬운전 절대 불가 조합: <b>Δ-Δ 와 Δ-Y</b> (30° 각변위 차이로 큰 순환전류 발생)</td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic"><span class="badge badge-hot">출현 100%</span><br>3상 유도전동기 슬립(s) &amp;<br>전력변환 황금비</td>
-          <td class="col-form">
-            • 슬립 s = <span class="frac"><span class="num">N<sub>s</sub> − N</span><span class="den">N<sub>s</sub></span></span> ➔ 실제 속도 N = N<sub>s</sub>(1 − s)<br>
-            • 회전자(2차) 주파수 f₂ = <span class="hl">s · f₁</span>, 2차 기전력 E₂<sub>s</sub> = s · E₂<br>
-            • <b>전력 황금비</b>: <span class="hl">P₂(2차입력) : P<sub>c2</sub>(2차동손) : P<sub>m</sub>(출력) = 1 : s : (1 − s)</span><br>
-            • 2차 효율 η₂ = <span class="frac"><span class="num">P<sub>m</sub></span><span class="den">P₂</span></span> = <b>1 − s</b>
-          </td>
-          <td class="col-tip">• 이 비례식 하나로 유도기 계산문제 70%가 5초 만에 풀림!<br>  예: 출력 P<sub>m</sub>과 슬립 s를 주면 2차 동손 P<sub>c2</sub> = <span class="frac"><span class="num">s</span><span class="den">1 − s</span></span> P<sub>m</sub><br>• 동기 와트로 표시한 토크 T = <span class="frac"><span class="num">P₂</span><span class="den">2π(N<sub>s</sub>/60)</span></span> [N·m]</td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic">유도전동기 비례추이 &amp;<br>기동 · 제동 · 이상현상</td>
-          <td class="col-form">
-            • <b>비례추이</b>(권선형만 가능): <span class="hl"><span class="frac"><span class="num">R₂</span><span class="den">s₁</span></span> = <span class="frac"><span class="num">R₂ + r(외부저항)</span><span class="den">s₂</span></span></span><br>
-            • 기동 시(s=1) 외부저항 삽입 ➔ 기동전류↓, 기동토크↑
-          </td>
-          <td class="col-tip">• <b>함정 1순위</b>: 2차 저항(R₂)을 바꿔도 <b>최대 토크의 크기는 절대 변하지 않는다!</b> (최대토크가 발생하는 슬립 위치만 이동)<br>• <b>Y-Δ 기동</b>(농형): 기동전류 <b>1/3배</b>, 기동토크 <b>1/3배</b><br>• 이상현상: <b>크롤링</b>(제7고조파 공극자속으로 1/7 속도 기어감), <b>게르게스</b>(2차 1상 단선으로 1/2 속도 걸림)</td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic"><span class="badge">출현 77%</span><br>전력전자 (정류·초퍼·인버터)</td>
-          <td class="col-form">
-            • 강압(Buck) 초퍼 V<sub>o</sub> = D · V<sub>i</sub> / 승압(Boost) V<sub>o</sub> = <span class="frac"><span class="num">V<sub>i</sub></span><span class="den">1 − D</span></span><br>
-            • 단상 전파 위상제어(저항부하): E<sub>d</sub> = 0.45 E (1 + cos α)
-          </td>
-          <td class="col-tip">• 정류기(AC➔DC), 인버터(DC➔AC), 초퍼(DC➔DC), 사이클로컨버터(AC➔AC 주파수 변환)<br>• 유도성 부하 시 역기전력 에너지 방출 소자: <b>환류 다이오드(Freewheeling Diode)</b></td>
-        </tr>
-      </tbody>
-    </table>
+<thead><tr><th class="col-chk">✔</th><th class="col-topic">필수 테마</th><th class="col-form">핵심 공식 · 법규 수치 (빈칸모드 대상)</th><th class="col-tip">출제 급소 &amp; 함정 방어</th></tr></thead>
+<tbody>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 100%</span><br>변압기 등가회로 · 손실 ·<br>최대효율 · 전압변동률</td><td class="col-form"><div class="ans-mask">• 권수비 a = <span class="frac"><span class="num">N₁</span><span class="den">N₂</span></span> = <span class="frac"><span class="num">V₁</span><span class="den">V₂</span></span> = <span class="frac"><span class="num">I₂</span><span class="den">I₁</span></span> = √<span class="frac"><span class="num">Z₁</span><span class="den">Z₂</span></span> (1차 환산 Z₁' = a² Z₂)<br>• 전압변동률 ε = p cosθ + q sinθ (최대 변동률 <span class="hl">ε<sub>max</sub> = √(p²+q²) = %Z</span>)<br>• <b>최대효율 조건</b>: <span class="hl">철손 P<sub>i</sub> = m² P<sub>c</sub></span> ➔ 최대효율 부하율 m = √(P<sub>i</sub>/P<sub>c</sub>)</div></td><td class="col-tip">• 무부하시험(저압측 인가): 철손 P<sub>i</sub>, 여자전류 측정 / 단락시험(고압측 인가): 동손 P<sub>c</sub>, %Z 측정<br>• 주파수만 감소 시(전압 일정): 자속 Φ 증가 ➔ 철심 포화로 여자전류 및 히스테리시스손 급증!<br>• <b>와전류손 P<sub>e</sub> ∝ V²</b> (주파수 f와 무관!)</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 100%</span><br>변압기 3상 결선 · V결선 ·<br>병렬운전 · 특수변압기</td><td class="col-form"><div class="ans-mask">• <b>V-V 결선</b>: 출력 P<sub>V</sub> = <span class="hl">√3 P₁</span>, 출력비 57.7%, 이용률 <span class="hl">√3/2 = 86.6%</span><br>• <b>스콧(T) 결선</b>(3상➔2상): 주좌 권수비 1, <b>T좌 높이 권수비 √3/2 (86.6%)</b><br>• 병렬운전 부하분담: P<sub>A</sub> : P<sub>B</sub> = <span class="frac"><span class="num">P<sub>nA</sub></span><span class="den">%Z<sub>A</sub></span></span> : <span class="frac"><span class="num">P<sub>nB</sub></span><span class="den">%Z<sub>B</sub></span></span> (%Z에 반비례!)<br>• 단권변압기(승압): <span class="frac"><span class="num">자기용량</span><span class="den">부하용량</span></span> = <span class="frac"><span class="num">V<sub>h</sub> − V<sub>l</sub></span><span class="den">V<sub>h</sub></span></span></div></td><td class="col-tip">• Y-Y 결선은 제3고조파 통로가 없어 기전력 파형 왜곡 ➔ <b>3차 권선(Δ 안정권선)</b> 설치!<br>• 병렬운전 불가 조합: 각변위 30° 차이나는 <b>(Y-Y 또는 Δ-Δ) 와 (Y-Δ 또는 Δ-Y)</b><br>• <b>CT(변류기) 운전 중 2차측 개방 절대 금지</b>(고전압 절연파괴 위험 ➔ 분리 전 반드시 단락!) / 호흡기 흡습제 실리카겔(건조 시 <b>청색</b> ➔ 흡습 시 분홍색)</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 100%</span><br>3상 유도전동기 슬립 ·<br>전력 황금비 · 비례추이</td><td class="col-form"><div class="ans-mask">• 슬립 s = <span class="frac"><span class="num">N<sub>s</sub> − N</span><span class="den">N<sub>s</sub></span></span>, 회전자 주파수 f₂ = <span class="hl">s · f₁</span>, 2차 역률 cosθ₂ = <span class="frac"><span class="num">R₂</span><span class="den">√(R₂²+(sx₂)²)</span></span><br>• <b>전력 황금비</b>: <span class="hl">P₂(2차입력) : P<sub>c2</sub>(2차동손) : P<sub>m</sub>(기계출력) = 1 : s : (1 − s)</span><br>• 토크 T = <span class="frac"><span class="num">0.975 P₂</span><span class="den">N<sub>s</sub></span></span> [kgf·m] = <span class="frac"><span class="num">P₂</span><span class="den">2π(N<sub>s</sub>/60)</span></span> [N·m]<br>• <b>비례추이</b>(권선형): <span class="hl">R₂ / s₁ = (R₂ + r) / s₂</span></div></td><td class="col-tip">• 최대토크 발생 슬립 s<sub>m</sub> ≈ {F('R₂', 'x₁ + x₂')}, <b>최대토크 크기는 R₂와 무관(불변)</b>하며 전원전압 V²에 비례!<br>• 농형 기동법: 직입 &gt; 리액터 &gt; 기동보상기(전류·토크 a²배) &gt; <b>Y-Δ 기동(전류·토크 모두 1/3배)</b><br>• 이상현상: <b>크롤링</b>(제7고조파로 1/7 속도 정체) vs <b>게르게스</b>(2차 1상 단선으로 1/2 속도 정체)<br>• 단상 유도전동기 기동토크 큰 순서: <b>반발기동 &gt; 반발유도 &gt; 콘덴서 &gt; 분상 &gt; 셰이딩코일</b></td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge">출현 77%</span><br>정류기 · 전력전자 ·<br>특수전동기 (스테핑/BLDC)</td><td class="col-form"><div class="ans-mask">• 정류 평균직류전압 E<sub>d</sub>: 단상반파 <b>0.45E</b>, 단상전파 <b>0.9E</b>, 3상반파 <b>1.17E</b>, 3상전파 <b>1.35E</b><br>• 초퍼 평균전압: 강압(Buck) <span class="hl">V<sub>o</sub> = D · V<sub>i</sub></span> / 승압(Boost) <span class="hl">V<sub>o</sub> = V<sub>i</sub> / (1 − D)</span><br>• 스테핑 모터 스텝각 θ<sub>s</sub> = <span class="frac"><span class="num">360°</span><span class="den">상수 m × 회전자 치수 N<sub>r</sub></span></span></div></td><td class="col-tip">• SCR(사이리스터): 게이트 점호로 도통 후 게이트 전류 끊어도 계속 도통! 턴오프시키려면 양극전류를 <b>유지전류(Holding current) 이하</b>로 줄이거나 역전압 인가!<br>• IGBT = MOSFET(고입력임피던스 전압구동) + BJT(대전류 저포화전압) 장점 결합</td></tr>
+</tbody></table>
   </section>
 
-  <!-- ==================== 4과목 회로이론 및 제어공학 ==================== -->
+  <!-- 4과목 -->
   <section class="subject-sec page-break" data-subj="4">
     <div class="subj-banner">
-      <h2>제4과목. 회로이론 및 제어공학 (Circuit Theory &amp; Control)</h2>
-      <span>전자공학 석사 최강 전략과목! 3상 교류(95%) · 라플라스/과도(100%) · 상태방정식/디지털(100%) · 안정도(91%)</span>
+      <h2>제4과목. 회로이론 및 제어공학 (전자공학 전략과목 완전체)</h2>
+      <span>22회분 출현율: 라플라스/과도 100% · 상태방정식/디지털 100% · 3상/대칭분 95% · 안정도/주파수 91%</span>
     </div>
-
-    <div class="part-title">1. 회로이론 핵심 (공진 · 3상 교류 · 대칭분 · 2포트 · 라플라스 · 과도현상)</div>
+    <div class="part-title">PART 1. 회로이론 (공진 · 회로망정리 · 3상 교류/대칭분 · 비정현파 · 2포트 · 라플라스/과도)</div>
     <table class="theory-tbl">
-      <thead>
-        <tr><th class="col-chk">✔</th><th class="col-topic">필수 테마</th><th class="col-form">핵심 공식 (시험장 직결)</th><th class="col-tip">출제 포인트 &amp; 암기 급소</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic">RLC 공진 · 최대전력전달 ·<br>비정현파</td>
-          <td class="col-form">
-            • 공진주파수 f₀ = <span class="frac"><span class="num">1</span><span class="den">2π√(LC)</span></span>, 직렬 Q = <span class="frac"><span class="num">ω₀ L</span><span class="den">R</span></span> = <span class="frac"><span class="num">1</span><span class="den">R</span></span>√<span class="frac"><span class="num">L</span><span class="den">C</span></span><br>
-            • 최대전력전달 조건: <span class="hl">Z<sub>L</sub> = Z₀* (켤레복소수 매칭)</span><br>
-            • 고조파 실효값 V = √(V₀² + V₁² + V₂² + ⋯)
-          </td>
-          <td class="col-tip">• 직렬공진: 임피던스 최소(R), 전류 최대 / 병렬공진: 임피던스 최대, 전류 최소<br>• 정저항 회로(모든 주파수에서 Z=R 일정): <b>R = √(L/C)</b><br>• 비정현파 유효전력은 <b>같은 차수의 전압·전류끼리만</b> 곱해서 더함!</td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic"><span class="badge badge-hot">출현 95%</span><br>평형 3상 교류 (Y vs Δ) &amp;<br>대칭좌표법 불평형률</td>
-          <td class="col-form">
-            • <b>Y결선</b>: V<sub>l</sub> = √3 V<sub>p</sub> (선간전압이 30° 앞섬), I<sub>l</sub> = I<sub>p</sub><br>
-            • <b>Δ결선</b>: V<sub>l</sub> = V<sub>p</sub>, I<sub>l</sub> = √3 I<sub>p</sub> (선전류가 30° 뒤짐)<br>
-            • 3상 유효전력 P = <span class="hl">√3 V<sub>l</sub> I<sub>l</sub> cosθ = 3 V<sub>p</sub> I<sub>p</sub> cosθ</span> [W]<br>
-            • 전압불평형률 = <span class="frac"><span class="num">역상전압 V₂</span><span class="den">정상전압 V₁</span></span> × 100 [%]
-          </td>
-          <td class="col-tip">• 같은 임피던스 3개를 <b>Y ➔ Δ 변환 시 소비전력은 3배</b>로 증가! (Z<sub>Δ</sub> = 3 Z<sub>Y</sub>)<br>• 대칭분 연산자 a = e<sup>j120°</sup>: <b>1 + a + a² = 0</b>, a³ = 1<br>• 영상전류 I₀ = <span class="frac"><span class="num">1</span><span class="den">3</span></span>(I<sub>a</sub> + I<sub>b</sub> + I<sub>c</sub>) ➔ 중성선 전류 I<sub>n</sub> = <b>3 I₀</b></td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic"><span class="badge">출현 73%</span><br>2포트 (4단자망)<br>Z, Y, ABCD 파라미터</td>
-          <td class="col-form">
-            • <b>T형 회로 Z파라미터</b>: Z₁₁ = Z<sub>a</sub>+Z<sub>c</sub>, Z₁₂=Z₂₁=Z<sub>c</sub>, Z₂₂=Z<sub>b</sub>+Z<sub>c</sub><br>
-            • <b>ABCD 행렬</b>: T형 [1+Z<sub>a</sub>/Z<sub>c</sub>, Z<sub>a</sub>+Z<sub>b</sub>+Z<sub>a</sub>Z<sub>b</sub>/Z<sub>c</sub> ; 1/Z<sub>c</sub>, 1+Z<sub>b</sub>/Z<sub>c</sub>]<br>
-            • 영상임피던스 Z₀₁ = √<span class="frac"><span class="num">A B</span><span class="den">C D</span></span>, Z₀₂ = √<span class="frac"><span class="num">D B</span><span class="den">C A</span></span>
-          </td>
-          <td class="col-tip">• 직렬 1개 소자 Z의 ABCD = [1, Z ; 0, 1]<br>• 병렬 1개 어드미턴스 Y의 ABCD = [1, 0 ; Y, 1]<br>• 종속(직렬) 연결 시 전체 전송행렬은 각 ABCD 행렬의 <b>행렬 곱</b>!</td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic"><span class="badge badge-hot">출현 100%</span><br>라플라스 변환 ·<br>과도현상 만능 공식</td>
-          <td class="col-form">
-            • L{u(t)}=<span class="frac"><span class="num">1</span><span class="den">s</span></span>, L{t}=<span class="frac"><span class="num">1</span><span class="den">s²</span></span>, L{e<sup>−at</sup>}=<span class="frac"><span class="num">1</span><span class="den">s+a</span></span>, L{sin ωt}=<span class="frac"><span class="num">ω</span><span class="den">s²+ω²</span></span><br>
-            • 초기값 f(0⁺) = lim<sub>s→∞</sub> sF(s) / 최종값 f(∞) = <span class="hl">lim<sub>s→0</sub> sF(s)</span><br>
-            • 시정수: RL회로 <b>τ = <span class="frac"><span class="num">L</span><span class="den">R</span></span></b>, RC회로 <b>τ = R C</b><br>
-            • 1차 과도 만능식: <span class="hl">x(t) = x(∞) + [x(0) − x(∞)] e<sup>−t/τ</sup></span>
-          </td>
-          <td class="col-tip">• t=0⁺ 직후: <b>인덕터(L)는 전류 연속(개방 취급, 초기전류 유지)</b>, <b>커패시터(C)는 전압 연속(단락 취급, 초기전압 유지)</b><br>• t=∞ 정상상태: 직류에서 <b>L은 단락(도선)</b>, <b>C는 개방(끊어짐)</b>!</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="part-title">2. 제어공학 핵심 (전달함수 · 정상편차 · 라우스 안정도 · 보드선도 · 상태방정식 · 디지털)</div>
+<thead><tr><th class="col-chk">✔</th><th class="col-topic">필수 테마</th><th class="col-form">핵심 공식 · 법규 수치 (빈칸모드 대상)</th><th class="col-tip">출제 급소 &amp; 함정 방어</th></tr></thead>
+<tbody>
+<tr><td class="col-chk">☐</td><td class="col-topic">정현파 파고율·파형률 ·<br>RLC 공진 · 최대전력</td><td class="col-form"><div class="ans-mask">• 파고율 = <span class="frac"><span class="num">최댓값</span><span class="den">실효값</span></span> (정현파 √2=1.414, 구형파 1, 삼각파 √3)<br>• 파형률 = <span class="frac"><span class="num">실효값</span><span class="den">평균값</span></span> (정현파 <span class="frac"><span class="num">π</span><span class="den">2√2</span></span>=1.11, 구형파 1, 반파 1.57)<br>• 공진주파수 f₀ = <span class="frac"><span class="num">1</span><span class="den">2π√(LC)</span></span>, 직렬 Q = <span class="frac"><span class="num">ω₀L</span><span class="den">R</span></span>, 대역폭 BW = <span class="frac"><span class="num">f₀</span><span class="den">Q</span></span> = <span class="frac"><span class="num">R</span><span class="den">2πL</span></span><br>• 최대전력전달: <span class="hl">Z<sub>L</sub> = Z₀* (켤레복소수)</span>, P<sub>max</sub> = <span class="frac"><span class="num">V²</span><span class="den">4 R₀</span></span></div></td><td class="col-tip">• 정저항 회로(주파수 무관 Z=R 일정) &amp; 무왜형 선로 조건:<br>  - 정저항 조건: <b>R = √(L / C)</b><br>  - 무왜형 분포선로 조건: <b>R C = L G</b></td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic">회로망 정리 (테브난·밀만·<br>브리지·상호유도 등가)</td><td class="col-form"><div class="ans-mask">• 테브난 등가: I = <span class="frac"><span class="num">V<sub>th</sub></span><span class="den">R<sub>th</sub> + R<sub>L</sub></span></span> (전압원은 단락, 전류원은 개방하여 R<sub>th</sub> 계산)<br>• 밀만의 정리(병렬 전원): V = <span class="frac"><span class="num">∑(E<sub>k</sub> / Z<sub>k</sub>)</span><span class="den">∑(1 / Z<sub>k</sub>)</span></span><br>• 상호유도 T형 등가변환: 1차 <span class="hl">L₁ ∓ M</span>, 2차 <span class="hl">L₂ ∓ M</span>, 중앙 <span class="hl">±M</span></div></td><td class="col-tip">• 교류 브리지 평형: 마주 보는 변 임피던스 곱 동일 (<b>Z₁ Z₄ = Z₂ Z₃</b>, 크기 곱 같고 위상각 합 같음)<br>  - <b>휘트스톤</b>(저항), <b>맥스웰/헤이</b>(인덕턴스 L), <b>셰링</b>(정전용량 C·유전체손), <b>빈 브리지</b>(주파수 f)</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 95%</span><br>3상 교류(Y·Δ) · 2전력계법 ·<br>대칭좌표법 불평형률</td><td class="col-form"><div class="ans-mask">• Y결선: V<sub>l</sub> = √3 V<sub>p</sub> ∠+30°, I<sub>l</sub> = I<sub>p</sub> / Δ결선: V<sub>l</sub> = V<sub>p</sub>, I<sub>l</sub> = √3 I<sub>p</sub> ∠−30°<br>• 3상 전력: P = √3 V<sub>l</sub>I<sub>l</sub>cosθ, Q = √3 V<sub>l</sub>I<sub>l</sub>sinθ, S = √(P²+Q²)<br>• <b>2전력계법</b>: P = W₁ + W₂, Q = √3(W₁ − W₂), S = 2√(W₁² + W₂² − W₁W₂)<br>• 대칭분: V₀ = <span class="frac"><span class="num">1</span><span class="den">3</span></span>(V<sub>a</sub>+V<sub>b</sub>+V<sub>c</sub>), V₁ = <span class="frac"><span class="num">1</span><span class="den">3</span></span>(V<sub>a</sub>+aV<sub>b</sub>+a²V<sub>c</sub>), V₂ = <span class="frac"><span class="num">1</span><span class="den">3</span></span>(V<sub>a</sub>+a²V<sub>b</sub>+aV<sub>c</sub>)<br>• 전압불평형률 = <span class="hl">(역상전압 V₂ / 정상전압 V₁) × 100 [%]</span></div></td><td class="col-tip">• 동일 임피던스 Y ➔ Δ 결선 전환 시: 선전류 및 소비전력 모두 <b>3배</b> 증가!<br>• 벡터 연산자 a = −{F('1','2')} + j{F('√3','2')} = 1∠120°: <b>1 + a + a² = 0</b>, a − a² = j√3<br>• 중성선 흐르는 전류 I<sub>n</sub> = I<sub>a</sub>+I<sub>b</sub>+I<sub>c</sub> = <b>3 I₀ (영상전류의 3배!)</b></td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic">비정현파 교류 (푸리에 대칭·<br>실효값·전력·왜형률)</td><td class="col-form"><div class="ans-mask">• 실효값 I = √(I₀² + I₁² + I₂² + ⋯) (직류분 I₀는 √2 안 나눔 주의!)<br>• 평균 유효전력 P = V₀I₀ + V₁I₁cosθ₁ + V₂I₂cosθ₂ + ⋯<br>• 왜형률(파형 일그러짐) d = <span class="frac"><span class="num">√(V₂² + V₃² + ⋯)</span><span class="den">기본파 실효값 V₁</span></span></div></td><td class="col-tip">• 푸리에 파형 대칭: <b>우함수</b> f(−t)=f(t) ➔ cos항만 / <b>기함수</b> f(−t)=−f(t) ➔ sin항만 / <b>반파대칭</b> f(t+T/2)=−f(t) ➔ <b>홀수 차 고조파만</b> 존재!</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge">출현 73%</span><br>2포트 (4단자망)<br>Z · Y · ABCD · 영상임피던스</td><td class="col-form"><div class="ans-mask">• <b>T형 Z행렬</b>: [Z<sub>a</sub>+Z<sub>c</sub>, Z<sub>c</sub> ; Z<sub>c</sub>, Z<sub>b</sub>+Z<sub>c</sub>] (출력개방 입력 Z₁₁ = Z<sub>a</sub>+Z<sub>c</sub>)<br>• <b>π형 Y행렬</b>: [Y<sub>a</sub>+Y<sub>c</sub>, −Y<sub>c</sub> ; −Y<sub>c</sub>, Y<sub>b</sub>+Y<sub>c</sub>]<br>• <b>ABCD 행렬</b>: A=(V₁/V₂)<sub>I₂=0</sub>, B=(V₁/I₂)<sub>V₂=0</sub>, C=(I₁/V₂)<sub>I₂=0</sub>, D=(I₁/I₂)<sub>V₂=0</sub><br>• 영상임피던스: Z₀₁ = <span class="hl">√(AB / CD)</span>, Z₀₂ = √(DB / CA)</div></td><td class="col-tip">• 대칭 회로 조건: Z₁₁=Z₂₂, Y₁₁=Y₂₂, <b>A = D</b><br>• 가역(상반) 회로 조건: Z₁₂=Z₂₁, <b>AD − BC = 1</b><br>• 구동점 임피던스 판별 꿀팁: <b>s=0(직류: L단락·C개방)</b>과 <b>s=∞(고주파: L개방·C단락)</b> 2개만 대입해보면 보기 4개 중 답이 즉시 나옴!</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 100%</span><br>라플라스 변환표 &amp;<br>1·2차 과도현상 만능식</td><td class="col-form"><div class="ans-mask">• u(t)↔<span class="frac"><span class="num">1</span><span class="den">s</span></span>, t<sup>n</sup>↔<span class="frac"><span class="num">n!</span><span class="den">s<sup>n+1</sup></span></span>, e<sup>−at</sup>↔<span class="frac"><span class="num">1</span><span class="den">s+a</span></span>, te<sup>−at</sup>↔<span class="frac"><span class="num">1</span><span class="den">(s+a)²</span></span><br>• sin ωt ↔ <span class="frac"><span class="num">ω</span><span class="den">s²+ω²</span></span>, cos ωt ↔ <span class="frac"><span class="num">s</span><span class="den">s²+ω²</span></span>, e<sup>−at</sup>sin ωt ↔ <span class="frac"><span class="num">ω</span><span class="den">(s+a)²+ω²</span></span><br>• 초기값 f(0⁺) = lim<sub>s→∞</sub> sF(s) / 최종값 f(∞) = <span class="hl">lim<sub>s→0</sub> sF(s)</span><br>• 시정수 τ: RL회로 <span class="hl">L / R</span>, RC회로 <span class="hl">R C</span><br>• 1차 과도 만능해: <span class="hl">x(t) = x(∞) + [x(0) − x(∞)] e<sup>−t/τ</sup></span></div></td><td class="col-tip">• 주기 T인 주기함수 라플라스: F(s) = {F('1주기 변환 F₁(s)', '1 − e<sup>−Ts</sup>')}<br>• RLC 직렬 과도 판별: <b>R &gt; 2√(L/C)</b> 비진동(과감쇠), <b>R = 2√(L/C)</b> 임계감쇠, <b>R &lt; 2√(L/C)</b> 감쇠진동!</td></tr>
+</tbody></table>
+    <div class="part-title">PART 2. 제어공학 (메이슨 · 정상편차 3×3표 · 라우스/근궤적 · 보드선도/보상기 · 상태방정식/디지털)</div>
     <table class="theory-tbl">
-      <thead>
-        <tr><th class="col-chk">✔</th><th class="col-topic">필수 테마</th><th class="col-form">핵심 공식 (시험장 직결)</th><th class="col-tip">출제 포인트 &amp; 암기 급소</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic">블록선도 · 메이슨 공식 ·<br>2차계 시간응답</td>
-          <td class="col-form">
-            • 부궤환 폐루프 전달함수 M(s) = <span class="frac"><span class="num">G(s)</span><span class="den">1 + G(s)H(s)</span></span><br>
-            • 2차 표준형 분모: <span class="hl">s² + 2 ζ ω<sub>n</sub> s + ω<sub>n</sub>² = 0</span><br>
-            • 정상편차(1형계 G(s)에 1/s 1개): 계단입력 <b>0</b>, 경사입력 <b>1/K<sub>v</sub></b>
-          </td>
-          <td class="col-tip">• 감쇠비 ζ: 0&lt;ζ&lt;1 부족감쇠(진동), ζ=1 임계감쇠, ζ=0 무감쇠 지속진동<br>• 공진정점 M<sub>p</sub> 발생 조건: 0 &lt; ζ &lt; 1/√2 (0.707)</td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic"><span class="badge badge-hot">출현 91%</span><br>라우스-후르비츠 안정도 &amp;<br>근궤적법</td>
-          <td class="col-form">
-            • 3차식 a₃s³ + a₂s² + a₁s + a₀ = 0 안정 필요충분조건:<br>
-              ① 모든 계수 부호 동일(&gt;0) &amp; ② <span class="hl">내항의 곱(a₂a₁) &gt; 외항의 곱(a₃a₀)</span>
-          </td>
-          <td class="col-tip">• 라우스 표 <b>1열의 부호 변화 횟수 = 우반평면(불안정) 근의 개수!</b><br>• 근궤적: 개루프 <b>극점(P)에서 출발 ➔ 영점(Z) 또는 무한대로 종료</b>, 점근선 교차점 σ = <span class="frac"><span class="num">∑극점 − ∑영점</span><span class="den">P − Z</span></span></td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic"><span class="badge badge-hot">출현 91%</span><br>보드선도 · 나이퀴스트 ·<br>PID / 진상·지상 보상</td>
-          <td class="col-form">
-            • 이득 g[dB] = <span class="hl">20 log₁₀ |G(jω)|</span> (|G|=10 ➔ 20dB, |G|=0.1 ➔ −20dB)<br>
-            • 적분요소 (1/s)<sup>n</sup>: 기울기 <b>−20n dB/dec</b>, 위상 <b>−90°×n</b>
-          </td>
-          <td class="col-tip">• <b>비례미분(PD / 진상보상)</b>: 과도응답 속도↑, 오버슈트 억제, 안정도 향상<br>• <b>비례적분(PI / 지상보상)</b>: 형수 증가 ➔ <b>정상편차 제거(정상특성 개선)</b></td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic"><span class="badge badge-hot">출현 100%</span><br>상태방정식 · Z변환 ·<br>샘플링 / ADC 분해능</td>
-          <td class="col-form">
-            • 상태방정식 X' = AX + BU, Y = CX ➔ <span class="hl">G(s) = C(sI − A)⁻¹B</span><br>
-            • 특성방정식: <b>det(sI − A) = 0</b>, 상태전이행렬 Φ(s) = (sI − A)⁻¹<br>
-            • n비트 ADC 1LSB 분해능 = <span class="hl"><span class="frac"><span class="num">전체 입력전압 범위 V<sub>FS</sub></span><span class="den">2ⁿ</span></span></span>
-          </td>
-          <td class="col-tip">• 가제어성 행렬 Q<sub>c</sub> = [B | AB], 가관측성 행렬 Q<sub>o</sub> = [C ; CA]<sup>T</sup> (det ≠ 0이면 가능)<br>• Z변환: z = e<sup>sT</sup> (s좌반평면 안정영역 ➔ <b>z평면 단위원 |z| &lt; 1 내부</b>)<br>• 샘플링 정리: f<sub>s</sub> ≥ <b>2 f<sub>max</sub></b> (나이퀴스트 주파수 이상)</td>
-        </tr>
-      </tbody>
-    </table>
+<thead><tr><th class="col-chk">✔</th><th class="col-topic">필수 테마</th><th class="col-form">핵심 공식 · 법규 수치 (빈칸모드 대상)</th><th class="col-tip">출제 급소 &amp; 함정 방어</th></tr></thead>
+<tbody>
+<tr><td class="col-chk">☐</td><td class="col-topic">블록선도 · 메이슨 공식 ·<br>2차계 시간응답</td><td class="col-form"><div class="ans-mask">• 메이슨 이득 공식: G = <span class="frac"><span class="num">∑ P<sub>k</sub> Δ<sub>k</sub></span><span class="den">1 − ∑L₁ + ∑L₂ − ⋯</span></span><br>• 2차 표준형: G(s) = <span class="frac"><span class="num">ω<sub>n</sub>²</span><span class="den">s² + 2ζω<sub>n</sub>s + ω<sub>n</sub>²</span></span> (감쇠주파수 ω<sub>d</sub> = ω<sub>n</sub>√(1−ζ²))<br>• 최대 오버슈트 M<sub>p</sub> = e<sup>−πζ / √(1−ζ²)</sup></div></td><td class="col-tip">• L₁: 개별 폐루프 이득의 합, L₂: 서로 접촉하지 않는 두 루프 이득 곱의 합, Δ<sub>k</sub>: k번째 전방경로와 닿지 않는 루프의 행렬식</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">100% 필수표</span><br>정상편차 e<sub>ss</sub> 완전표<br>(형수 Type × 입력 3종)</td><td class="col-form"><div class="ans-mask">• 개루프 G(s)H(s) 분모의 원점 극점 <b>s<sup>N</sup> 개수 N = 제어계 형수(Type)</b><br>• <b>0형계</b>: 계단 <span class="frac"><span class="num">1</span><span class="den">1+K<sub>p</sub></span></span> | 경사 <b>∞</b> | 포물선 <b>∞</b><br>• <b>1형계</b>: 계단 <b>0</b> | 경사 <span class="hl">1 / K<sub>v</sub></span> | 포물선 <b>∞</b><br>• <b>2형계</b>: 계단 <b>0</b> | 경사 <b>0</b> | 포물선 <span class="hl">1 / K<sub>a</sub></span></div></td><td class="col-tip">• 위치편차상수 K<sub>p</sub> = lim<sub>s→0</sub> G(s)H(s)<br>• 속도편차상수 K<sub>v</sub> = lim<sub>s→0</sub> <b>s</b>G(s)H(s)<br>• 가속도편차상수 K<sub>a</sub> = lim<sub>s→0</sub> <b>s²</b>G(s)H(s)<br>*(대각선에만 유한값 1/(1+Kp), 1/Kv, 1/Ka가 있고 위쪽은 0, 아래쪽은 ∞!)*</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 91%</span><br>라우스-후르비츠 안정도 &amp;<br>근궤적 5대 법칙</td><td class="col-form"><div class="ans-mask">• 3차식 a₃s³+a₂s²+a₁s+a₀=0 안정: 모든 계수 &gt; 0 및 <span class="hl">내항곱(a₂a₁) > 외항곱(a₃a₀)</span><br>• 근궤적 점근선 교차점 σ = <span class="frac"><span class="num">∑극점 − ∑영점</span><span class="den">극점수 P − 영점수 Z</span></span><br>• 점근선 각도 φ = <span class="frac"><span class="num">(2k + 1) × 180°</span><span class="den">P − Z</span></span> (k = 0, 1, 2…)</div></td><td class="col-tip">• 라우스 1열 부호 변환 횟수 = 우반평면(불안정) 근의 개수!<br>• 특정 행 전체가 0이 되면 <b>바로 윗행으로 보조방정식 A(s)를 세워 s로 미분</b>한 계수로 대체(허수축 대칭근 존재 의미!)<br>• 근궤적 이탈점(분지점): 특성방정식을 K에 대해 정리 후 <b>dK/ds = 0</b> 해 중 실축 근궤적 구간 내의 점</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 91%</span><br>주파수응답 · 보드선도 ·<br>여유도 · PID/진상·지상</td><td class="col-form"><div class="ans-mask">• 이득 g[dB] = 20 log₁₀|G(jω)|, 1차 지연 1/(1+jωT) 절점(ω=1/T): <b>−3 dB, −45°</b><br>• 공진주파수 ω<sub>r</sub> = ω<sub>n</sub>√(1 − 2ζ²) (ζ &lt; 0.707일 때만 공진첨두 M<sub>r</sub> 존재!)<br>• 보상기 G<sub>c</sub>(s) = <span class="frac"><span class="num">s + z</span><span class="den">s + p</span></span>: <b>진상(영점이 원점에 가까움 z &lt; p)</b> vs <b>지상(극점이 가까움 p &lt; z)</b></div></td><td class="col-tip">• 안정 조건: 이득여유(GM &gt; 0 dB)와 위상여유(PM &gt; 0°) 모두 <b>양(+)</b>일 것!<br>• <b>PD / 진상보상</b>: 응답속도 향상, 대역폭 증가, 과도특성·안정도 개선<br>• <b>PI / 지상보상</b>: 저주파 이득 증대 ➔ <b>정상편차 감소(정상특성 개선)</b></td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 100%</span><br>상태방정식 · Z변환 ·<br>샘플링/ADC · 논리회로</td><td class="col-form"><div class="ans-mask">• 전달함수 G(s) = <span class="hl">C (sI − A)⁻¹ B + D</span>, 특성방정식 <span class="hl">|sI − A| = 0</span><br>• 가제어성 행렬 Q<sub>c</sub> = [B | AB | A²B…], 가관측성 Q<sub>o</sub> = [C ; CA ; CA²…]<sup>T</sup><br>• Z변환 최종값: f(∞) = lim<sub>z→1</sub> (z − 1)F(z) (단위원 <b>|z| &lt; 1</b> 안정)<br>• 영차홀드(ZOH): G<sub>h</sub>(s) = <span class="frac"><span class="num">1 − e<sup>−Ts</sup></span><span class="den">s</span></span>, n비트 ADC 1LSB = <span class="hl">V<sub>FS</sub> / 2ⁿ</span></div></td><td class="col-tip">• 상태전이행렬 Φ(t) = L⁻¹[(sI−A)⁻¹]: <b>Φ(0) = I(단위행렬)</b>, Φ⁻¹(t) = Φ(−t)<br>• 불 대수 드모르간: (A + B)' = A' · B', (A · B)' = A' + B', 흡수법칙 A + AB = A, A + A'B = A + B</td></tr>
+</tbody></table>
   </section>
 
-  <!-- ==================== 5과목 KEC 전기설비기술기준 ==================== -->
+  <!-- 5과목 -->
   <section class="subject-sec page-break" data-subj="5">
     <div class="subj-banner">
-      <h2>제5과목. KEC 한국전기설비규정 (2021~최신 전면 개정판)</h2>
-      <span>22회분 최빈출: 이격거리/높이(95%) · 전압/색상(95%) · 지지물/안전율(95%) · KEC 접지(91%)</span>
+      <h2>제5과목. KEC 한국전기설비규정 (2021~최신 개정 핵심 수치 총정리)</h2>
+      <span>22회분 출현율: 전압/색상 95% · 높이/이격거리 95% · 지지물/안전율 95% · KEC 접지시스템 91%</span>
     </div>
-
-    <div class="comp-grid">
-      <div class="comp-card">
-        <h4>☐ 1. KEC 전압 구분 &amp; 전선 식별 색상 (출현 95% · 무조건 1~2문제)</h4>
-        <ul>
-          <li><b>저압</b>: <span class="hl">교류(AC) 1,000V 이하 / 직류(DC) 1,500V 이하</span></li>
-          <li><b>고압</b>: AC 1kV 초과 ~ 7kV 이하 / DC 1.5kV 초과 ~ 7kV 이하</li>
-          <li><b>특고압</b>: AC · DC 모두 <b>7kV(7,000V) 초과</b></li>
-          <li><b>3상 도체 색상</b>: L1 <b>갈색</b> · L2 <b>흑색</b> · L3 <b>회색</b> · 중성선(N) <b>청색</b></li>
-          <li><b>보호도체(PE)</b>: <span class="hl">녹색-노란색 교차 표시</span> (직류: 정극 적색, 부극 청색)</li>
-        </ul>
-      </div>
-      <div class="comp-card">
-        <h4>☐ 2. 저압 전로 절연저항 &amp; 고압 퓨즈 특성 (단골 숫자)</h4>
-        <ul>
-          <li><b>SELV · PELV (초저압)</b>: 시험전압 DC 250V ➔ 절연저항 <b>0.5 MΩ 이상</b></li>
-          <li><b>500V 이하 (FELV 포함)</b>: 시험전압 DC 500V ➔ <span class="hl">1.0 MΩ 이상</span></li>
-          <li><b>500V 초과</b>: 시험전압 DC 1,000V ➔ <span class="hl">1.0 MΩ 이상</span></li>
-          <li><b>고압 포장 퓨즈</b>: <b>1.3배</b> 견디고, <b>2배</b> 전류로 <b>120분</b> 내 용단</li>
-          <li><b>고압 비포장 퓨즈</b>: <span class="hl">1.25배</span> 견디고, <b>2배</b> 전류로 <span class="hl">2분</span> 내 용단</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="part-title">3. KEC 핵심 수치 총정리 표 (시험 직전 이 표 하나만 외워도 과락 절대 없음!)</div>
+    <div class="part-title">PART 1. 전압/색상 · KEC 접지 · 보호장치/퓨즈 · 절연저항/내력 · 가공/지중/옥내배선 · 변전소</div>
     <table class="theory-tbl">
-      <thead>
-        <tr><th class="col-chk">✔</th><th class="col-topic">KEC 조항 테마</th><th class="col-form">반드시 외울 핵심 숫자 (개정 KEC 기준)</th><th class="col-tip">함정 주의 &amp; 비교 포인트</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic"><span class="badge badge-hot">출현 91%</span><br>KEC 접지시스템<br>(구 1·2·3종 완전 폐지!)</td>
-          <td class="col-form">
-            • 계통 분류: <b>TN-C</b>(PEN 공용), <b>TN-S</b>(PE/N 분리), <b>TN-C-S</b>, <b>TT</b>, <b>IT</b><br>
-            • <b>보호도체(PE) 최소 굵기(구리)</b>:<br>
-              - 상도체 S ≤ 16mm² ➔ <b>S</b> / 16 &lt; S ≤ 35 ➔ <b>16mm²</b> / S &gt; 35 ➔ <span class="hl">S / 2</span><br>
-              - 외부 별도 배선 시: 기계적 보호 유 <span class="hl">2.5mm²</span> / 보호 무 <span class="hl">4.0mm²</span><br>
-            • <b>접지도체 최소 굵기</b>(큰 고장전류 무): 구리 <span class="hl">6mm²</span>, 철제 <span class="hl">50mm²</span>
-          </td>
-          <td class="col-tip">• 피뢰시스템이 접속되는 접지도체: 구리 <b>16mm²</b>, 철 50mm² 이상<br>• 매설 접지도체(부식·기계보호 무): 구리 <b>25mm²</b>, 철 50mm²<br>• 특고압·고압·저압 통합접지 시 고장 시 접촉전압 허용한계 이하 유지</td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic">절연내력 시험전압<br>(연속 10분간 인가)</td>
-          <td class="col-form">
-            • 7kV 이하 일반: 최대사용전압의 <span class="hl">1.5배</span> (최저 500V)<br>
-            • 7kV~25kV 중성점 접지(다중접지 22.9kV): <span class="hl">0.92배</span> (일반 접지 1.1배)<br>
-            • 60kV 초과 직접접지(154/345kV): <span class="hl">0.72배</span> / 비접지 7~60kV: <b>1.25배</b>
-          </td>
-          <td class="col-tip">• 회전기·정류기: 1.5배 또는 1.25배(최저 500V)<br>• 케이블(직류 시험 시): 교류 시험전압의 <b>2배</b>를 10분간 인가!</td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic"><span class="badge badge-hot">출현 95%</span><br>가공전선 지표상 높이<br>&amp; 전선 최소 굵기</td>
-          <td class="col-form">
-            • <b>도로 횡단</b>: 저·고압 <span class="hl">6m</span> (교통 지장 없는 일반 곳 <b>5m</b>)<br>
-            • <b>철도·궤도 횡단</b>: <span class="hl">6.5m</span><br>
-            • <b>횡단보도교 위</b>: 저·고압 절연전선 <b>3.0m</b> / 고압 케이블외 <b>3.5m</b><br>
-            • <b>가공지선(나경동선)</b>: 고압 <span class="hl">4.0mm</span> 이상 / 특고압 <span class="hl">5.0mm</span> 이상
-          </td>
-          <td class="col-tip">• 특고압(35kV 이하) 도로·일반 높이는 <b>6m</b>(철도 6.5m), 35~160kV는 6m, 160kV 초과는 6 + 0.12×N(단수) m<br>• 저압 옥외 가공전선 최소(절연전선): 구리 <b>4mm²</b>(사용전압 400V 이하) / 고압 가공전선: 경동선 <b>5mm</b>(시가지 외 4mm)</td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic"><span class="badge badge-hot">출현 95%</span><br>지지물 풍압하중 ·<br>안전율 · 지선 · 경간</td>
-          <td class="col-form">
-            • <b>풍압하중</b>: 갑종(여름 태풍 최대풍압), 을종(겨울 <b>빙설 6mm</b> + 갑종 1/2), 병종(인접가옥 저풍속 = 갑종 1/2)<br>
-            • <b>지선(지지선)</b>: 안전율 <span class="hl">2.5 이상</span>, 허용인장하중 최저 <span class="hl">4.31kN (440kgf)</span>, 소선 지름 <b>2.6mm</b> 이상, 연선 <b>3가닥</b> 이상, 도로횡단 높이 <b>5m</b> 이상
-          </td>
-          <td class="col-tip">• 철탑·콘크리트주 기초 안전율: <b>2.0 이상</b><br>• 표준경간: A종(목주·A종철근콘크리트) <b>150m</b> / B종 <b>250m</b> / 철탑 <b>600m</b> 이하 (보안공사 시 단축)</td>
-        </tr>
-        <tr>
-          <td class="col-chk">☐</td>
-          <td class="col-topic">지중전선로 매설깊이 &amp;<br>옥내배선 · 변전소</td>
-          <td class="col-form">
-            • <b>지중 직접매설식</b>(전선은 반드시 <b>케이블</b>!):<br>
-              - 차량·중량물 압력 받는 곳: <span class="hl">1.0m 이상</span> / 기타 압력 없는 곳: <span class="hl">0.6m 이상</span><br>
-            • <b>옥내 관 지지점 거리</b>: 합성수지관 <span class="hl">1.5m</span> / 금속관·케이블 <span class="hl">2.0m</span> 이하<br>
-            • <b>특고압 변전소 울타리·담</b>: 35kV 이하 <b>높이 + 충전부 이격거리 ≥ 5m</b> (35~160kV는 <b>6m</b>, 울타리 최소 높이 2m)
-          </td>
-          <td class="col-tip">• 지중함(맨홀): 내부 고인 물 배수 구조 + 폭발 우려(1m³ 이상) 시 통풍장치 시설<br>• 발전기·변압기·모선·지지애자는 <b>단락전류</b>에 의한 기계적 충격에 견딜 것!<br>• 공동주택 현관·복도 등: <b>센서등(타임스위치)</b> 시설 의무</td>
-        </tr>
-      </tbody>
-    </table>
+<thead><tr><th class="col-chk">✔</th><th class="col-topic">필수 테마</th><th class="col-form">핵심 공식 · 법규 수치 (빈칸모드 대상)</th><th class="col-tip">출제 급소 &amp; 함정 방어</th></tr></thead>
+<tbody>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 95%</span><br>KEC 전압 3구분 &amp;<br>전선 식별 색상 표준</td><td class="col-form"><div class="ans-mask">• <b>저압</b>: <span class="hl">교류(AC) 1,000V 이하 / 직류(DC) 1,500V 이하</span><br>• <b>고압</b>: AC 1kV~7kV 이하 / DC 1.5kV~7kV 이하 | <b>특고압</b>: 7kV 초과<br>• <b>교류 상도체</b>: L1 <b>갈색</b> · L2 <b>흑색</b> · L3 <b>회색</b> | <b>중성선(N)</b>: <b>청색</b><br>• <b>보호도체(PE)</b>: <span class="hl">녹색-노란색 교차</span> | 직류: 정극(+) 적색, 부극(−) 청색</div></td><td class="col-tip">• PEN 도체(보호+중성 겸용): 전 길이 녹색-노란색 + 양 끝단 청색 표시(또는 반대)!</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 91%</span><br>KEC 접지시스템 · 보호도체 ·<br>등전위본딩 · 피뢰등급</td><td class="col-form"><div class="ans-mask">• 계통: <b>TN-C</b>(PEN 공용), <b>TN-S</b>(분리), <b>TN-C-S</b>, <b>TT</b>(단독접지), <b>IT</b>(비접지/고임피던스)<br>• <b>보호도체(PE) 최소 단면적(구리)</b>:<br>  - 상도체 S≤16 ➔ <b>S</b> | 16&lt;S≤35 ➔ <b>16mm²</b> | S&gt;35 ➔ <span class="hl">S / 2</span><br>  - 별도 배선 보호도체: 기계적 보호 유 <span class="hl">2.5mm²</span> / 보호 무 <span class="hl">4.0mm²</span><br>• <b>접지도체 최소 굵기</b>: 구리 <span class="hl">6mm²</span>, 철제 <span class="hl">50mm²</span> (피뢰 접속 시 구리 <b>16mm²</b>)<br>• 접지극 매설 깊이: 지하 <b>0.75m 이상</b></div></td><td class="col-tip">• 주등전위본딩 도체(구리): 최소 <b>6mm²</b> 이상 (최대 25mm² 초과 불필요)<br>• 피뢰시스템 등급(I ~ IV등급) 회전구체 반경: <b>1등급 20m / 2등급 30m / 3등급 45m / 4등급 60m</b></td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic">누전차단기(RCD) · 과전류 ·<br>고압 포장/비포장 퓨즈</td><td class="col-form"><div class="ans-mask">• 인체 감전보호용 고감도 누전차단기: 정격감도 <span class="hl">30mA 이하, 동작시간 0.03초 이내</span><br>• 저압 퓨즈: 정격 <b>1.1배</b> 전류에 견딜 것<br>• <b>고압 포장 퓨즈</b>: <span class="hl">1.3배 견디고, 2배 전류로 120분</span> 이내 용단<br>• <b>고압 비포장 퓨즈</b>: <span class="hl">1.25배 견디고, 2배 전류로 2분</span> 이내 용단</div></td><td class="col-tip">• 금속제 외함(대지전압 150V 초과 또는 물기 있는 곳 50V 초과) 기기 및 주택 옥내 콘센트 회로에는 반드시 누전차단기 시설!<br>• 중성선(다선식 전로)에는 원칙적으로 과전류차단기(퓨즈) 설치 금지(다극 동시 차단기는 예외)</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic">저압 절연저항 · 누설전류 ·<br>절연내력 시험전압 (10분)</td><td class="col-form"><div class="ans-mask">• <b>절연저항</b>: SELV·PELV(DC 250V 측정) <span class="hl">0.5 MΩ</span> | 500V 이하(DC 500V) <span class="hl">1.0 MΩ</span> | 500V 초과(DC 1000V) <span class="hl">1.0 MΩ</span><br>• 저압 누설전류: 최대공급전류의 <b>1/2,000 이하</b> (단, 1mA 초과 금지)<br>• <b>절연내력 시험(10분간)</b>: 7kV 이하 <b>1.5배</b> | 22.9kV 다중접지 <span class="hl">0.92배</span> | 7~25kV 일반접지 <b>1.1배</b> | 7~60kV 비접지 <b>1.25배</b> | 60kV 초과 직접접지 <span class="hl">0.72배</span></div></td><td class="col-tip">• 최저 시험전압은 500V!<br>• 케이블 직류 절연내력 시험 시: 교류 시험전압의 <b>2배</b>를 연속 10분간 인가<br>• 태양광 전지 모듈 절연내력: 최대사용전압 직류 1.5배(교류 1배)</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 95%</span><br>가공전선 지표상 높이 ·<br>전선 최소 굵기 · 병가</td><td class="col-form"><div class="ans-mask">• <b>저·고압 높이</b>: 도로횡단 <span class="hl">6m</span> | 철도횡단 <span class="hl">6.5m</span> | 횡단보도교 <b>3.5m</b>(절연 3m) | 일반 <b>5m</b><br>• <b>특고압 높이</b>(35~160kV): 일반·도로 <b>6m</b>, 철도 <b>6.5m</b> (160kV 초과 시 10kV마다 +12cm)<br>• <b>가공지선(나경동선)</b>: 고압 <span class="hl">4.0mm</span> 이상 / 특고압 <span class="hl">5.0mm</span> 이상<br>• <b>저압 가공전선 최소</b>(400V 이하 절연): 구리 <b>4mm²</b> (고압 경동선: 시가지 5mm, 외 4mm)</div></td><td class="col-tip">• 동일 지지물 병가: 특고압이 위, 저고압이 아래! 이격거리 고·저압 간 <b>0.5m</b>, 특고압(35kV 이하)과 저고압 간 <b>1.2m</b>(케이블 0.5m)<br>• 식물(수목)과의 이격거리: 저·고압 접촉 금지, 특고압(35kV 이하) <b>2.0m</b> 이상</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 95%</span><br>지지물 풍압하중 · 안전율 ·<br>지선(지지선) · 표준경간</td><td class="col-form"><div class="ans-mask">• 풍압하중: <b>갑종</b>(여름 최대풍압) | <b>을종</b>(빙설 6mm 부착 + 갑종 1/2) | <b>병종</b>(도심 저풍속 갑종 1/2)<br>• <b>지선(지지선)</b>: 안전율 <span class="hl">2.5</span>, 최저 인장하중 <span class="hl">4.31kN(440kgf)</span>, 소선 <b>2.6mm</b> 이상, 연선 <b>3가닥</b> 이상, 도로횡단 높이 <b>5m</b><br>• 지지물 기초 안전율: <b>2.0 이상</b> | 경동선·ACSR 전선 안전율: <b>2.2 이상</b> (기타 절연 2.5)</div></td><td class="col-tip">• 표준경간: A종(목주·A종콘크리트) <b>150m</b> / B종 철근콘크리트·철주 <b>250m</b> / 철탑 <b>600m</b> 이하<br>• 특고압 제1종·제2종 보안공사 전선(100kV 미만): 경동연선 <b>55mm²</b>(제3종은 38mm² 등 전압별 구분)</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">출현 86%</span><br>지중전선로 · 옥내배선 ·<br>변전소 울타리 · 분산전원</td><td class="col-form"><div class="ans-mask">• <b>지중 직접매설</b>(케이블 사용): 중량물 압력 유 <span class="hl">1.0m 이상</span> / 압력 무 <span class="hl">0.6m 이상</span><br>• 저압 옥내배선 기본 최소 굵기(구리): <span class="hl">2.5mm²</span> (제어회로·전광표시 1.5mm²)<br>• 관 지지점 거리: 합성수지관 <b>1.5m</b> | 금속관·케이블·라이팅덕트 <b>2.0m</b> | 버스덕트 <b>3.0m</b><br>• 특고압 변전소 울타리·담: <b>울타리 높이(최소 2m) + 충전부 이격거리 ≥ 5m</b> (35kV 초과~160kV는 <b>6m</b>)</div></td><td class="col-tip">• 금속덕트 내 전선 피복 포함 총단면적: 덕트 내부 단면적의 <b>20% 이하</b>(제어회로 50%)<br>• 발전기·변압기·모선·지지애자는 <b>단락전류</b> 기계적 충격에 견딜 것! 수소냉각 순도 <b>85% 이상</b><br>• 분산형전원 계통 정전 시 <b>0.5초 이내</b> 단독운전 검출·분리!</td></tr>
+</tbody></table>
+  </section>
+
+  <!-- 부록 -->
+  <section class="subject-sec page-break" data-subj="6">
+    <div class="subj-banner">
+      <h2>부록. 시험장 5분 전 쌍둥이 공식 비교표 &amp; 공학용계산기 3초 치트시트</h2>
+      <span>가장 많이 헷갈리는 대칭 개념 1:1 비교 및 카시오 계산기 실전 단축키</span>
+    </div>
+    <div class="part-title">부록 A. 헷갈리는 쌍둥이 개념 대조 &amp; 공학용계산기 복소수·SOLVE 조작법</div>
+    <table class="theory-tbl">
+<thead><tr><th class="col-chk">✔</th><th class="col-topic">필수 테마</th><th class="col-form">핵심 공식 · 법규 수치 (빈칸모드 대상)</th><th class="col-tip">출제 급소 &amp; 함정 방어</th></tr></thead>
+<tbody>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">쌍둥이 비교 1</span><br>정전계 vs 정자계<br>완벽 대칭 상사표</td><td class="col-form"><div class="ans-mask">• 전하 Q [C] ↔ 자하 m [Wb] | 유전율 ε ↔ 투자율 μ<br>• 전계 E [V/m] ↔ 자계 H [A/m] | 전속밀도 D = εE ↔ 자속밀도 B = μH<br>• 분극세기 P = ε₀(εᵣ−1)E ↔ 자화세기 J = μ₀(μᵣ−1)H<br>• 정전에너지 w = <span class="frac"><span class="num">1</span><span class="den">2</span></span>εE² ↔ 자기에너지 w = <span class="frac"><span class="num">1</span><span class="den">2</span></span>μH²</div></td><td class="col-tip">• 정전계 공식에서 <b>ε ➔ μ, E ➔ H, D ➔ B</b>로 글자만 바꾸면 정자계 공식이 그대로 완성됨!</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">쌍둥이 비교 2</span><br>직렬공진 vs 병렬공진<br>&amp; Y결선 vs Δ결선</td><td class="col-form"><div class="ans-mask">• <b>직렬공진</b>: Z 최소(=R), 전류 최대, 전압확대 Q=ω₀L/R (전압 공진)<br>• <b>병렬공진</b>: Z 최대(=1/G), 전류 최소, 전류확대 Q=ω₀CR (전류 공진)<br>• <b>Y결선</b>: 선간전압 = √3 상전압(∠+30°), 중성점 접지 가능(고전압 송전)<br>• <b>Δ결선</b>: 선전류 = √3 상전류(∠−30°), 제3고조파 순환 제거, 1대 고장 시 V결선 운전</div></td><td class="col-tip">• 공진주파수 ω₀ = 1/√(LC)는 직렬·병렬 모두 동일!<br>• 동일 부하를 Y에서 Δ로 바꾸면 전류·전력 모두 <b>3배</b>!</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">쌍둥이 비교 3</span><br>기기별 보정 권선 &amp;<br>보호장치 1:1 매칭</td><td class="col-form"><div class="ans-mask">• 직류기 전기자반작용 ➔ <b>보상권선</b> | 직류기 정류불량 ➔ <b>보극</b><br>• 동기기 난조 방지 + 기동토크 ➔ <b>제동권선</b> | 변압기 제3고조파 제거 ➔ <b>3차 안정권선(Δ)</b><br>• 송전선 페란티 방지 ➔ <b>분로리액터</b> | 콘덴서 제5고조파 제거 ➔ <b>직렬리액터(6%)</b></div></td><td class="col-tip">• 시험에서 보기를 서로 섞어 내는 단골 오답 함정 1순위!</td></tr>
+<tr><td class="col-chk">☐</td><td class="col-topic"><span class="badge badge-hot">계산기 치트키</span><br>카시오 공학용계산기<br>(fx-570ES / 991EX) 3초 비법</td><td class="col-form"><div class="ans-mask">• <b>복소수 모드 전환</b>: `MODE` ➔ `2 (CMPLX)` (`ENG` 버튼이 허수 `i` 입력!)<br>• <b>크기∠각도 입력</b>: `200` `SHIFT` `(-)`(∠기호) `30` (직교↔극좌표 변환: `SHIFT` + `2` ➔ `3` 또는 `4`)<br>• <b>방정식 자동풀이(SOLVE)</b>: 식 입력(`ALPHA` + `CALC` 로 등호 `=` 입력, 미지수 `X`) ➔ `SHIFT` + `CALC(SOLVE)` ➔ `=`</div></td><td class="col-tip">• 각도 단위 반드시 화면 상단 <b>`D` (Degree, 도)</b> 확인! (`R` 라디안으로 되어 있으면 삼각함수 전부 오답 나옴: `SHIFT`+`MODE`➔`3(Deg)` 고정)</td></tr>
+</tbody></table>
   </section>
 
 </div>
@@ -887,6 +478,16 @@ function filterSubj(n, btn) {
       sec.classList.remove('page-break');
     }
   });
+}
+
+function toggleOpt(cls, btnId) {
+  document.body.classList.toggle(cls);
+  document.getElementById(btnId).classList.toggle('on');
+}
+
+function setSize(cls) {
+  document.body.classList.remove('size-lg', 'size-xl');
+  if (cls) document.body.classList.add(cls);
 }
 </script>
 </body>
