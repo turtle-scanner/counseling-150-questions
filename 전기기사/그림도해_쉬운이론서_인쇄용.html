@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>그림으로 이해하는 전기기사 5과목 필수이론 도해 강의노트 (A4 인쇄용)</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 10mm 11mm 10mm 11mm;
+  }
+  :root { --fsize: 9.5pt; }
+  body.lg { --fsize: 10.6pt; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    background: #cbd5e1;
+    color: #0f172a;
+    font-size: var(--fsize);
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    position: sticky; top: 0; z-index: 100;
+    background: #0f172a; color: #fff;
+    padding: 10px 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+  }
+  .t-title { font-size: 14.5px; font-weight: 900; color: #38bdf8; }
+  .btns { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .b-flt {
+    background: #1e293b; color: #e2e8f0; border: 1px solid #334155;
+    padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .b-flt.active, .b-flt:hover { background: #2563eb; border-color: #3b82f6; color: #fff; }
+  .b-prt {
+    background: #10b981; color: #fff; border: none;
+    padding: 7px 15px; border-radius: 7px; font-size: 13px; font-weight: 900; cursor: pointer;
+  }
+  .b-link {
+    background: #334155; color: #fff; text-decoration: none;
+    padding: 6px 11px; border-radius: 7px; font-size: 12px; font-weight: 700;
+  }
+
+  .page-wrap {
+    max-width: 210mm;
+    margin: 16px auto 40px;
+    background: #fff;
+    padding: 11mm 12mm;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.16);
+  }
+
+  .cover-box {
+    border: 2.5px solid #0f172a;
+    background: linear-gradient(135deg, #eff6ff, #f8fafc);
+    padding: 12px 15px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .cover-box h1 { font-size: 15.5pt; font-weight: 900; color: #0f172a; margin-bottom: 3px; }
+  .cover-box p { font-size: 9pt; color: #334155; font-weight: 700; }
+
+  .subj-block { margin-bottom: 16px; }
+  .subj-block.pbreak { page-break-before: always; break-before: page; }
+  .s-head {
+    background: #0f172a; color: #fff;
+    padding: 7px 12px; border-radius: 5px;
+    margin-bottom: 9px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .s-head h2 { font-size: 12.2pt; font-weight: 900; }
+  .s-head span { background: #38bdf8; color: #0f172a; font-size: 8.5pt; font-weight: 900; padding: 2px 8px; border-radius: 4px; }
+
+  /* Visual Illustrated Card */
+  .vcard {
+    border: 1.6px solid #334155;
+    border-radius: 7px;
+    margin-bottom: 10px;
+    background: #fff;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    overflow: hidden;
+  }
+  .vcard-head {
+    background: #f1f5f9;
+    border-bottom: 1.2px solid #94a3b8;
+    padding: 5.5px 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .vbadge {
+    background: #1d4ed8; color: #fff;
+    font-size: 7.8pt; font-weight: 900;
+    padding: 1.5px 7px; border-radius: 4px; white-space: nowrap;
+  }
+  .vcard-head h3 { font-size: 10.3pt; font-weight: 900; color: #0f172a; }
+  .vcard-body {
+    display: grid;
+    grid-template-columns: 42% 58%;
+    align-items: center;
+  }
+  .vsvg-box {
+    padding: 6px;
+    border-right: 1px dashed #cbd5e1;
+    background: #ffffff;
+  }
+  .vsvg { width: 100%; height: auto; display: block; }
+  .vtxt-box {
+    padding: 8px 11px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .vwhy { font-size: calc(var(--fsize) * 0.96); color: #1e293b; line-height: 1.48; }
+  .vform {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 3.5px solid #2563eb;
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-weight: 800;
+    font-size: calc(var(--fsize) * 0.96);
+    color: #0f172a;
+  }
+  .vtip {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    padding: 4.5px 8px;
+    border-radius: 4px;
+    font-size: calc(var(--fsize) * 0.91);
+    color: #78350f;
+  }
+  .hl { background: #fef08a; padding: 0 3px; font-weight: 900; color: #0f172a; }
+  .frac {
+    display: inline-flex; flex-direction: column; vertical-align: middle;
+    text-align: center; font-size: 0.88em; line-height: 1.05; margin: 0 2px;
+  }
+  .frac .num { border-bottom: 1px solid #0f172a; padding: 0 2px 1px; }
+  .frac .den { padding: 1px 2px 0; }
+
+  @media print {
+    body { background: #fff; }
+    .no-print { display: none !important; }
+    .page-wrap { max-width: 100%; margin: 0; padding: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="no-print">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <span class="t-title">🎨 그림으로 이해하는 전기기사 5과목 도해 강의노트 (25대 핵심 그림+쉬운 해설 인쇄본)</span>
+    <div class="btns">
+      <button class="b-flt active" onclick="flt(0,this)">전체 5과목</button>
+      <button class="b-flt" onclick="flt(1,this)">1과목 자기학</button>
+      <button class="b-flt" onclick="flt(2,this)">2과목 전력</button>
+      <button class="b-flt" onclick="flt(3,this)">3과목 기기</button>
+      <button class="b-flt" onclick="flt(4,this)">4과목 회로·제어</button>
+      <button class="b-flt" onclick="flt(5,this)">5과목 KEC</button>
+      <button class="b-flt" onclick="document.body.classList.toggle('lg')">🔍 글자 크게</button>
+    </div>
+  </div>
+  <div class="btns">
+    <a class="b-link" href="electric_print.html">📋 공식 요약표 버전</a>
+    <a class="b-link" href="electric.html">⬅️ 75선 퀴즈 웹앱</a>
+    <button class="b-prt" onclick="window.print()">🖨️ A4 그림교재 인쇄 / PDF 저장</button>
+  </div>
+</div>
+
+<div class="page-wrap">
+  <div class="cover-box">
+    <h1>🎨 그림과 쉬운 말로 한눈에 이해하는 전기기사 5과목 필수이론 도해북</h1>
+    <p>수식 암기 전 ‘왜 그렇게 되는지’ 그림으로 먼저 이해하는 맞춤형 도해 교재 (전 과목 25대 최빈출 원리 도해 + 시험장 3초 급소 수록)</p>
+  </div>
+
+  <section class="subj-block" data-s="1">
+    <div class="s-head"><h2>제1과목. 전기자기학 — 보이지 않는 전기장·자기장을 그림으로 보기</h2><span>핵심 도해 6선</span></div>
+    
+    <div class="vcard">
+      <div class="vcard-head">
+        <span class="vbadge">1과목 도해 01 · 출현 81%</span>
+        <h3>힘(F)·전계(E)·에너지(W)·전위(V) — ‘1쿨롱 가격표’와 산 비탈길</h3>
+      </div>
+      <div class="vcard-body">
+        <div class="vsvg-box">
+          <svg viewBox="0 0 300 200" class="vsvg">
+    <line x1="15" y1="175" x2="285" y2="175" stroke="#64748b" stroke-width="2"/>
+    <path d="M 35 175 L 35 45 Q 115 55 270 175 Z" fill="#dbeafe" opacity="0.65"/>
+    <path d="M 35 45 Q 115 55 270 175" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+    <circle cx="35" cy="36" r="15" fill="#dc2626"/>
+    <text x="35" y="41" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">+Q</text>
+    <line x1="135" y1="108" x2="135" y2="175" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="4,3"/>
+    <text x="130" y="146" text-anchor="end" font-size="11" font-weight="800" fill="#1e3a8a">높이 = 전위 V</text>
+    <text x="130" y="161" text-anchor="end" font-size="10" fill="#334155">(1C의 에너지)</text>
+    <circle cx="135" cy="96" r="13" fill="#facc15" stroke="#111827" stroke-width="1.5"/>
+    <text x="135" y="100" text-anchor="middle" font-size="10.5" font-weight="900">+1C</text>
+    <line x1="149" y1="101" x2="210" y2="138" stroke="#dc2626" stroke-width="3"/>
+    <polygon points="216,142 204,141 210,131" fill="#dc2626"/>
+    <text x="190" y="102" font-size="11" font-weight="900" fill="#dc2626">미는 힘 = 전계 E</text>
+    <text x="190" y="116" font-size="10" fill="#334155">(1C이 받는 힘)</text>
+    <line x1="35" y1="190" x2="135" y2="190" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="85" y="187" text-anchor="middle" font-size="10" font-weight="800">거리 r (V = E × r)</text>
+    </svg>
+        </div>
+        <div class="vtxt-box">
+          <div class="vwhy"><b>왜 이름이 4개일까?</b> 마트의 <b>‘1개당 가격표’</b>와 <b>‘영수증 총액’</b> 차이입니다!<br>• <b>전계(E)</b>는 그 자리에 <b>+1쿨롱</b>을 놓았을 때 밀려나는 <b>힘 가격표</b>이고, 실제 Q쿨롱을 놓으면 총 <b>쿨롱 힘 F = Q·E</b>가 됩니다.<br>• <b>전위(V)</b>는 그 자리까지 <b>+1쿨롱</b>을 끌고 올라오느라 쌓인 <b>위치에너지(높이) 가격표</b>이고, 일=힘×거리이므로 <b>전위(V) = 전계(E) × 거리(r)</b> 관계가 성립합니다.</div>
+          <div class="vform">쿨롱 힘 F = <span class="frac"><span class="num">Q₁Q₂</span><span class="den">4πεr²</span></span> [N]  |  전계 E = <span class="frac"><span class="num">Q</span><span class="den">4πεr²</span></span> [V/m]  |  전위 V = <span class="frac"><span class="num">Q</span><span class="den">4πεr</span></span> [V]  (<span class="frac"><span class="num">1</span><span class="den">4πε₀</span></span> = <span class="hl">9×10⁹</span>)</div>
+          <div class="vtip">🎯 <b>시험 급소:</b> 전위 식 V(x,y,z)를 주고 전계 E를 물으면 <b>각 문자로 미분해서 마이너스(−)</b> 붙이기(E = −∇V)! 등전위면(같은 높이) 이동 시 한 일 W = 0 [J].</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="vcard">
+      <div class="vcard-head">
+        <span class="vbadge">1과목 도해 02 · 출현 82%</span>
+        <h3>가우스 법칙 4대 도형 — ‘풍선 안의 전하 ÷ 풍선의 겉넓이’</h3>
+      </div>
+      <div class="vcard-body">
+        <div class="vsvg-box">
+          <svg viewBox="0 0 300 200" class="vsvg">
+    <!-- 1. Metal Sphere -->
+    <rect x="6" y="6" width="140" height="90" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <circle cx="45" cy="52" r="26" fill="#fff" stroke="#2563eb" stroke-width="2.5"/>
+    <text x="45" y="55" text-anchor="middle" font-size="9.5" font-weight="800" fill="#059669">내부 E=0</text>
+    <text x="45" y="23" text-anchor="middle" font-size="10" font-weight="900" fill="#dc2626">+ + +</text>
+    <text x="80" y="34" font-size="10" font-weight="900" fill="#0f172a">① 쇠공(도체)</text>
+    <text x="80" y="50" font-size="9" fill="#334155">껍데기에만 +분포</text>
+    <text x="80" y="65" font-size="9.5" font-weight="800" fill="#2563eb">내부 V=표면V 일정</text>
+    <text x="80" y="80" font-size="9" fill="#334155">외부: Q/(4πεr²)</text>
+
+    <!-- 2. Volume Charge Sphere -->
+    <rect x="154" y="6" width="140" height="90" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <circle cx="192" cy="52" r="26" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+    <circle cx="192" cy="52" r="15" fill="none" stroke="#d97706" stroke-dasharray="2,2" stroke-width="1.5"/>
+    <text x="192" y="55" text-anchor="middle" font-size="9.5" font-weight="900" fill="#dc2626">+ρ 가득</text>
+    <text x="225" y="34" font-size="10" font-weight="900" fill="#0f172a">② 부도체구(ρ)</text>
+    <text x="225" y="50" font-size="9" fill="#334155">수박처럼 속까지+</text>
+    <text x="225" y="67" font-size="10" font-weight="900" fill="#dc2626">내부 E = ρr/(3ε)</text>
+    <text x="225" y="81" font-size="9" fill="#334155">(반지름 r에 비례!)</text>
+
+    <!-- 3. Infinite Line -->
+    <rect x="6" y="104" width="140" height="90" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="26" y="125" width="36" height="52" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <line x1="44" y1="114" x2="44" y2="188" stroke="#dc2626" stroke-width="3.5"/>
+    <text x="72" y="132" font-size="10" font-weight="900" fill="#0f172a">③ 무한직선(λ)</text>
+    <text x="72" y="148" font-size="9" fill="#334155">콜라캔 옆면=2πr</text>
+    <text x="72" y="165" font-size="10" font-weight="900" fill="#2563eb">E = λ / (2πεr)</text>
+    <text x="72" y="180" font-size="9" font-weight="700" fill="#059669">= 18×10⁹·(λ/r)</text>
+
+    <!-- 4. Infinite Plane -->
+    <rect x="154" y="104" width="140" height="90" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="186" y="122" width="6" height="58" fill="#dc2626"/>
+    <line x1="182" y1="140" x2="164" y2="140" stroke="#d97706" stroke-width="2"/>
+    <line x1="196" y1="140" x2="214" y2="140" stroke="#d97706" stroke-width="2"/>
+    <text x="220" y="132" font-size="10" font-weight="900" fill="#0f172a">④ 무한평면(σ)</text>
+    <text x="220" y="150" font-size="9.5" font-weight="800" fill="#2563eb">양면판: σ / (2ε)</text>
+    <text x="220" y="167" font-size="9.5" font-weight="800" fill="#dc2626">도체표면: σ / ε</text>
+    <text x="220" y="182" font-size="8.5" fill="#334155">(거리 r과 무관!)</text>
+    </svg>
+        </div>
+        <div class="vtxt-box">
+          <div class="vwhy"><b>적분 기호 다 버리세요!</b> 전계 <b>E = (안쪽 전하량) ÷ (ε × 감싸는 겉넓이)</b> 하나면 끝납니다.<br>• <b>쇠공(도체)</b>은 전하가 껍데기로 다 도망가서 안쪽은 평평한 옥상(<b>경사 E=0, 높이 V=껍데기 전압 고정</b>)이지만, <b>부도체 공</b>은 수박처럼 속에도 전하가 꽉 차 있어 부피(4/3πr³)÷넓이(4πr²)가 약분되어 <b>ρr/3ε</b>이 됩니다.<br>• <b>직선 전선</b>은 콜라캔 옆면을 펼친 넓이(<b>2πr</b>)로 나누고, <b>얇은 평면 1장</b>은 앞뒤 양면(2S)으로 반씩 나뉘어 <b>σ/2ε</b>, 도체 표면이나 콘덴서 안은 한쪽으로만 다 나가서 <b>σ/ε</b>입니다.</div>
+          <div class="vform">구도체 내부 <span class="hl">E=0, V=Q/(4πεa)</span> | 체적전하 구 내부 <span class="hl">E = ρr / (3ε)</span> | 직선 <span class="frac"><span class="num">λ</span><span class="den">2πεr</span></span> | 평면(양면) <span class="hl">σ / (2ε)</span></div>
+          <div class="vtip">🎯 <b>시험 급소:</b> 포아송 방정식 <b>∇²V = −ρ/ε</b>: 전위 식 V를 두 번 미분해 더한 뒤 −ε만 곱하면 숨어 있는 체적전하 밀도 ρ가 바로 나옵니다! (빈 공간은 ∇²V = 0)</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="vcard">
+      <div class="vcard-head">
+        <span class="vbadge">1과목 도해 03 · 출현 91% (1위!)</span>
+        <h3>평행판 콘덴서 · 정전에너지 · 극판 흡인력</h3>
+      </div>
+      <div class="vcard-body">
+        <div class="vsvg-box">
+          <svg viewBox="0 0 300 200" class="vsvg">
+    <rect x="40" y="48" width="180" height="16" rx="3" fill="#dc2626"/>
+    <text x="130" y="60" text-anchor="middle" font-size="10.5" font-weight="900" fill="#fff">+ + + 위 금속판 (넓이 S) + + +</text>
+    <rect x="48" y="64" width="164" height="68" fill="#fef08a" opacity="0.55" stroke="#ca8a04" stroke-dasharray="3,2"/>
+    <text x="130" y="96" text-anchor="middle" font-size="11" font-weight="900" fill="#854d0e">유전체 삽입 (비유전율 εᵣ)</text>
+    <text x="130" y="114" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">내부 전계 E = 전압 V ÷ 간격 d</text>
+    <rect x="40" y="132" width="180" height="16" rx="3" fill="#2563eb"/>
+    <text x="130" y="144" text-anchor="middle" font-size="10.5" font-weight="900" fill="#fff">− − − 아래 금속판 (넓이 S) − − −</text>
+    <line x1="235" y1="64" x2="235" y2="132" stroke="#0f172a" stroke-width="2"/>
+    <text x="242" y="102" font-size="11" font-weight="900">간격 d</text>
+    <text x="130" y="36" text-anchor="middle" font-size="10.5" font-weight="900" fill="#059669">⬇ 서로 당기는 힘 f = ½εE² [N/m²]</text>
+    <text x="130" y="172" text-anchor="middle" font-size="10.5" font-weight="900" fill="#059669">⬆ 단위체적 에너지 w = ½εE² [J/m³]</text>
+    </svg>
+        </div>
+        <div class="vtxt-box">
+          <div class="vwhy"><b>전기를 담는 그릇(C):</b> 판 넓이(S)가 넓을수록, 두 판 간격(d)이 가까울수록, 사이에 유전체(εᵣ)를 끼울수록 전기를 많이 담습니다.<br>• <b>일석이조 공식:</b> 판 사이 공간 1m³당 쌓인 <b>에너지 밀도(w)</b>와 위아래 판 1m²가 서로 잡아당기는 <b>흡인력(f)</b>은 모양이 <b>½εE²으로 100% 똑같습니다!</b> (전체 힘을 물으면 면적 S만 곱하기)</div>
+          <div class="vform">용량 C = <span class="hl"><span class="frac"><span class="num">ε₀εᵣ S</span><span class="den">d</span></span></span> [F] | 총 에너지 W = <span class="frac"><span class="num">1</span><span class="den">2</span></span>CV² = <span class="frac"><span class="num">Q²</span><span class="den">2C</span></span> [J] | 단위면적 흡인력 f = w = <span class="hl"><span class="frac"><span class="num">1</span><span class="den">2</span></span>εE² = <span class="frac"><span class="num">D²</span><span class="den">2ε</span></span></span></div>
+          <div class="vtip">🎯 <b>시험 급소:</b> 내전압이 다른 두 콘덴서를 <b>직렬 연결</b>할 때 최대 허용전하량은 각 허용전하량(Q₁=C₁V₁, Q₂=C₂V₂) 중 <b>더 작은 값(약한 놈 Q<sub>min</sub>)</b>에 맞춰야 안 터집니다!</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="vcard">
+      <div class="vcard-head">
+        <span class="vbadge">1과목 도해 04 · 출현 73%</span>
+        <h3>유전체 경계면 굴절(물속 빨대) &amp; 거울 속 전기영상법</h3>
+      </div>
+      <div class="vcard-body">
+        <div class="vsvg-box">
+          <svg viewBox="0 0 300 200" class="vsvg">
+    <!-- Left: Refraction -->
+    <rect x="8" y="12" width="136" height="82" fill="#eff6ff"/>
+    <rect x="8" y="94" width="136" height="86" fill="#dbeafe"/>
+    <line x1="8" y1="94" x2="144" y2="94" stroke="#1e3a8a" stroke-width="2"/>
+    <line x1="76" y1="18" x2="76" y2="174" stroke="#64748b" stroke-dasharray="3,3"/>
+    <line x1="46" y1="30" x2="76" y2="94" stroke="#dc2626" stroke-width="2.5"/>
+    <line x1="76" y1="94" x2="132" y2="148" stroke="#dc2626" stroke-width="2.5"/>
+    <text x="20" y="28" font-size="9.5" font-weight="800">매질1 (ε₁)</text>
+    <text x="20" y="170" font-size="9.5" font-weight="800" fill="#1e3a8a">매질2 (ε₂ &gt; ε₁)</text>
+    <text x="65" y="60" font-size="10" font-weight="800">θ₁</text>
+    <text x="83" y="128" font-size="10" font-weight="800">θ₂</text>
+    <text x="76" y="193" text-anchor="middle" font-size="9.5" font-weight="800">수직 D같음 · 수평 E같음</text>
+
+    <!-- Right: Image Charge -->
+    <line x1="222" y1="18" x2="222" y2="174" stroke="#334155" stroke-width="4"/>
+    <text x="222" y="14" text-anchor="middle" font-size="9.5" font-weight="900">접지 금속판(거울)</text>
+    <circle cx="176" cy="94" r="12" fill="#dc2626"/>
+    <text x="176" y="98" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">+Q</text>
+    <circle cx="268" cy="94" r="12" fill="#2563eb" stroke-dasharray="3,2"/>
+    <text x="268" y="98" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">−Q</text>
+    <line x1="176" y1="125" x2="268" y2="125" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="199" y="120" text-anchor="middle" font-size="9.5" font-weight="800">h</text>
+    <text x="245" y="120" text-anchor="middle" font-size="9.5" font-weight="800">h</text>
+    <text x="222" y="142" text-anchor="middle" font-size="10" font-weight="900" fill="#dc2626">총 거리 = 2h!</text>
+    <text x="222" y="162" text-anchor="middle" font-size="9.5" font-weight="800">분모 (2h)² ➔ 16πh²</text>
+    </svg>
+        </div>
+        <div class="vtxt-box">
+          <div class="vwhy">• <b>경계면 굴절:</b> 서로 다른 유전체 경계에서 <b>수직으로 뚫고 가는 전속밀도(D<sub>n</sub>)는 그대로</b>이고, <b>옆으로 스치는 전계(E<sub>t</sub>)도 그대로</b>입니다. 유전율(ε)이 큰 곳으로 들어갈수록 옆으로 더 많이 꺾입니다.<br>• <b>전기영상법:</b> 접지된 금속판 앞 거리 h에 +Q를 두면, 거울 뒤 똑같은 거리 h에 가짜 <b>−Q</b>가 생겨 서로 당깁니다. 둘 사이 거리가 <b>2h</b>라서 제곱하면 4h²이 되어 분모가 <b>16πε₀h²</b>이 됩니다!</div>
+          <div class="vform">경계: <span class="hl">D<sub>n1</sub>=D<sub>n2</sub>, E<sub>t1</sub>=E<sub>t2</sub></span>, <span class="frac"><span class="num">tanθ₁</span><span class="den">tanθ₂</span></span>=<span class="frac"><span class="num">ε₁</span><span class="den">ε₂</span></span> | 평면 영상력 F = <span class="hl">−Q² / (16πε₀h²)</span></div>
+          <div class="vtip">🎯 <b>시험 급소:</b> 직각(90°)으로 꺾인 두 거울 사이에 +Q를 두면 영상전하는 <b>360°/90° − 1 = 3개</b>가 생깁니다! 접지 구도체(반지름 a, 거리 d)의 영상전하는 <b>Q' = −(a/d)Q</b>.</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="vcard">
+      <div class="vcard-head">
+        <span class="vbadge">1과목 도해 05 · 출현 86%</span>
+        <h3>전류가 만드는 자계 4형제 (암페어 오른나사 법칙)</h3>
+      </div>
+      <div class="vcard-body">
+        <div class="vsvg-box">
+          <svg viewBox="0 0 300 200" class="vsvg">
+    <!-- Straight wire -->
+    <rect x="8" y="10" width="136" height="84" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <ellipse cx="52" cy="56" rx="34" ry="16" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,2"/>
+    <line x1="52" y1="20" x2="52" y2="86" stroke="#dc2626" stroke-width="3.5"/>
+    <text x="92" y="36" font-size="10" font-weight="900">① 무한 직선</text>
+    <text x="92" y="56" font-size="10.5" font-weight="900" fill="#2563eb">H = I / (2πr)</text>
+    <text x="92" y="73" font-size="8.8" fill="#334155">(원둘레 2πr에 π있음)</text>
+
+    <!-- Circular loop -->
+    <rect x="156" y="10" width="136" height="84" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <circle cx="194" cy="54" r="24" fill="none" stroke="#dc2626" stroke-width="3"/>
+    <circle cx="194" cy="54" r="3.5" fill="#2563eb"/>
+    <text x="226" y="36" font-size="10" font-weight="900">② 원형 코일</text>
+    <text x="226" y="56" font-size="10.5" font-weight="900" fill="#dc2626">H = NI / (2a)</text>
+    <text x="226" y="73" font-size="8.8" font-weight="800" fill="#b91c1c">(분모에 π 없음!)</text>
+
+    <!-- Square loop -->
+    <rect x="8" y="104" width="136" height="84" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="24" y="124" width="44" height="44" fill="none" stroke="#dc2626" stroke-width="2.8"/>
+    <circle cx="46" cy="146" r="3" fill="#2563eb"/>
+    <text x="77" y="130" font-size="10" font-weight="900">③ 정사각형(변a)</text>
+    <text x="77" y="152" font-size="10" font-weight="900" fill="#2563eb">H = 2√2 I / (πa)</text>
+    <text x="77" y="170" font-size="8.8" fill="#334155">(중심 합성 자계)</text>
+
+    <!-- Solenoid -->
+    <rect x="156" y="104" width="136" height="84" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="166" y="134" width="54" height="26" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="193" y="151" text-anchor="middle" font-size="9" font-weight="900">코일 N회</text>
+    <text x="226" y="130" font-size="10" font-weight="900">④ 솔레노이드</text>
+    <text x="226" y="152" font-size="10.5" font-weight="900" fill="#059669">H = NI / l</text>
+    <text x="226" y="170" font-size="8.8" fill="#334155">(외부 자계 H = 0)</text>
+    </svg>
+        </div>
+        <div class="vtxt-box">
+          <div class="vwhy">엄지손가락을 전류 방향으로 세우면 나머지 네 손가락이 감기는 방향이 자계(H) 방향입니다!<br>• 시험에서 제일 많이 틀리는 것은 <b>직선 전류(I / 2πr)</b>와 <b>원형 코일 중심(NI / 2a)</b>에 <b>π가 있냐 없냐</b>입니다! 직선은 원 둘레를 따라 자계가 돌아서 2πr이고, 원형 코일은 전선 자체가 이미 둥글게 π만큼 감겨 있어서 약분되어 <b>분모에 π가 사라집니다(2a)</b>!</div>
+          <div class="vform">직선 <span class="hl">I / (2πr)</span> | 원형 중심 <span class="hl">NI / (2a)</span> | 한 변 a 정사각형 중심 <span class="hl">2√2 I / (πa)</span> | 솔레노이드 <span class="hl">NI / l</span></div>
+          <div class="vtip">🎯 <b>시험 급소:</b> 평행한 두 전선에 <b>같은 방향</b> 전류가 흐르면 서로 <b>끌어당기고(흡인)</b>, 반대 방향이면 밀어냅니다! (힘 f = 2×10⁻⁷ I₁I₂ / r [N/m])</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="vcard">
+      <div class="vcard-head">
+        <span class="vbadge">1과목 도해 06 · 출현 95% (최다!)</span>
+        <h3>도넛 철심 인덕턴스(N² 비례) · 자성체 · 맥스웰 평면전자파</h3>
+      </div>
+      <div class="vcard-body">
+        <div class="vsvg-box">
+          <svg viewBox="0 0 300 200" class="vsvg">
+    <!-- Toroid Left -->
+    <circle cx="72" cy="88" r="46" fill="none" stroke="#94a3b8" stroke-width="18"/>
+    <circle cx="72" cy="88" r="46" fill="none" stroke="#dc2626" stroke-width="18" stroke-dasharray="7,8"/>
+    <text x="72" y="86" text-anchor="middle" font-size="10" font-weight="900">환상철심</text>
+    <text x="72" y="100" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">L ∝ N²</text>
+    <text x="72" y="158" text-anchor="middle" font-size="9.5" font-weight="800">자기저항 Rm = l/(μS)</text>
+    <text x="72" y="174" text-anchor="middle" font-size="9.5" font-weight="900" fill="#dc2626">에너지 W = ½LI²</text>
+
+    <!-- EM Wave Right -->
+    <line x1="150" y1="95" x2="288" y2="95" stroke="#0f172a" stroke-width="2"/>
+    <path d="M 155 95 Q 185 35 215 95 T 275 95" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+    <path d="M 155 95 Q 185 125 215 95 T 275 95" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="3,2"/>
+    <text x="218" y="34" text-anchor="middle" font-size="10" font-weight="900" fill="#dc2626">전계 E ⊥ 자계 H 직교</text>
+    <text x="218" y="146" text-anchor="middle" font-size="10" font-weight="900" fill="#1e3a8a">진공 E/H = η₀ = 377 Ω</text>
+    <text x="218" y="164" text-anchor="middle" font-size="9.5" font-weight="800" fill="#059669">표피깊이 δ ∝ 1 / √f</text>
+    <text x="218" y="180" text-anchor="middle" font-size="9" fill="#334155">(주파수 4배 ➔ 침투깊이 1/2배)</text>
+    </svg>
+        </div>
+        <div class="vtxt-box">
+          <div class="vwhy">• <b>인덕턴스(L)는 코일 감은 횟수(N)의 제곱(N²)에 비례</b>합니다! 그래서 권수 N을 절반(1/2)으로 줄이면 L이 1/4로 줄어드므로, 원래 값을 유지하려면 철심 길이 l을 1/4로 줄이거나 단면적 S를 4배로 키워야 합니다.<br>• <b>평면전자파:</b> 전계(E)와 자계(H)는 직각으로 진동하며 빛의 속도(3×10⁸m/s)로 날아갑니다. 진공에서 E÷H 비율(파동임피던스)은 항상 <b>120π ≈ 377 Ω</b>이고, 주파수가 높을수록 도체 겉표면으로만 전류가 흐릅니다(표피효과).</div>
+          <div class="vform">인덕턴스 L = <span class="hl"><span class="frac"><span class="num">μ S N²</span><span class="den">l</span></span></span> [H] | 구 자성체 감자율 <span class="hl">N = 1/3</span> | 특성임피던스 η = √(μ/ε) (<span class="hl">진공 377 Ω</span>) | 표피깊이 δ = <span class="frac"><span class="num">1</span><span class="den">√(πfμσ)</span></span></div>
+          <div class="vtip">🎯 <b>시험 급소:</b> <b>B-H 히스테리시스 루프 면적</b> = 1주기당 단위체적 히스테리시스 손실! <b>변위전류(∂D/∂t)</b>는 콘덴서 극판 사이 빈 공간에서 자계를 만드는 전류입니다.</div>
+        </div>
+      </div>
+    </div>
+    
+  </section>
+
+  <section class="subj-block pbreak" data-s="2">
+    <div class="s-head"><h2>제2과목. 전력공학 — 발전소에서 내 집까지 전기가 오는 길</h2><span>핵심 도해 5선</span></div>
+    
+    <div class="vcard">
+      <div class="vcard-head">
+        <span class="vbadge">2과목 도해 01 · 송전선로 물리</span>
+        <h3>송전탑 전선 이도(Sag) · 복도체 · 코로나 · 애자련 전압분담</h3>
+      </div>
+      <div class="vcard-body">
+        <div class="vsvg-box">
+          <svg viewBox="0 0 300 200" class="vsvg">
+    <!-- Two towers -->
+    <line x1="32" y1="35" x2="32" y2="175" stroke="#334155" stroke-width="4"/>
+    <line x1="258" y1="35" x2="258" y2="175" stroke="#334155" stroke-width="4"/>
+    <line x1="20" y1="175" x2="275" y2="175" stroke="#64748b" stroke-width="2"/>
+    <!-- Insulators hanging -->
+    <rect x="28" y="42" width="8" height="22" fill="#2563eb"/>
+    <rect x="254" y="42" width="8" height="22" fill="#2563eb"/>
+    <!-- Sagging wire -->
+    <line x1="32" y1="64" x2="258" y2="64" stroke="#94a3b8" stroke-dasharray="4,3"/>
+    <path d="M 32 64 Q 145 142 258 64" fill="none" stroke="#dc2626" stroke-width="3"/>
+    <line x1="145" y1="64" x2="145" y2="103" stroke="#0f172a" stroke-width="2"/>
+    <text x="152" y="88" font-size="11" font-weight="900" fill="#dc2626">이도 D</text>
+    <text x="145" y="56" text-anchor="middle" font-size="10" font-weight="800">철탑 간격 = 경간 S</text>
+    <text x="145" y="132" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">진동방지=댐퍼 | 충돌방지=스페이서</text>
+    <text x="145" y="152" text-anchor="middle" font-size="9.5" font-weight="900" fill="#b91c1c">⚡ 애자 전압최대 = 전선에 제일 가까운 애자!</text>
+    </svg>
+        </div>
+        <div class="vtxt-box">
+          <div class="vwhy">• <b>이도(D):</b> 전선이 너무 팽팽하면 겨울에 끊어지고, 너무 늘어지면 땅에 닿습니다. 기둥 간격(<b>경간 S</b>)이 2배 멀어지면 처짐(D)은 <b>4배(S²)</b>로 확 늘어납니다.<br>• <b>복도체(전선 여러 가닥 묶음):</b> 전선이 굵어지는 효과가 나서 <b>인덕턴스(L)는 줄고 정전용량(C)은 커져서</b> 송전용량이 커지고, 전선 주변 공기가 지지직 타는 <b>코로나 방전</b>도 막아줍니다.</div>
+          <div class="vform">이도 D = <span class="hl"><span class="frac"><span class="num">W S²</span><span class="den">8 T</span></span></span> [m] | 실제 전선길이 L = S + <span class="frac"><span class="num">8 D²</span><span class="den">3 S</span></span> | 연가(자리바꿈) 목적 = 선로정수 평형·유도장해 감소</div>
+          <div class="vtip">🎯 <b>시험 급소:</b> 비·안개 치는 날 지지직거리는 <b>코로나 현상</b>이 생기면 손실 + 오존(O₃) 부식 + <b>제3고조파 통신잡음</b>이 발생합니다. 방지책 1순위는 <b>복도체(굵은 전선)</b>!</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="vcard">
+      <div class="vcard-head">
+        <span class="vbadge">2과목 도해 02 · 출현 95%</span>
+        <h3>4단자 정수(ABCD) · 심야 페란티 현상 · 조상설비 시소 원리</h3>
+      </div>
+      <div class="vcard-body">
+        <div class="vsvg-box">
+          <svg viewBox="0 0 300 200" class="vsvg">
+    <!-- Sender to Receiver line -->
+    <rect x="14" y="45" width="60" height="44" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="44" y="65" text-anchor="middle" font-size="10" font-weight="900">발전소 Vs</text>
+    <text x="44" y="80" text-anchor="middle" font-size="9.5" font-weight="700">(보내는 쪽)</text>
+    <line x1="74" y1="67" x2="210" y2="67" stroke="#0f172a" stroke-width="3"/>
+    <text x="142" y="58" text-anchor="middle" font-size="9.5" font-weight="800">장거리 선로 (AD−BC=1)</text>
+    <rect x="210" y="32" width="76" height="58" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+    <text x="248" y="54" text-anchor="middle" font-size="10.5" font-weight="900" fill="#dc2626">도착지 Vr ↑</text>
+    <text x="248" y="70" text-anchor="middle" font-size="9" font-weight="800">밤(무부하): Vr &gt; Vs</text>
+    <text x="248" y="83" text-anchor="middle" font-size="9" font-weight="900" fill="#b91c1c">(페란티 현상!)</text>
+
+    <!-- Two compensators -->
+    <rect x="20" y="116" width="124" height="68" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="82" y="136" text-anchor="middle" font-size="10" font-weight="900" fill="#15803d">🌙 심야(전압 솟구침)</text>
+    <text x="82" y="154" text-anchor="middle" font-size="10" font-weight="900">➔ 분로리액터 투입!</text>
+    <text x="82" y="170" text-anchor="middle" font-size="8.8" fill="#334155">(진상 충전전류 흡수)</text>
+
+    <rect x="156" y="116" width="128" height="68" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="220" y="136" text-anchor="middle" font-size="10" font-weight="900" fill="#1d4ed8">☀️ 낮(전압 떨어짐)</text>
+    <text x="220" y="154" text-anchor="middle" font-size="10" font-weight="900">➔ 전력용 콘덴서 투입!</text>
+    <text x="220" y="170" text-anchor="middle" font-size="8.8" fill="#334155">(역률 개선 + 전압 상승)</text>
+    </svg>
+        </div>
+        <div class="vtxt-box">
+          <div class="vwhy">• 보통은 전기가 가는 동안 전압이 떨어지지만, <b>밤에 공장이 다 꺼지면(무부하)</b> 긴 송전선과 땅 사이의 콘덴서 성분(<b>진상 충전전류</b>) 때문에 오히려 <b>도착지 전압(V<sub>r</sub>)이 출발지(V<sub>s</sub>)보다 높아지는 ‘페란티 현상’</b>이 터집니다!<br>• 그래서 밤엔 코일(<b>분로리액터</b>)로 전압을 눌러주고, 낮에 전기를 많이 써서 전압이 처질 땐 <b>전력용 콘덴서</b>로 받쳐줍니다(둘 다 가능한 회전기는 <b>동기조상기</b>!).</div>
+          <div class="vform">전압강하 e = √3 I(Rcosθ + Xsinθ) | 역률개선 콘덴서 <span class="hl">Q<sub>c</sub> = P(tanθ₁ − tanθ₂)</span> | 송전전력 P = <span class="frac"><span class="num">V<sub>s</sub>V<sub>r</sub></span><span class="den">X</span></span>sinδ</div>
+          <div class="vtip">🎯 <b>시험 급소:</b> 전력용 콘덴서에 직렬로 다는 <b>직렬리액터(SR)</b>는 <b>제5고조파 제거용</b>으로 콘덴서 용량의 <b>6%(이론 4% 이상)</b>를 설치합니다!</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="vcard">
+      <div class="vcard-head">
+        <span class="vbadge">2과목 도해 03 · 출현 82%</span>
+        <h3>%임피던스(%Z) 단락용량 &amp; 차단기(CB)·단로기(DS) 조작 순서</h3>
+      </div>
+      <div class="vcard-body">
+        <div class="vsvg-box">
+          <svg viewBox="0 0 300 200" class="vsvg">
+    <!-- Pipe analogy for %Z -->
+    <rect x="14" y="20" width="90" height="68" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="59" y="48" text-anchor="middle" font-size="10.5" font-weight="900">평소 정격전류</text>
+    <text x="59" y="66" text-anchor="middle" font-size="11" font-weight="900" fill="#1d4ed8">In = 100 A</text>
+    <text x="148" y="45" text-anchor="middle" font-size="10" font-weight="900">선로 저항막이</text>
+    <text x="148" y="63" text-anchor="middle" font-size="12" font-weight="900" fill="#dc2626">%Z = 5%</text>
+    <line x1="104" y1="72" x2="190" y2="72" stroke="#dc2626" stroke-width="4"/>
+    <rect x="192" y="16" width="96" height="76" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2"/>
+    <text x="240" y="40" text-anchor="middle" font-size="10" font-weight="900" fill="#b91c1c">⚡ 합선(단락) 시</text>
+    <text x="240" y="58" text-anchor="middle" font-size="10.5" font-weight="900">(100 / 5) = 20배!</text>
+    <text x="240" y="77" text-anchor="middle" font-size="11" font-weight="900" fill="#dc2626">Is = 2,000 A 폭주</text>
+
+    <!-- DS and CB sequence -->
+    <line x1="20" y1="145" x2="90" y2="145" stroke="#0f172a" stroke-width="2.5"/>
+    <rect x="90" y="128" width="56" height="34" rx="4" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+    <text x="118" y="149" text-anchor="middle" font-size="10.5" font-weight="900">DS 단로기</text>
+    <line x1="146" y1="145" x2="178" y2="145" stroke="#0f172a" stroke-width="2.5"/>
+    <rect x="178" y="128" width="64" height="34" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="210" y="149" text-anchor="middle" font-size="10.5" font-weight="900">CB 차단기</text>
+    <line x1="242" y1="145" x2="285" y2="145" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="150" y="182" text-anchor="middle" font-size="9.8" font-weight="900" fill="#0f172a">꺼질 땐 CB 먼저 끊고 ➔ DS 열기! (DS는 아크 못 끔)</text>
+    </svg>
+        </div>
+        <div class="vtxt-box">
+          <div class="vwhy">• <b>%Z는 사고 전류를 막아주는 브레이크 크기</b>입니다! %Z가 5%(0.05)밖에 안 되면 합선(단락) 사고 시 평소 전류의 <b>100÷5 = 20배</b>가 터져 나옵니다. 이 폭주 전력을 막으려면 차단기(CB) 용량을 반드시 <b>단락용량(P<sub>s</sub>) 이상</b>으로 달아야 합니다.<br>• <b>단로기(DS)</b>는 불꽃(아크)을 끄는 능력이 없는 단순 스위치라서, 전류가 흐를 때 열면 폭발합니다! 반드시 <b>차단기(CB)로 전류를 먼저 끊은 뒤 DS를 열어야</b> 합니다.</div>
+          <div class="vform">%Z = <span class="hl"><span class="frac"><span class="num">P<sub>n</sub>[kVA]·Z[Ω]</span><span class="den">10·V²[kV]</span></span></span> | 단락전류 I<sub>s</sub> = <span class="frac"><span class="num">100</span><span class="den">%Z</span></span>I<sub>n</sub> | 단락용량 P<sub>s</sub> = <span class="hl"><span class="frac"><span class="num">100</span><span class="den">%Z</span></span>P<sub>n</sub></span></div>
+          <div class="vtip">🎯 <b>시험 급소:</b> 용량이 다른 기기들을 합칠 땐 하나의 기준용량으로 통일: <b>%Z<sub>환산</sub> = 기존%Z × (기준용량 ÷ 자기용량)</b>!</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="vcard">
+      <div class="vcard-head">
+        <span class="vbadge">2과목 도해 04 · 출현 100% (전 회차 출제!)</span>
+        <h3>피뢰기(LA) 방파제 절연협조 &amp; 보호계전기 매칭</h3>
+      </div>
+      <div class="vcard-body">
+        <div class="vsvg-box">
+          <svg viewBox="0 0 300 200" class="vsvg">
+    <!-- Left: BIL & LA -->
+    <rect x="12" y="20" width="132" height="165" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <line x1="22" y1="58" x2="134" y2="58" stroke="#1d4ed8" stroke-width="2.5"/>
+    <text x="78" y="48" text-anchor="middle" font-size="9.5" font-weight="900" fill="#1d4ed8">변압기 내전압 천장 (BIL)</text>
+    <line x1="22" y1="104" x2="134" y2="104" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="4,2"/>
+    <text x="78" y="96" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">피뢰기 제한전압 (방파제)</text>
+    <path d="M 24 160 L 52 76 L 68 104 L 128 104" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+    <text x="78" y="142" text-anchor="middle" font-size="9" font-weight="800" fill="#dc2626">⚡ 번개 서지를 천장(BIL) 아래로</text>
+    <text x="78" y="156" text-anchor="middle" font-size="9" font-weight="800" fill="#dc2626">깎아서 땅으로 방류!</text>
+
+    <!-- Right: Relays -->
+    <rect x="154" y="20" width="136" height="165" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="222" y="42" text-anchor="middle" font-size="10.5" font-weight="900">🛡️ 고장별 보호계전기</text>
+    <rect x="164" y="54" width="116" height="34" rx="4" fill="#fee2e2"/>
+    <text x="222" y="69" text-anchor="middle" font-size="9.5" font-weight="900" fill="#b91c1c">변압기·발전기 내부고장</text>
+    <text x="222" y="83" text-anchor="middle" font-size="10" font-weight="900">➔ 비율차동계전기(87)</text>
+    <rect x="164" y="96" width="116" height="34" rx="4" fill="#fef9c3"/>
+    <text x="222" y="111" text-anchor="middle" font-size="9.5" font-weight="900" fill="#854d0e">변압기 기름 속 가스검출</text>
+    <text x="222" y="125" text-anchor="middle" font-size="10" font-weight="900">➔ 부흐홀츠 계전기</text>
+    <rect x="164" y="138" width="116" height="34" rx="4" fill="#dbeafe"/>
+    <text x="222" y="153" text-anchor="middle" font-size="9.5" font-weight="900" fill="#1e3a8a">송전선로 단락 거리측정</text>
+    <text x="222" y="167" text-anchor="middle" font-size="10" font-weight="900">➔ 거리계전기(21)</text>
+    </svg>
+        </div>
+        <div class="vtxt-box">
+          <div class="vwhy">• <b>절연협조:</b> 변압기는 비싸서 번개 맞아도 절대 터지면 안 됩니다. 그래서 변압기가 버티는 천장(<b>BIL</b>)보다 피뢰기가 번개를 잘라주는 높이(<b>제한전압</b>)를 훨씬 낮게 세팅합니다.<br>• <b>비율차동계전기:</b> 변압기 들어가는 전류와 나오는 전류 차이를 비교해 내부 고장을 잡아냅니다. 본체가 <b>Δ-Y 결선</b>이면 위상 30°를 맞추기 위해 양쪽 변류기(CT)는 반대로 <b>Y-Δ 결선</b>합니다!</div>
+          <div class="vform">절연협조: <span class="hl">피뢰기 제한전압 < 기기 BIL</span> | 진행파 개방단(끝이 끊김) 반사 시 전압 <span class="hl">2배 상승</span>!</div>
+          <div class="vtip">🎯 <b>시험 급소:</b> 산화아연(ZnO) <b>갭리스 피뢰기</b>는 직렬 갭이 없고 <b>속류(번개 빠진 뒤 따라 흐르는 상용전류)가 아예 없는 것</b>이 최대 장점입니다!</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="vcard">
+      <div class="vcard-head">
+        <span class="vbadge">2과목 도해 05 · 출현 86%</span>
+        <h3>배전 3대 계수(수용률·부등률·부하율) &amp; 수력·화력 발전소</h3>
+      </div>
+      <div class="vcard-body">
+        <div class="vsvg-box">
+          <svg viewBox="0 0 300 200" class="vsvg">
+    <!-- Dam & Surge Tank -->
+    <path d="M 15 40 L 65 40 L 65 135 L 15 135 Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+    <text x="40" y="92" text-anchor="middle" font-size="10" font-weight="900" fill="#1e3a8a">댐 높이 H</text>
+    <!-- Penstock & Surge tank -->
+    <line x1="65" y1="80" x2="155" y2="95" stroke="#334155" stroke-width="6"/>
+    <rect x="135" y="38" width="22" height="55" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+    <text x="146" y="31" text-anchor="middle" font-size="9.5" font-weight="900" fill="#854d0e">조압수조(수격완화!)</text>
+    <line x1="155" y1="95" x2="225" y2="140" stroke="#334155" stroke-width="6"/>
+    <circle cx="238" cy="142" r="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+    <text x="238" y="146" text-anchor="middle" font-size="10" font-weight="900">수차</text>
+    <text x="150" y="182" text-anchor="middle" font-size="10.5" font-weight="900" fill="#1d4ed8">수력 출력 P = 9.8 × 유량 Q × 낙차 H × 효율 η [kW]</text>
+    </svg>
+        </div>
+        <div class="vtxt-box">
+          <div class="vwhy">• <b>배전 3대 계수(아파트 비유):</b><br>  - <b>수용률</b> = (실제 최대로 켠 전기 ÷ 집에 꽂힌 가전 총합) ≤ 1<br>  - <b>부등률</b> = (각 집 최대치 단순합 ÷ 단지 전체 동시 최대치) ➔ <b>항상 1보다 큼!</b> (이웃끼리 전기 쓰는 시간이 달라서 변압기 용량을 줄여줌!)<br>  - <b>부하율</b> = (하루 평균 전력 ÷ 최대 피크 전력) ➔ 높을수록 설비를 골고루 잘 쓰는 것!<br>• <b>수력 조압수조(서지탱크):</b> 수차 밸브를 갑자기 닫을 때 물망치 충격(<b>수격작용</b>)으로 철관이 터지는 걸 막아주는 숨통 탱크입니다.</div>
+          <div class="vform">변압기 용량 = <span class="frac"><span class="num">∑(설비용량×수용률)</span><span class="den">부등률×역률</span></span> | 수력 <span class="hl">P = 9.8 Q H η [kW]</span> | 화력 효율 = <span class="frac"><span class="num">860 × 발전량[kWh]</span><span class="den">연료량×발열량</span></span></div>
+          <div class="vtip">🎯 <b>시험 급소:</b> 수차 낙차 높은 순(특유속도 작은 순): <b>펠턴(충동) ➔ 프란시스 ➔ 프로펠러/카플란</b> (<b>‘펠-프-프-카’</b>)! 화력에서 열을 제일 많이 버리는 곳은 <b>복수기</b>!</div>
+        </div>
+      </div>
+    </div>
+    
+  </section>
+
+  <section class="subj-block pbreak" data-s="3">
+    <div class="s-head"><h2>제3과목. 전기기기 — 4대 회전기·변압기를 전자회로 그림으로 번역</h2><span>핵심 도해 5선</span></div>
+    
+    <div class="vcard">
+      <div class="vcard-head">
+        <span class="vbadge">3과목 도해 01 · 출현 100%</span>
+        <h3>직류기(DC) 등가회로 · 보상권선 vs 보극 완벽 구분</h3>
+      </div>
+      <div class="vcard-body">
+        <div class="vsvg-box">
+          <svg viewBox="0 0 300 200" class="vsvg">
+    <!-- Stator N/S + Rotor -->
+    <rect x="12" y="55" width="38" height="80" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+    <text x="31" y="99" text-anchor="middle" font-size="14" font-weight="900" fill="#dc2626">N</text>
+    <rect x="136" y="55" width="38" height="80" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="155" y="99" text-anchor="middle" font-size="14" font-weight="900" fill="#2563eb">S</text>
+    <circle cx="93" cy="95" r="34" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.5"/>
+    <text x="93" y="99" text-anchor="middle" font-size="10.5" font-weight="900">전기자 E</text>
+    <!-- Interpole top/bottom -->
+    <rect x="81" y="26" width="24" height="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="93" y="20" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">보극(불꽃방지!)</text>
+    <text x="93" y="165" text-anchor="middle" font-size="9.5" font-weight="900" fill="#b91c1c">자극면 홈 = 보상권선(반작용 방지!)</text>
+
+    <!-- Equivalent circuit right -->
+    <rect x="188" y="34" width="102" height="130" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+    <text x="239" y="56" text-anchor="middle" font-size="10" font-weight="900">전자회로 번역!</text>
+    <text x="239" y="80" text-anchor="middle" font-size="10" font-weight="800" fill="#dc2626">발전기(내보냄):</text>
+    <text x="239" y="96" text-anchor="middle" font-size="10.5" font-weight="900">V = E − Ia·Ra</text>
+    <text x="239" y="124" text-anchor="middle" font-size="10" font-weight="800" fill="#2563eb">전동기(받아먹음):</text>
+    <text x="239" y="140" text-anchor="middle" font-size="10.5" font-weight="900">V = E + Ia·Ra</text>
+    </svg>
+        </div>
+        <div class="vtxt-box">
+          <div class="vwhy">직류기는 그냥 <b>‘전압원 E + 내부저항 R<sub>a</sub>’ 직렬 회로</b>입니다!<br>• 회전할 때 자석 자속이 찌그러지는 <b>전기자 반작용</b>은 자극 표면에 심은 <b>보상권선</b>으로 막고, 브러시에서 스파크가 튀는 <b>정류 불량</b>은 자석 사이 작은 자석인 <b>보극 + 탄소 브러시</b>로 잡습니다.<br>• 권선법: <b>중권</b>은 병렬길 수 a=극수 p(대전류용), <b>파권</b>은 길 수 a=무조건 2(고전압용)!</div>
+          <div class="vform">기전력 E = <span class="frac"><span class="num">p</span><span class="den">a</span></span>·<span class="frac"><span class="num">Z N</span><span class="den">60</span></span>·Φ [V] | 회전속도 N ∝ <span class="hl"><span class="frac"><span class="num">V − I<sub>a</sub>R<sub>a</sub></span><span class="den">Φ</span></span></span> (자속 Φ 줄이면 속도 급상승!)</div>
+          <div class="vtip">🎯 <b>시험 급소:</b> <b>직권전동기</b>는 토크가 전류 제곱(I²)에 비례해 힘이 장사(전철·크레인)지만, <b>무부하로 돌리면 자속 Φ≈0이 되어 폭주 위험</b>이 있으므로 벨트 연결을 금지합니다!</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="vcard">
+      <div class="vcard-head">
+        <span class="vbadge">3과목 도해 02 · 출현 100%</span>
+        <h3>동기기 속도(120f/P) · 단락비(철기계) · 병렬운전 순환전류</h3>
+      </div>
+      <div class="vcard-body">
+        <div class="vsvg-box">
+          <svg viewBox="0 0 300 200" class="vsvg">
+    <!-- Two generators in parallel -->
+    <circle cx="55" cy="68" r="28" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+    <text x="55" y="72" text-anchor="middle" font-size="11" font-weight="900">발전기 A</text>
+    <circle cx="55" cy="142" r="28" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+    <text x="55" y="146" text-anchor="middle" font-size="11" font-weight="900">발전기 B</text>
+    <line x1="83" y1="68" x2="135" y2="68" stroke="#0f172a" stroke-width="2.5"/>
+    <line x1="83" y1="142" x2="135" y2="142" stroke="#0f172a" stroke-width="2.5"/>
+    <line x1="135" y1="45" x2="135" y2="165" stroke="#dc2626" stroke-width="3.5"/>
+
+    <!-- Right explanation boxes -->
+    <rect x="150" y="30" width="140" height="66" rx="5" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+    <text x="220" y="50" text-anchor="middle" font-size="9.8" font-weight="900" fill="#854d0e">① 전압 ‘크기’가 다를 때</text>
+    <text x="220" y="68" text-anchor="middle" font-size="10" font-weight="900">➔ 무효 순환전류 흐름</text>
+    <text x="220" y="83" text-anchor="middle" font-size="8.8" fill="#334155">(역률만 변함, 유효전력 무관)</text>
+
+    <rect x="150" y="110" width="140" height="66" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="220" y="130" text-anchor="middle" font-size="9.8" font-weight="900" fill="#15803d">② 전압 ‘위상(각도)’ 다를 때</text>
+    <text x="220" y="148" text-anchor="middle" font-size="10" font-weight="900">➔ 유효 동기화전류 흐름</text>
+    <text x="220" y="163" text-anchor="middle" font-size="8.8" fill="#334155">(두 발전기 보조를 맞춰줌!)</text>
+    </svg>
+        </div>
+        <div class="vtxt-box">
+          <div class="vwhy">• <b>동기속도(N<sub>s</sub> = 120f/P):</b> 60Hz에서 2극이면 3600rpm, 4극이면 1800rpm으로 부하가 무겁든 가볍든 <b>정확히 고정된 속도</b>로만 돕니다.<br>• <b>단락비(K<sub>s</sub> = 100 / %Z<sub>s</sub>):</b> 단락비가 크다는 건 철심이 듬직하게 큰 <b>철기계</b>라는 뜻! 덩치와 가격은 비싸지만 <b>안정도가 높고 전압변동률이 작아</b> 최고급 발전기가 됩니다.</div>
+          <div class="vform">동기속도 N<sub>s</sub> = <span class="hl"><span class="frac"><span class="num">120 f</span><span class="den">P</span></span></span> [rpm] | 기전력 E = 4.44 k<sub>w</sub> f N Φ | 단락비 K<sub>s</sub> = <span class="hl">100 / %Z<sub>s</sub></span></div>
+          <div class="vtip">🎯 <b>시험 급소:</b> 동기전동기에서 여자전류를 세게(과여자) 주면 <b>앞선(진상) 전류</b>가 흘러 공장 역률을 개선하는 콘덴서 역할을 합니다(<b>V곡선</b>)! 흔들림(난조) 방지는 <b>제동권선</b>!</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="vcard">
+      <div class="vcard-head">
+        <span class="vbadge">3과목 도해 03 · 출현 100%</span>
+        <h3>변압기 최대효율 교차점 &amp; V결선(2대로 3상 운전)</h3>
+      </div>
+      <div class="vcard-body">
+        <div class="vsvg-box">
+          <svg viewBox="0 0 300 200" class="vsvg">
+    <!-- Efficiency crossover graph -->
+    <line x1="22" y1="162" x2="142" y2="162" stroke="#334155" stroke-width="1.8"/>
+    <line x1="22" y1="30" x2="22" y2="162" stroke="#334155" stroke-width="1.8"/>
+    <line x1="22" y1="115" x2="138" y2="115" stroke="#2563eb" stroke-width="2.5"/>
+    <text x="54" y="108" font-size="9.5" font-weight="900" fill="#2563eb">철손 Pi (고정)</text>
+    <path d="M 22 162 Q 75 152 132 45" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+    <text x="116" y="42" font-size="9.5" font-weight="900" fill="#dc2626">동손 m²Pc</text>
+    <circle cx="96" cy="115" r="5" fill="#facc15" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="82" y="138" text-anchor="middle" font-size="9.5" font-weight="900" fill="#059669">만나는 점 = 최대효율!</text>
+    <text x="82" y="182" text-anchor="middle" font-size="9.5" font-weight="800">(Pi = m² Pc)</text>
+
+    <!-- V-connection right -->
+    <line x1="185" y1="135" x2="225" y2="55" stroke="#dc2626" stroke-width="4"/>
+    <line x1="225" y1="55" x2="265" y2="135" stroke="#1d4ed8" stroke-width="4"/>
+    <line x1="185" y1="135" x2="265" y2="135" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,3"/>
+    <text x="225" y="38" text-anchor="middle" font-size="10.5" font-weight="900">V결선 (1대 고장 제거)</text>
+    <text x="225" y="154" text-anchor="middle" font-size="9" fill="#64748b">고장난 1대 빼고 2대로 운전</text>
+    <text x="225" y="172" text-anchor="middle" font-size="10.5" font-weight="900" fill="#dc2626">출력 = √3 P₁ (이용률 86.6%)</text>
+    </svg>
+        </div>
+        <div class="vtxt-box">
+          <div class="vwhy">• <b>최대효율 조건:</b> 변압기는 켜놓기만 해도 나가는 기본요금(<b>철손 P<sub>i</sub></b>)과 전류 제곱에 비례하는 사용요금(<b>동손 m²P<sub>c</sub></b>)이 <b>서로 같아지는 순간</b> 효율이 최고가 됩니다!<br>• <b>V결선:</b> Δ결선 변압기 3대 중 1대가 고장 나면 2대만 V자로 남겨도 3상 전기를 계속 보낼 수 있습니다. 단, 출력은 2P₁이 아니라 <b>√3 P₁(약 1.73배)</b>이 되어 이용률은 <b>√3/2 = 86.6%</b>가 됩니다.</div>
+          <div class="vform">권수비 a = <span class="frac"><span class="num">N₁</span><span class="den">N₂</span></span> = <span class="frac"><span class="num">V₁</span><span class="den">V₂</span></span> = <span class="frac"><span class="num">I₂</span><span class="den">I₁</span></span> = √<span class="frac"><span class="num">Z₁</span><span class="den">Z₂</span></span> | 최대효율 부하율 <span class="hl">m = √(P<sub>i</sub> / P<sub>c</sub>)</span> | V결선 <span class="hl">P<sub>V</sub> = √3 P₁</span></div>
+          <div class="vtip">🎯 <b>시험 급소:</b> 변압기 2대 병렬운전 시 각 변압기가 맡는 부하량은 자기 <b>%임피던스(%Z)에 반비례</b>합니다(저항 작은 쪽이 일을 더 많이 함)! Y-Y와 Y-Δ는 위상 30° 차이로 병렬운전 절대 불가!</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="vcard">
+      <div class="vcard-head">
+        <span class="vbadge">3과목 도해 04 · 출현 100% (기기 최다 출제!)</span>
+        <h3>3상 유도전동기 슬립(s) 추격전 &amp; 전력 황금비 파이프 (1 : s : 1−s)</h3>
+      </div>
+      <div class="vcard-body">
+        <div class="vsvg-box">
+          <svg viewBox="0 0 300 200" class="vsvg">
+    <!-- Energy Pipe Flow -->
+    <rect x="14" y="48" width="95" height="44" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="61" y="68" text-anchor="middle" font-size="10.5" font-weight="900">회전자 입력 P₂</text>
+    <text x="61" y="84" text-anchor="middle" font-size="12" font-weight="900" fill="#1d4ed8">비율 = 1</text>
+
+    <!-- Split right (output 1-s) and down (loss s) -->
+    <path d="M 109 62 L 185 62" stroke="#16a34a" stroke-width="14"/>
+    <rect x="185" y="42" width="102" height="46" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="236" y="62" text-anchor="middle" font-size="10.5" font-weight="900">기계 출력 Pm</text>
+    <text x="236" y="79" text-anchor="middle" font-size="12" font-weight="900" fill="#15803d">비율 = 1 − s</text>
+
+    <path d="M 135 76 L 135 128" stroke="#dc2626" stroke-width="10"/>
+    <rect x="82" y="128" width="110" height="46" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+    <text x="137" y="148" text-anchor="middle" font-size="10.5" font-weight="900">열손실(2차동손 Pc2)</text>
+    <text x="137" y="165" text-anchor="middle" font-size="12" font-weight="900" fill="#dc2626">비율 = s (슬립!)</text>
+    </svg>
+        </div>
+        <div class="vtxt-box">
+          <div class="vwhy">• <b>슬립(s)이란?</b> 고정자가 만드는 회전 자석(토끼, 속도 N<sub>s</sub>)을 회전자(거북이, 속도 N)가 뒤쫓아갈 때 <b>뒤처지는 속도 비율</b>입니다(예: N<sub>s</sub>=1000, N=960이면 40 뒤처지므로 슬립 s = 0.04 = 4%!).<br>• <b>마법의 파이프 공식:</b> 회전자에 들어온 전력(<b>P₂ = 1</b>) 중 뒤처진 슬립(<b>s = 4%</b>)만큼은 열(<b>2차 동손</b>)로 새어 나가고, 나머지(<b>1−s = 96%</b>)가 진짜 바퀴를 돌리는 <b>기계 출력(P<sub>m</sub>)</b>이 됩니다!</div>
+          <div class="vform">슬립 s = <span class="frac"><span class="num">N<sub>s</sub> − N</span><span class="den">N<sub>s</sub></span></span> | 회전자 주파수 <span class="hl">f₂ = s · f₁</span> | 전력 황금비 <span class="hl">P₂ : P<sub>c2</sub> : P<sub>m</sub> = 1 : s : (1 − s)</span></div>
+          <div class="vtip">🎯 <b>시험 급소:</b> 출력 P<sub>m</sub>과 슬립 s를 주고 2차 동손을 물으면 비례식 그대로 <b>P<sub>c2</sub> = [s / (1−s)] × P<sub>m</sub></b> 대입하면 5초 만에 끝납니다!</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="vcard">
+      <div class="vcard-head">
+        <span class="vbadge">3과목 도해 05 · 비례추이 &amp; 전력전자</span>
+        <h3>비례추이 토크 곡선(산봉우리 불변!) &amp; 초퍼·인버터</h3>
+      </div>
+      <div class="vcard-body">
+        <div class="vsvg-box">
+          <svg viewBox="0 0 300 200" class="vsvg">
+    <line x1="28" y1="158" x2="165" y2="158" stroke="#334155" stroke-width="1.8"/>
+    <line x1="28" y1="30" x2="28" y2="158" stroke="#334155" stroke-width="1.8"/>
+    <line x1="28" y1="52" x2="160" y2="52" stroke="#059669" stroke-dasharray="4,3" stroke-width="1.5"/>
+    <text x="95" y="44" text-anchor="middle" font-size="9.5" font-weight="900" fill="#059669">최대토크 높이는 절대 불변!</text>
+    <!-- Curve 1 (small R2) -->
+    <path d="M 28 130 Q 105 115 122 52 Q 135 52 155 158" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+    <!-- Curve 2 (large R2+r shifted to start) -->
+    <path d="M 28 52 Q 75 55 155 158" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+    <text x="32" y="174" font-size="9" font-weight="800">기동(s=1)</text>
+    <text x="145" y="174" font-size="9" font-weight="800">정격(s=0)</text>
+    <text x="72" y="96" font-size="9.5" font-weight="900" fill="#dc2626">⬅ 저항 +r 추가 시</text>
+
+    <!-- Power electronics right -->
+    <rect x="176" y="34" width="114" height="135" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="233" y="54" text-anchor="middle" font-size="10" font-weight="900">⚡ 전력변환 4총사</text>
+    <text x="184" y="76" font-size="9.2" font-weight="800">• 정류기: AC ➔ DC</text>
+    <text x="184" y="95" font-size="9.2" font-weight="800">• 인버터: DC ➔ AC</text>
+    <text x="184" y="114" font-size="9.2" font-weight="800" fill="#1d4ed8">• 초퍼: DC ➔ DC</text>
+    <text x="190" y="131" font-size="9" font-weight="900" fill="#dc2626">강압 D·Vi / 승압 Vi/(1−D)</text>
+    <text x="184" y="152" font-size="9" font-weight="800">• 사이클로: AC ➔ AC</text>
+    </svg>
+        </div>
+        <div class="vtxt-box">
+          <div class="vwhy">• <b>비례추이(권선형 유도기):</b> 회전자에 외부 저항(r)을 달아주면, 산봉우리(<b>최대토크 크기</b>)는 그대로 유지된 채 그래프가 왼쪽(기동 s=1)으로 당겨져서 <b>기동전류는 줄고 기동토크는 엄청 세집니다!</b><br>• <b>농형 Y-Δ 기동:</b> 처음 출발할 땐 Y결선으로 힘 빼서 출발(<b>전류·토크 모두 1/3배</b>)하고, 속도가 붙으면 Δ결선으로 바꿔 정상 운전합니다.</div>
+          <div class="vform">비례추이: <span class="hl">R₂ / s₁ = (R₂ + r) / s₂</span> | Y-Δ 기동 전류·토크 = <span class="hl">직입의 1/3배</span> | 승압 초퍼 V<sub>o</sub> = <span class="frac"><span class="num">V<sub>i</sub></span><span class="den">1 − D</span></span></div>
+          <div class="vtip">🎯 <b>시험 급소:</b> 유도기 이상현상: 제7고조파 때문에 1/7 속도에서 기어가는 건 <b>크롤링</b>, 회전자 1선이 끊어져 절반(1/2) 속도에서 걸리는 건 <b>게르게스 현상</b>!</div>
+        </div>
+      </div>
+    </div>
+    
+  </section>
+
+  <section class="subj-block pbreak" data-s="4">
+    <div class="s-head"><h2>제4과목. 회로이론 및 제어공학 — 전자공학 홈그라운드 80점 전략</h2><span>핵심 도해 5선</span></div>
+    
+    <div class="vcard">
+      <div class="vcard-head">
+        <span class="vbadge">4과목 도해 01 · 출현 95%</span>
+        <h3>3상 Y결선(외길 직렬) vs Δ결선(두 선 병렬) &amp; 불평형률</h3>
+      </div>
+      <div class="vcard-body">
+        <div class="vsvg-box">
+          <svg viewBox="0 0 300 200" class="vsvg">
+    <!-- Y connection -->
+    <rect x="8" y="14" width="136" height="172" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="76" y="34" text-anchor="middle" font-size="10.5" font-weight="900" fill="#1e3a8a">🌟 Y결선 (외길)</text>
+    <line x1="76" y1="95" x2="76" y2="52" stroke="#1d4ed8" stroke-width="3"/>
+    <line x1="76" y1="95" x2="38" y2="128" stroke="#1d4ed8" stroke-width="3"/>
+    <line x1="76" y1="95" x2="114" y2="128" stroke="#1d4ed8" stroke-width="3"/>
+    <text x="76" y="152" text-anchor="middle" font-size="9.5" font-weight="900">전류 그대로 (Il = Ip)</text>
+    <text x="76" y="170" text-anchor="middle" font-size="10" font-weight="900" fill="#dc2626">전압 √3배 (+30° 앞섬)</text>
+
+    <!-- Delta connection -->
+    <rect x="156" y="14" width="136" height="172" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="224" y="34" text-anchor="middle" font-size="10.5" font-weight="900" fill="#991b1b">🔺 Δ결선 (병렬 고리)</text>
+    <polygon points="224,52 184,124 264,124" fill="none" stroke="#dc2626" stroke-width="3"/>
+    <text x="224" y="152" text-anchor="middle" font-size="9.5" font-weight="900">전압 그대로 (Vl = Vp)</text>
+    <text x="224" y="170" text-anchor="middle" font-size="10" font-weight="900" fill="#1d4ed8">전류 √3배 (−30° 뒤짐)</text>
+    </svg>
+        </div>
+        <div class="vtxt-box">
+          <div class="vwhy">• <b>Y결선</b>은 나가는 길이 외길이라 <b>선전류=상전류</b>이고, 두 선 사이 전압은 <b>√3배(+30° 앞섬)</b>가 됩니다.<br>• <b>Δ결선</b>은 두 선에 바로 병렬로 물려서 <b>선간전압=상전압</b>이고, 꼭짓점에서 전류가 합쳐져 <b>선전류가 √3배(−30° 뒤짐)</b>가 됩니다.<br>• 같은 부하 3개를 <b>Y ➔ Δ로 바꾸면 소비전력과 선전류는 무조건 3배</b>로 뜁니다!</div>
+          <div class="vform">3상 전력 P = <span class="hl">√3 V<sub>l</sub>I<sub>l</sub>cosθ = 3 I<sub>p</sub>²R</span> | 중성선 전류 I<sub>n</sub> = <span class="hl">3 I₀(영상전류 3배)</span> | 불평형률 = <span class="hl">(역상 V₂ / 정상 V₁)×100%</span></div>
+          <div class="vtip">🎯 <b>시험 급소:</b> 120° 회전 연산자 a에 대해 <b>1 + a + a² = 0</b>, <b>a³ = 1</b>! 불평형률 문제에서 영상전압(V₀) 숫자는 함정 미끼이니 절대 쓰지 마세요!</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="vcard">
+      <div class="vcard-head">
+        <span class="vbadge">4과목 도해 02 · 출현 100%</span>
+        <h3>2포트 개방 원리 &amp; 1차 과도현상 5초 만능 그래프</h3>
+      </div>
+      <div class="vcard-body">
+        <div class="vsvg-box">
+          <svg viewBox="0 0 300 200" class="vsvg">
+    <!-- Left: T-network Z11 -->
+    <rect x="8" y="16" width="132" height="168" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="74" y="34" text-anchor="middle" font-size="9.8" font-weight="900">T형 출력개방(I₂=0)</text>
+    <rect x="20" y="64" width="32" height="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="36" y="77" text-anchor="middle" font-size="9.5" font-weight="900">Za</text>
+    <rect x="92" y="64" width="32" height="18" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="2,2"/>
+    <text x="108" y="77" text-anchor="middle" font-size="9.5" fill="#94a3b8">Zb(무시)</text>
+    <rect x="60" y="96" width="24" height="34" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="72" y="117" text-anchor="middle" font-size="9.5" font-weight="900">Zc</text>
+    <line x1="52" y1="73" x2="92" y2="73" stroke="#334155" stroke-width="1.5"/>
+    <line x1="72" y1="73" x2="72" y2="96" stroke="#334155" stroke-width="1.5"/>
+    <text x="74" y="156" text-anchor="middle" font-size="10" font-weight="900" fill="#1d4ed8">입력 Z₁₁ = Za + Zc</text>
+    <text x="74" y="172" text-anchor="middle" font-size="8.8" fill="#334155">(끊어진 Zb엔 전류 0!)</text>
+
+    <!-- Right: Transient curve -->
+    <line x1="162" y1="158" x2="288" y2="158" stroke="#334155" stroke-width="1.8"/>
+    <line x1="162" y1="30" x2="162" y2="158" stroke="#334155" stroke-width="1.8"/>
+    <line x1="162" y1="115" x2="285" y2="115" stroke="#16a34a" stroke-dasharray="4,2" stroke-width="1.8"/>
+    <path d="M 162 46 Q 195 108 282 114" fill="none" stroke="#dc2626" stroke-width="2.8"/>
+    <circle cx="162" cy="46" r="4" fill="#dc2626"/>
+    <text x="200" y="48" font-size="9.5" font-weight="900" fill="#dc2626">시작값 x(0)</text>
+    <text x="242" y="108" font-size="9.5" font-weight="900" fill="#15803d">최종값 x(∞)</text>
+    <text x="224" y="178" text-anchor="middle" font-size="9.5" font-weight="900">시정수 τ = L/R 또는 RC</text>
+    </svg>
+        </div>
+        <div class="vtxt-box">
+          <div class="vwhy">• <b>과도현상 미분방정식 풀지 마세요!</b> 스위치를 닫거나 열 때 모든 RL·RC 회로는 <b>[시작값 x(0)]에서 출발해 [최종값 x(∞)]로 수렴</b>할 뿐입니다.<br>  1) 오래된 직류 정상상태에서 <b>코일(L)은 그냥 전선(단락)</b>, <b>콘덴서(C)는 끊어진 선(개방)</b>으로 보고 시작값 x(0)과 최종값 x(∞) 두 숫자만 구한 뒤 아래 만능식에 넣으면 10초 만에 답이 나옵니다!</div>
+          <div class="vform">과도 만능식: <span class="hl">x(t) = x(∞) + [x(0) − x(∞)] e<sup>−t/τ</sup></span> (τ = <span class="hl">L/R</span> 또는 <span class="hl">RC</span>) | 최종값 정리 f(∞) = <span class="hl">lim<sub>s→0</sub> sF(s)</span></div>
+          <div class="vtip">🎯 <b>시험 급소:</b> 라플라스 최종값 정리는 식에 <b>s를 하나 곱한 뒤 s=0</b>만 대입하면 끝! 초기값 f(0⁺)은 s를 곱한 뒤 s=∞ 대입!</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="vcard">
+      <div class="vcard-head">
+        <span class="vbadge">4과목 도해 03 · 제어공학 점수밭</span>
+        <h3>피드백 제어 블록선도 &amp; 정상편차 3×3 대각선 암기표</h3>
+      </div>
+      <div class="vcard-body">
+        <div class="vsvg-box">
+          <svg viewBox="0 0 300 200" class="vsvg">
+    <!-- Feedback loop top -->
+    <line x1="15" y1="45" x2="55" y2="45" stroke="#0f172a" stroke-width="2"/>
+    <circle cx="65" cy="45" r="10" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+    <text x="65" y="49" text-anchor="middle" font-size="11" font-weight="900">±</text>
+    <line x1="75" y1="45" x2="125" y2="45" stroke="#0f172a" stroke-width="2"/>
+    <rect x="125" y="28" width="70" height="34" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="160" y="49" text-anchor="middle" font-size="11" font-weight="900">G(s)</text>
+    <line x1="195" y1="45" x2="280" y2="45" stroke="#0f172a" stroke-width="2"/>
+    <path d="M 245 45 L 245 92 L 195 92" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+    <rect x="125" y="76" width="70" height="30" rx="4" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.8"/>
+    <text x="160" y="95" text-anchor="middle" font-size="10.5" font-weight="900">H(s)</text>
+    <path d="M 125 92 L 65 92 L 65 55" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+
+    <!-- 3x3 Diagonal Table bottom -->
+    <rect x="18" y="118" width="264" height="72" rx="4" fill="#f8fafc" stroke="#475569"/>
+    <text x="150" y="135" text-anchor="middle" font-size="9.8" font-weight="900" fill="#1e3a8a">정상편차: 대각선만 숫자, 위는 0, 아래는 ∞!</text>
+    <text x="150" y="153" text-anchor="middle" font-size="9.5" font-weight="800">0형: [ 1/(1+Kp) |  ∞   |  ∞  ]</text>
+    <text x="150" y="169" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">1형: [    0     | 1/Kv |  ∞  ]</text>
+    <text x="150" y="185" text-anchor="middle" font-size="9.5" font-weight="800">2형: [    0     |  0   | 1/Ka]</text>
+    </svg>
+        </div>
+        <div class="vtxt-box">
+          <div class="vwhy">• <b>제어계 형수(0형·1형·2형)</b>는 개루프 G(s)H(s) 분모에 혼자 묶여 있는 <b>원점 극점 s<sup>N</sup>(적분기 1/s)의 개수 N</b>입니다!<br>• 그림 아래 3×3 표처럼 <b>대각선에만 유한한 오차(1/(1+K<sub>p</sub>), 1/K<sub>v</sub>, 1/K<sub>a</sub>)</b>가 남고, 대각선 왼쪽은 오차 완전 제거(<b>0</b>), 오른쪽은 따라잡지 못해 발산(<b>∞</b>)합니다!</div>
+          <div class="vform">폐루프 전달함수 M(s) = <span class="hl"><span class="frac"><span class="num">G(s)</span><span class="den">1 + G(s)H(s)</span></span></span> | 2차계 분모 <span class="hl">s² + 2ζω<sub>n</sub>s + ω<sub>n</sub>² = 0</span></div>
+          <div class="vtip">🎯 <b>시험 급소:</b> 정상편차를 줄이려면 적분기(I)를 추가하는 <b>PI 제어기(지상보상기)</b>를 쓰고, 반응 속도와 안정도를 높이려면 미분기(D)를 쓰는 <b>PD 제어기(진상보상기)</b>를 씁니다!</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="vcard">
+      <div class="vcard-head">
+        <span class="vbadge">4과목 도해 04 · 출현 91%</span>
+        <h3>라우스 3차식 ‘안쪽 곱 > 바깥 곱’ &amp; s평면 ↔ z단위원 안정영역</h3>
+      </div>
+      <div class="vcard-body">
+        <div class="vsvg-box">
+          <svg viewBox="0 0 300 200" class="vsvg">
+    <!-- Left: Routh 3rd order -->
+    <rect x="8" y="16" width="144" height="168" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="80" y="36" text-anchor="middle" font-size="10" font-weight="900">3차 특성방정식 안정 판별</text>
+    <text x="80" y="76" text-anchor="middle" font-size="12" font-weight="900">a₃s³ + a₂s² + a₁s + a₀</text>
+    <!-- Inner arc -->
+    <path d="M 65 84 Q 82 108 100 84" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+    <text x="82" y="118" text-anchor="middle" font-size="10" font-weight="900" fill="#dc2626">안쪽 곱(a₂·a₁)</text>
+    <!-- Outer arc -->
+    <path d="M 35 60 Q 82 28 130 60" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="3,2"/>
+    <text x="82" y="142" text-anchor="middle" font-size="10" font-weight="900" fill="#1d4ed8">&gt; 바깥 곱(a₃·a₀)</text>
+    <text x="82" y="168" text-anchor="middle" font-size="9" font-weight="800" fill="#059669">(+ 모든 계수 부호 양수!)</text>
+
+    <!-- Right: s-plane LHP -> z-plane Unit Circle -->
+    <rect x="160" y="16" width="132" height="168" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="226" y="36" text-anchor="middle" font-size="9.8" font-weight="900">연속(s) vs 디지털(z) 안정</text>
+    <rect x="172" y="52" width="36" height="68" fill="#dcfce7"/>
+    <line x1="208" y1="46" x2="208" y2="126" stroke="#0f172a" stroke-width="2"/>
+    <line x1="170" y1="86" x2="222" y2="86" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="190" y="90" text-anchor="middle" font-size="9" font-weight="900" fill="#15803d">좌반면</text>
+    <text x="230" y="90" font-size="12" font-weight="900">➔</text>
+    <circle cx="262" cy="86" r="24" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="262" y="90" text-anchor="middle" font-size="9" font-weight="900" fill="#15803d">|z|&lt;1</text>
+    <text x="226" y="154" text-anchor="middle" font-size="9.5" font-weight="800">s평면 왼쪽(음수 근) ➔</text>
+    <text x="226" y="170" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">z평면 반지름 1 원 안쪽!</text>
+    </svg>
+        </div>
+        <div class="vtxt-box">
+          <div class="vwhy">• <b>라우스 안정도 3초 공식:</b> 시험의 80%는 3차식으로 나옵니다! ① 네 계수가 빠짐없이 모두 양수(+)이고, ② <b>가운데 안쪽 두 계수의 곱(a₂a₁)이 양 끝 바깥 계수의 곱(a₃a₀)보다 크면 무조건 안정</b>입니다!<br>• <b>보드선도 dB:</b> 크기 10배는 +20dB, 100배는 +40dB, 1/10배는 −20dB! 이득여유와 위상여유가 둘 다 양(+)이어야 안정합니다.</div>
+          <div class="vform">3차 안정: <span class="hl">a₂·a₁ > a₃·a₀</span> | 보드 이득 <span class="hl">g = 20 log₁₀|G(jω)| [dB]</span> | 근궤적: 극점 출발 ➔ 영점 도착</div>
+          <div class="vtip">🎯 <b>시험 급소:</b> 라우스 표를 만들다 1열에서 부호가 <b>2번 바뀌면 불안정한 근(우반평면 근)이 정확히 2개</b> 있다는 뜻입니다!</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="vcard">
+      <div class="vcard-head">
+        <span class="vbadge">4과목 도해 05 · 출현 100%</span>
+        <h3>현대제어 상태방정식 &amp; n비트 ADC 디지털 양자화 계단</h3>
+      </div>
+      <div class="vcard-body">
+        <div class="vsvg-box">
+          <svg viewBox="0 0 300 200" class="vsvg">
+    <!-- Left: State space -->
+    <rect x="8" y="18" width="144" height="164" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="80" y="38" text-anchor="middle" font-size="10" font-weight="900" fill="#1e3a8a">상태방정식 행렬 공식</text>
+    <text x="80" y="64" text-anchor="middle" font-size="10.5" font-weight="900">x' = A x + B u</text>
+    <text x="80" y="82" text-anchor="middle" font-size="10.5" font-weight="900">y  = C x</text>
+    <rect x="18" y="96" width="124" height="34" rx="4" fill="#fff" stroke="#1d4ed8"/>
+    <text x="80" y="117" text-anchor="middle" font-size="10.5" font-weight="900" fill="#dc2626">G(s) = C(sI − A)⁻¹B</text>
+    <text x="80" y="150" text-anchor="middle" font-size="9.2" font-weight="800">특성방정식: |sI − A| = 0</text>
+    <text x="80" y="168" text-anchor="middle" font-size="9" fill="#334155">가제어 [B | AB] 행렬식≠0</text>
+
+    <!-- Right: ADC Staircase -->
+    <rect x="160" y="18" width="132" height="164" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="226" y="38" text-anchor="middle" font-size="10" font-weight="900">n비트 ADC 계단 분해능</text>
+    <polyline points="174,148 196,148 196,126 218,126 218,104 240,104 240,82 262,82 262,60 280,60" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+    <text x="226" y="158" text-anchor="middle" font-size="9.5" font-weight="800">총 계단 수 = 2ⁿ 칸</text>
+    <text x="226" y="174" text-anchor="middle" font-size="10" font-weight="900" fill="#dc2626">1칸 높이 = 전체전압 / 2ⁿ</text>
+    </svg>
+        </div>
+        <div class="vtxt-box">
+          <div class="vwhy">• <b>상태방정식:</b> 2×2 행렬 (sI − A)의 역행렬은 대각선 자리 바꾸고, 반대 대각선 부호 바꾼 뒤 행렬식(ad−bc)으로 나누기만 하면 끝납니다! 분모인 <b>det(sI−A) = 0이 바로 시스템 극점(고유값)</b>입니다.<br>• <b>ADC 분해능(1 LSB):</b> 아날로그 전체 전압을 <b>2<sup>n</sup>개 눈금</b>으로 똑같이 쪼갠 한 칸 크기입니다(예: 5.12V를 8비트=256칸으로 나누면 5120mV ÷ 256 = 20mV!).</div>
+          <div class="vform">전달함수 <span class="hl">G(s) = C(sI − A)⁻¹B</span> | 샘플링 주파수 <span class="hl">f<sub>s</sub> ≥ 2 f<sub>max</sub></span> | ADC 분해능 = <span class="hl">V<sub>FS</sub> / 2ⁿ</span></div>
+          <div class="vtip">🎯 <b>시험 급소:</b> 상태전이행렬 Φ(t)에 t=0을 넣으면 무조건 <b>단위행렬 Φ(0) = [1, 0 ; 0, 1]</b>이 되어야 합니다! (이 성질 하나로 보기 3개가 즉시 탈락함!)</div>
+        </div>
+      </div>
+    </div>
+    
+  </section>
+
+  <section class="subj-block pbreak" data-s="5">
+    <div class="s-head"><h2>제5과목. KEC 한국전기설비규정 — 전봇대·배선 그림으로 외우는 법규 숫자</h2><span>핵심 도해 4선</span></div>
+    
+    <div class="vcard">
+      <div class="vcard-head">
+        <span class="vbadge">5과목 도해 01 · 출현 95% (무조건 출제!)</span>
+        <h3>KEC 전압 구분 눈금자 &amp; 5색 전선 컬러 식별 도해</h3>
+      </div>
+      <div class="vcard-body">
+        <div class="vsvg-box">
+          <svg viewBox="0 0 300 200" class="vsvg">
+    <!-- Voltage Ruler -->
+    <text x="150" y="22" text-anchor="middle" font-size="10" font-weight="900">📏 KEC 전압 3구분 눈금자 (교류 AC vs 직류 DC)</text>
+    <rect x="14" y="32" width="95" height="36" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="61" y="48" text-anchor="middle" font-size="10" font-weight="900" fill="#15803d">저압</text>
+    <text x="61" y="62" text-anchor="middle" font-size="8.8" font-weight="800">AC≤1kV / DC≤1.5kV</text>
+    <rect x="109" y="32" width="90" height="36" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+    <text x="154" y="48" text-anchor="middle" font-size="10" font-weight="900" fill="#854d0e">고압</text>
+    <text x="154" y="62" text-anchor="middle" font-size="8.8" font-weight="800">~ 7kV(7000V) 이하</text>
+    <rect x="199" y="32" width="88" height="36" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="243" y="48" text-anchor="middle" font-size="10" font-weight="900" fill="#b91c1c">특고압</text>
+    <text x="243" y="62" text-anchor="middle" font-size="8.8" font-weight="800">7kV(7000V) 초과!</text>
+
+    <!-- 5 Wires Colors -->
+    <text x="150" y="94" text-anchor="middle" font-size="10" font-weight="900">🎨 3상 4선 + 보호도체 색상 암기 (‘갈·흑·회·청·녹노’)</text>
+    <rect x="14" y="106" width="48" height="68" rx="5" fill="#92400e"/>
+    <text x="38" y="138" text-anchor="middle" font-size="10.5" font-weight="900" fill="#fff">L1</text>
+    <text x="38" y="156" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">갈색</text>
+
+    <rect x="69" y="106" width="48" height="68" rx="5" fill="#111827"/>
+    <text x="93" y="138" text-anchor="middle" font-size="10.5" font-weight="900" fill="#fff">L2</text>
+    <text x="93" y="156" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">흑색</text>
+
+    <rect x="124" y="106" width="48" height="68" rx="5" fill="#6b7280"/>
+    <text x="148" y="138" text-anchor="middle" font-size="10.5" font-weight="900" fill="#fff">L3</text>
+    <text x="148" y="156" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">회색</text>
+
+    <rect x="179" y="106" width="48" height="68" rx="5" fill="#2563eb"/>
+    <text x="203" y="138" text-anchor="middle" font-size="10.5" font-weight="900" fill="#fff">중성N</text>
+    <text x="203" y="156" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">청색</text>
+
+    <rect x="234" y="106" width="54" height="68" rx="5" fill="#16a34a" stroke="#facc15" stroke-width="5"/>
+    <text x="261" y="138" text-anchor="middle" font-size="10" font-weight="900" fill="#fef08a">보호PE</text>
+    <text x="261" y="156" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">녹-노</text>
+    </svg>
+        </div>
+        <div class="vtxt-box">
+          <div class="vwhy">2021년 KEC 전면 개정 이후 매 시험 1~2문제씩 거저 주는 점수 밭입니다!<br>• 예전엔 저압이 AC 600V / DC 750V였지만, 지금은 국제 기준에 맞춰 <b>저압 = 교류 1,000V 이하 / 직류 1,500V 이하</b>로 올라갔습니다!<br>• 전선 피복 색깔은 순서대로 입으로 5번만 소리 내어 읽으세요: <b>“L1 갈색, L2 흑색, L3 회색, 중성선 청색, 접지 보호도체 녹색-노란색!”</b></div>
+          <div class="vform">저압: <span class="hl">AC 1,000V / DC 1,500V 이하</span> | 상도체: <span class="hl">갈·흑·회</span> | 중성선(N): <span class="hl">청색</span> | 보호도체(PE): <span class="hl">녹색-노란색</span></div>
+          <div class="vtip">🎯 <b>시험 급소:</b> 저압 전로 절연저항: 초저압(SELV·PELV)은 <b>0.5 MΩ</b> 이상, 나머지 일반 저압(500V 이하 및 500V 초과)은 모두 <b>1.0 MΩ 이상</b>으로 통일되어 외우기 아주 쉽습니다!</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="vcard">
+      <div class="vcard-head">
+        <span class="vbadge">5과목 도해 02 · 출현 91% (개정 핵심!)</span>
+        <h3>KEC 접지시스템(TN·TT·IT) &amp; 보호도체(PE)·접지도체 굵기</h3>
+      </div>
+      <div class="vcard-body">
+        <div class="vsvg-box">
+          <svg viewBox="0 0 300 200" class="vsvg">
+    <!-- TN-C vs TN-S vs TT diagram -->
+    <rect x="8" y="14" width="90" height="106" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="53" y="32" text-anchor="middle" font-size="10" font-weight="900" fill="#1e3a8a">TN-C 계통</text>
+    <text x="53" y="54" text-anchor="middle" font-size="9.2" font-weight="800">중성선+보호도체</text>
+    <text x="53" y="70" text-anchor="middle" font-size="10" font-weight="900" fill="#dc2626">1가닥 합침(PEN)</text>
+    <text x="53" y="96" text-anchor="middle" font-size="8.8" fill="#334155">(C = Combined)</text>
+
+    <rect x="105" y="14" width="90" height="106" rx="5" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="150" y="32" text-anchor="middle" font-size="10" font-weight="900" fill="#15803d">TN-S 계통</text>
+    <text x="150" y="54" text-anchor="middle" font-size="9.2" font-weight="800">N선과 PE선을</text>
+    <text x="150" y="70" text-anchor="middle" font-size="10" font-weight="900" fill="#15803d">완전 분리 배선</text>
+    <text x="150" y="96" text-anchor="middle" font-size="8.8" fill="#334155">(S = Separated)</text>
+
+    <rect x="202" y="14" width="90" height="106" rx="5" fill="#fef9c3" stroke="#fde047"/>
+    <text x="247" y="32" text-anchor="middle" font-size="10" font-weight="900" fill="#854d0e">TT 계통</text>
+    <text x="247" y="54" text-anchor="middle" font-size="9.2" font-weight="800">전원 접지와 별도로</text>
+    <text x="247" y="70" text-anchor="middle" font-size="10" font-weight="900" fill="#b91c1c">기기 단독 땅 접지</text>
+    <text x="247" y="96" text-anchor="middle" font-size="8.8" fill="#334155">(접지극 깊이 0.75m)</text>
+
+    <!-- Wire sizes bottom -->
+    <rect x="8" y="128" width="284" height="60" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+    <text x="150" y="147" text-anchor="middle" font-size="9.8" font-weight="900">📏 구리선 최소 단면적 공식 (S = 상전선 굵기)</text>
+    <text x="150" y="165" text-anchor="middle" font-size="9.5" font-weight="900" fill="#dc2626">보호도체: S≤16 ➔ S  |  16~35 ➔ 16mm²  |  S&gt;35 ➔ S/2</text>
+    <text x="150" y="181" text-anchor="middle" font-size="9" font-weight="800" fill="#1e3a8a">별도 보호도체: 보호 유 2.5 / 무 4mm²  |  접지도체: 구리 6mm² (피뢰 16mm²)</text>
+    </svg>
+        </div>
+        <div class="vtxt-box">
+          <div class="vwhy">과거의 1종·2종·3종 접지는 완전히 사라졌습니다! 영어 약자 두 글자만 알면 됩니다:<br>• <b>첫 글자(전원 변압기):</b> <b>T</b>(땅 Terra에 직접 접지) vs <b>I</b>(땅과 절연 Isolated — 병원 수술실용)<br>• <b>둘째 글자(내 집 기기 외함):</b> <b>N</b>(전원 중성선에 연결: 합치면 <b>C</b>, 나누면 <b>S</b>) vs <b>T</b>(내 집 땅에 따로 접지봉 박음)</div>
+          <div class="vform">접지극 깊이 <span class="hl">0.75m 이상</span> | 접지도체 구리 <span class="hl">6mm²</span>(철제 50mm²) | 인체 보호 누전차단기 <span class="hl">30mA 이하, 0.03초 이내</span></div>
+          <div class="vtip">🎯 <b>시험 급소:</b> 상전선(S)이 50mm²일 때 구리 보호도체(PE) 최소 굵기는? 35를 넘었으니 절반인 <b>50 ÷ 2 = 25mm²</b>! (24mm²면 16~35 사이니까 <b>16mm²</b>!)</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="vcard">
+      <div class="vcard-head">
+        <span class="vbadge">5과목 도해 03 · 출현 95% (전주 풍경화 1장 암기!)</span>
+        <h3>전봇대 1개로 끝내는 가공전선 높이 · 가공지선 · 지지선(지선)</h3>
+      </div>
+      <div class="vcard-body">
+        <div class="vsvg-box">
+          <svg viewBox="0 0 300 200" class="vsvg">
+    <!-- Ground -->
+    <line x1="10" y1="180" x2="290" y2="180" stroke="#334155" stroke-width="2.5"/>
+    <!-- Pole -->
+    <rect x="68" y="22" width="10" height="158" fill="#475569"/>
+    <!-- Overhead ground wire at top -->
+    <circle cx="73" cy="22" r="4" fill="#dc2626"/>
+    <text x="84" y="26" font-size="9.2" font-weight="900" fill="#dc2626">맨 꼭대기 가공지선(고압 4mm / 특고 5mm)</text>
+
+    <!-- Guy wire (지선) to left -->
+    <line x1="68" y1="55" x2="18" y2="180" stroke="#d97706" stroke-width="2.5"/>
+    <text x="12" y="102" font-size="8.8" font-weight="900" fill="#b45309">지선 안전율 2.5</text>
+    <text x="12" y="115" font-size="8.8" font-weight="800" fill="#b45309">4.31kN(440kgf)</text>
+    <text x="12" y="128" font-size="8.8" font-weight="800" fill="#b45309">2.6mm · 3가닥↑</text>
+
+    <!-- Sagging power line across road/rail/bridge -->
+    <path d="M 78 55 Q 185 92 285 55" fill="none" stroke="#1d4ed8" stroke-width="2.8"/>
+
+    <!-- Height markers -->
+    <line x1="130" y1="74" x2="130" y2="180" stroke="#1d4ed8" stroke-dasharray="3,2" stroke-width="1.8"/>
+    <text x="130" y="142" text-anchor="middle" font-size="9.5" font-weight="900" fill="#1e3a8a">도로 6m</text>
+    <text x="130" y="156" text-anchor="middle" font-size="8.5" fill="#334155">(일반 5m)</text>
+
+    <line x1="195" y1="78" x2="195" y2="180" stroke="#dc2626" stroke-dasharray="3,2" stroke-width="1.8"/>
+    <text x="195" y="142" text-anchor="middle" font-size="9.5" font-weight="900" fill="#dc2626">철도 6.5m</text>
+
+    <rect x="235" y="132" width="48" height="48" fill="#e2e8f0" stroke="#64748b"/>
+    <text x="259" y="160" text-anchor="middle" font-size="8.8" font-weight="800">보도육교</text>
+    <line x1="259" y1="68" x2="259" y2="132" stroke="#059669" stroke-width="1.8"/>
+    <text x="259" y="106" text-anchor="middle" font-size="9.2" font-weight="900" fill="#059669">3.5m</text>
+    <text x="259" y="119" text-anchor="middle" font-size="8.2" fill="#059669">(절연 3m)</text>
+    </svg>
+        </div>
+        <div class="vtxt-box">
+          <div class="vwhy">전봇대 그림 한 장만 사진 찍듯 기억하세요!<br>• <b>맨 위 피뢰용 가공지선:</b> 나경동선 고압 <b>4.0mm</b>, 특고압 <b>5.0mm</b> 이상.<br>• <b>전봇대 버팀줄(지지선/지선):</b> 안전율 <b>2.5</b>, 최저 인장하중 <b>4.31kN(440kgf)</b>, 소선 지름 <b>2.6mm</b> 이상, 연선 <b>3가닥</b> 이상, 도로 위 높이 <b>5m</b>.<br>• <b>전선 높이:</b> 일반 골목 <b>5m</b>, 차 다니는 도로 <b>6m</b>, 기차 철도 <b>6.5m</b>, 육교 위 <b>3.5m(절연전선 3m)</b>!</div>
+          <div class="vform">높이: 도로 <span class="hl">6m</span> · 철도 <span class="hl">6.5m</span> · 육교 <span class="hl">3.5m(절연 3m)</span> | 기초 안전율 <span class="hl">2.0</span> | 을종 풍압 = 빙설 <span class="hl">6mm</span> 부착</div>
+          <div class="vtip">🎯 <b>시험 급소:</b> 한 전봇대에 특고압과 저·고압을 같이 달 때(병가)는 반드시 <b>위험한 특고압을 위쪽</b>에 달고, 35kV 이하 특고압과 저·고압 사이 거리는 <b>1.2m 이상(케이블은 0.5m)</b> 띄웁니다!</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="vcard">
+      <div class="vcard-head">
+        <span class="vbadge">5과목 도해 04 · 지중 · 변전소 · 퓨즈</span>
+        <h3>지중 매설깊이(1.0m vs 0.6m) · 변전소 울타리 · 고압 퓨즈</h3>
+      </div>
+      <div class="vcard-body">
+        <div class="vsvg-box">
+          <svg viewBox="0 0 300 200" class="vsvg">
+    <!-- Underground cross section left -->
+    <line x1="10" y1="48" x2="150" y2="48" stroke="#334155" stroke-width="2.5"/>
+    <text x="45" y="40" text-anchor="middle" font-size="9" font-weight="900">🚗 차도(중량물 유)</text>
+    <text x="115" y="40" text-anchor="middle" font-size="9" font-weight="900" fill="#15803d">🌳 화단(압력 무)</text>
+    <rect x="22" y="135" width="46" height="14" rx="4" fill="#dc2626"/>
+    <text x="45" y="145" text-anchor="middle" font-size="8.5" font-weight="900" fill="#fff">케이블</text>
+    <line x1="45" y1="48" x2="45" y2="135" stroke="#dc2626" stroke-width="2"/>
+    <text x="45" y="98" text-anchor="middle" font-size="10.5" font-weight="900" fill="#dc2626">1.0m↑</text>
+
+    <rect x="92" y="98" width="46" height="14" rx="4" fill="#16a34a"/>
+    <text x="115" y="108" text-anchor="middle" font-size="8.5" font-weight="900" fill="#fff">케이블</text>
+    <line x1="115" y1="48" x2="115" y2="98" stroke="#16a34a" stroke-width="2"/>
+    <text x="115" y="78" text-anchor="middle" font-size="10.5" font-weight="900" fill="#15803d">0.6m↑</text>
+    <text x="80" y="176" text-anchor="middle" font-size="9" font-weight="800">땅속 전선은 무조건 ‘케이블’!</text>
+
+    <!-- Fence & Fuse right -->
+    <rect x="160" y="18" width="132" height="80" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="226" y="36" text-anchor="middle" font-size="9.5" font-weight="900" fill="#1e3a8a">변전소 울타리 (최소높이 2m)</text>
+    <text x="226" y="56" text-anchor="middle" font-size="9.5" font-weight="900">울타리 높이 + 충전부 거리</text>
+    <text x="226" y="74" text-anchor="middle" font-size="10.5" font-weight="900" fill="#dc2626">35kV이하 ≥ 5m / 160kV이하 ≥ 6m</text>
+
+    <rect x="160" y="106" width="132" height="80" rx="5" fill="#fef9c3" stroke="#fde047"/>
+    <text x="226" y="125" text-anchor="middle" font-size="9.5" font-weight="900" fill="#854d0e">🔥 고압 퓨즈 용단 비교</text>
+    <text x="226" y="146" text-anchor="middle" font-size="9.2" font-weight="900">• 포장: 1.3배 버팀 / 2배 120분</text>
+    <text x="226" y="166" text-anchor="middle" font-size="9.2" font-weight="900" fill="#dc2626">• 비포장: 1.25배 버팀 / 2배 2분</text>
+    </svg>
+        </div>
+        <div class="vtxt-box">
+          <div class="vwhy">• <b>지중 직접매설:</b> 트럭·자동차가 지나가서 짓누르는 차도는 깊숙이 <b>1.0m 이상</b> 묻고, 차가 안 다니는 곳은 <b>0.6m 이상</b> 묻으며 반드시 <b>케이블</b>을 써야 합니다.<br>• <b>고압 퓨즈:</b> 통에 싸인 <b>포장 퓨즈</b>는 열이 천천히 식어 <b>1.3배</b> 버티고 2배 전류에 <b>120분(2시간)</b> 걸리지만, 노출된 <b>비포장 퓨즈</b>는 <b>1.25배</b> 버티고 2배 전류에 <b>딱 2분</b> 만에 끊어집니다!</div>
+          <div class="vform">옥내 구리전선 최소 <span class="hl">2.5mm²</span> | 지지점: 합성수지관 <span class="hl">1.5m</span> · 금속관/케이블 <span class="hl">2.0m</span> | 분산전원 정전 시 <span class="hl">0.5초 내</span> 분리</div>
+          <div class="vtip">🎯 <b>시험 급소:</b> 발전기·변압기·모선 및 지지 애자는 합선 사고 시 엄청난 전자력이 걸리는 <b>‘단락전류’</b>의 기계적 충격에 견디도록 시설해야 합니다!</div>
+        </div>
+      </div>
+    </div>
+    
+  </section>
+</div>
+
+<script>
+function flt(n, btn) {
+  document.querySelectorAll('.b-flt').forEach(b => { if (b.textContent.indexOf('글자') === -1) b.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('.subj-block').forEach((sec, i) => {
+    const s = parseInt(sec.getAttribute('data-s'), 10);
+    if (n === 0) {
+      sec.style.display = '';
+      if (i > 0) sec.classList.add('pbreak');
+    } else {
+      sec.style.display = (s === n) ? '' : 'none';
+      sec.classList.remove('pbreak');
+    }
+  });
+}
+</script>
+</body>
+</html>
